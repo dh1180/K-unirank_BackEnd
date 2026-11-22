@@ -55,7 +55,9 @@ public class AdminController {
               WHERE created_at>=date_trunc('day',CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Seoul') AT TIME ZONE 'Asia/Seoul'
               """),
             jdbc.queryForList("""
-              SELECT u.username,r.status_code,r.elapsed_ms,r.created_at::text created_at FROM kunirank_ai_requests r
+              SELECT CASE WHEN u.username LIKE 'oauth!_%' ESCAPE '!' AND NULLIF(BTRIM(u.email), '') IS NOT NULL
+                          THEN u.email ELSE u.username END AS username,
+                     r.status_code,r.elapsed_ms,r.created_at::text created_at FROM kunirank_ai_requests r
               JOIN auth_user u ON u.id=r.user_id ORDER BY r.created_at DESC,r.request_id DESC LIMIT 10
               """),
             count("SELECT count(*) FROM kunirank_member_sessions WHERE expires_at>CURRENT_TIMESTAMP"));
@@ -68,12 +70,17 @@ public class AdminController {
         sessions.requireAdmin(cookie);
         if(q.length()>80 || page<0 || page>10000 || !List.of("all","active","inactive","admin").contains(state))
             throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST);
-        String where="username ILIKE ? ESCAPE '!'"+switch(state) {
+        String where="(username ILIKE ? ESCAPE '!' OR (username LIKE 'oauth!_%' ESCAPE '!' AND email ILIKE ? ESCAPE '!'))"+switch(state) {
             case "active" -> " AND is_active"; case "inactive" -> " AND NOT is_active";
             case "admin" -> " AND (is_staff OR is_superuser)"; default -> "";};
         String term="%"+q.strip().replace("!","!!").replace("%","!%").replace("_","!_")+"%";
-        Long total=jdbc.queryForObject("SELECT count(*) FROM auth_user WHERE "+where,Long.class,term);
-        var items=jdbc.queryForList("SELECT id,username,is_active,(is_staff OR is_superuser) admin,date_joined::text joined FROM auth_user WHERE "+where+" ORDER BY date_joined DESC,id DESC LIMIT 20 OFFSET ?",term,page*20);
+        Long total=jdbc.queryForObject("SELECT count(*) FROM auth_user WHERE "+where,Long.class,term,term);
+        var items=jdbc.queryForList("""
+              SELECT id,
+                     CASE WHEN username LIKE 'oauth!_%' ESCAPE '!' AND NULLIF(BTRIM(email), '') IS NOT NULL
+                          THEN email ELSE username END AS username,
+                     is_active,(is_staff OR is_superuser) admin,date_joined::text joined
+              FROM auth_user WHERE """+where+" ORDER BY date_joined DESC,id DESC LIMIT 20 OFFSET ?",term,term,page*20);
         return Map.of("items",items,"total",total,"page",page,"hasNext",(page+1L)*20<total);
     }
 
