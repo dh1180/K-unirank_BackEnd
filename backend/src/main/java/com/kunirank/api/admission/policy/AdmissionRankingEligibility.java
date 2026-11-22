@@ -11,6 +11,8 @@ public final class AdmissionRankingEligibility {
     private static final List<Rule> RULES=List.of(
         new Rule("shinhan-csat-two","신한대학교",2026,"JEONGSI","수능 일반전형Ⅰ만 (Ⅱ·Ⅲ 제외)","수능 2영역 선택 반영",ADIGA+"0002800"),
         new Rule("shinhan-school-selected","신한대학교",2026,"SUSI","학생부교과 전형","우수 10과목 선택 반영",ADIGA+"0002800"),
+        new Rule("shinhan-dongducheon-csat-two","신한대학교 동두천캠퍼스",2026,"JEONGSI","수능 일반전형Ⅰ만 (Ⅱ·Ⅲ 제외)","수능 2영역 선택 반영",ADIGA+"0002712"),
+        new Rule("shinhan-dongducheon-school-selected","신한대학교 동두천캠퍼스",2026,"SUSI","학생부교과 전형","우수 10과목 선택 반영",ADIGA+"0002712"),
         new Rule("semyung-csat-two","세명대학교",2026,"JEONGSI","수능 전형 중 간호·임상병리·한의예 모집단위 제외","수능 우수 2영역·과목 선택 반영",ADIGA+"0000137"),
         new Rule("semyung-school-selected","세명대학교",2026,"SUSI","학생부교과 전형 (모집단위별 우수 10·15·20과목)","우수 과목 선택 반영",ADIGA+"0000137"),
         new Rule("sungkyul-school-selected","성결대학교",2026,"SUSI","학생부교과 전형","석차등급 상위 12과목 선택 반영",ADIGA+"0000131"),

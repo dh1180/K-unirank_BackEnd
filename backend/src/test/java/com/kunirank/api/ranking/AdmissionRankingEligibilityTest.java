@@ -24,4 +24,9 @@ class AdmissionRankingEligibilityTest {
         assertEquals(false,AdmissionRankingEligibility.restricted(2026,"세명대학교","JEONGSI","수능","일반전형","한의예과"));
         assertEquals(true,AdmissionRankingEligibility.restricted(2026,"세명대학교","SUSI","학생부교과","일반전형","한의예과"));
     }
+    @Test void separatelyVerifiedCampusUsesItsOwnEvidence() {
+        assertEquals(true,AdmissionRankingEligibility.restricted(2026,"신한대학교 동두천캠퍼스","SUSI","학생부교과","학생부우수자전형","간호학과"));
+        assertEquals(false,AdmissionRankingEligibility.restricted(2026,"신한대학교 동두천캠퍼스","JEONGSI","수능","일반전형2","간호학과"));
+        assertTrue(AdmissionRankingEligibility.rules(2026,"SUSI").stream().anyMatch(r->r.university().equals("신한대학교 동두천캠퍼스") && r.sourceUrl().endsWith("0002712")));
+    }
 }

@@ -16,6 +16,7 @@
 |---|---|---|---|---|
 | 2026 | 신한대학교 | 수시 교과 | 우수 10과목 선택 반영 | [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002800) |
 | 2026 | 신한대학교 | 정시 수능 | 일반전형Ⅰ의 2영역 반영. Ⅱ·Ⅲ와 번호 없는 일반전형을 일괄 판정하지 않음 | 동일 근거 |
+| 2026 | 신한대학교 동두천캠퍼스 | 수시 교과·정시 수능 | 캠퍼스의 별도 공식 페이지에서 교과 우수 10과목 및 수능 일반전형Ⅰ의 2영역 반영을 확인. Ⅱ·Ⅲ 구분은 본교와 동일 | [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002712) |
 | 2026 | 세명대학교 | 수시 교과 | 모집단위별 우수 10·15·20과목 선택 반영 | [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000137) |
 | 2026 | 세명대학교 | 정시 수능 | 일반 모집단위 2영역·과목, 간호·임상병리 3영역과 한의예 4영역은 다른 반영 방식으로 구분하여 분모에 포함 | 동일 근거 |
 | 2026 | 성결대학교 | 수시 교과 | 상위 12과목 선택 반영 | [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000131) |
