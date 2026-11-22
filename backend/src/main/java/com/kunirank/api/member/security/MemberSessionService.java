@@ -69,6 +69,16 @@ public class MemberSessionService {
                     "아이디 또는 비밀번호가 올바르지 않습니다.");
         }
         MemberAccount member = found.get();
+        return issue(member);
+    }
+
+    /** Called only after the server has validated the provider's authorization code. */
+    public Login socialLogin(long id) {
+        requireEnabled();
+        return issue(members.byId(id).filter(MemberAccount::active).orElseThrow(this::unauthorizedException));
+    }
+
+    private Login issue(MemberAccount member) {
         long expiry = Instant.now().plusSeconds(3600).getEpochSecond();
         byte[] nonce = new byte[16];
         RANDOM.nextBytes(nonce);
