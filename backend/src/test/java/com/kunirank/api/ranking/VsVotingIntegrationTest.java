@@ -134,7 +134,7 @@ class VsVotingIntegrationTest {
         assertEquals(2, ratings.count());
         assertEquals(1, sessions.findAll().get(0).getVoteCount());
         assertEquals(1, ratings.findAll().stream().filter(r -> r.getWinCount() == 1).count());
-        assertTrue(ratings.findAll().stream().allMatch(r -> Math.abs(r.getRating() - 1500) <= 22.0001));
+        assertTrue(ratings.findAll().stream().allMatch(r -> Math.abs(r.getRating() - 1500) <= 32.0001));
         assertEquals(400, vote(c, c.a, false, null).getStatus());
         assertEquals(1, votes.count());
     }
@@ -190,8 +190,10 @@ class VsVotingIntegrationTest {
         assertTrue(loser.rating() < 1500);
         assertEquals(3000, winner.rating() + loser.rating(), 1e-8);
         assertTrue(winner.rd() <= 150);
-        assertEquals(1522, Glicko2.cappedRating(1500, 1800, 0, 1), 1e-8);
-        assertEquals(1507.7, Glicko2.cappedRating(1500, 1800, 0, .35), 1e-8);
+        assertEquals(1532, Glicko2.cappedRating(1500, 1800, 0, 1), 1e-8);
+        assertEquals(1511.2, Glicko2.cappedRating(1500, 1800, 0, .35), 1e-8);
+        assertEquals(1522, Glicko2.cappedRating(1500, 1800, 15, 1), 1e-8);
+        assertEquals(1514, Glicko2.cappedRating(1500, 1800, 35, 1), 1e-8);
         assertEquals(1500, Glicko2.cappedRating(1500, 1800, 0, 0), 1e-8);
     }
 }

@@ -80,13 +80,26 @@ public final class Glicko2 {
     }
 
     public static State effective(State s) {
-        return new State(s.rating, Math.min(150, Math.max(30, Math.min(350, s.rd))), s.volatility);
+        return new State(s.rating, Math.max(35, Math.min(350, s.rd)), Math.max(0.03, Math.min(0.15, s.volatility)));
     }
 
     public static double cappedRating(double before, double proposed, long matches, double weight) {
         if (weight <= 0) return before;
-        double cap = matches < 20 ? 22.0 : 16.0;
+        double cap = matches < 10 ? 32.0 : matches < 30 ? 22.0 : 14.0;
         double delta = Math.max(-cap * weight, Math.min(cap * weight, (proposed - before) * weight));
         return before + delta;
+    }
+
+    public static double weightedStep(double before, double proposed, double weight) {
+        if (weight <= 0) return before;
+        double clamped = Math.min(1.0, weight);
+        return before + (proposed - before) * clamped;
+    }
+
+    public static double sessionFatigueWeight(long pairRepeats, long schoolAppearances) {
+        double pairWeight = pairRepeats == 0 ? 1.0 : pairRepeats == 1 ? 0.35 : 0.0;
+        if (pairWeight <= 0) return 0.0;
+        double fatigue = Math.max(0.25, 1.0 / (1.0 + 0.15 * Math.max(0L, schoolAppearances)));
+        return pairWeight * fatigue;
     }
 }

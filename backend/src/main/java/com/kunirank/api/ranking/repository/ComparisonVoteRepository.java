@@ -27,4 +27,12 @@ public interface ComparisonVoteRepository extends JpaRepository<ComparisonVote, 
       """)
     long previous(@Param("session") UUID session, @Param("board") Long board,
                   @Param("a") Long a, @Param("b") Long b);
+    @Query("""
+      select count(v) from ComparisonVote v
+      where v.session.id = :session and v.board.id = :board
+        and v.skipped = false
+        and (v.universityA.id = :university or v.universityB.id = :university)
+      """)
+    long previousForUniversity(@Param("session") UUID session, @Param("board") Long board,
+                               @Param("university") Long university);
 }

@@ -23,7 +23,8 @@ public interface UniversityRatingRepository extends JpaRepository<UniversityRati
        join fetch rating.university university
        where rating.board = :board and university.active = true
          and rating.matchCount >= 0
-       order by rating.rating desc, university.name asc
+       order by (rating.rating - 0.35 * case when rating.ratingDeviation > 60.0 then rating.ratingDeviation - 60.0 else 0.0 end) desc,
+                rating.rating desc, university.name asc
        """)
     List<UniversityRating> findActiveRatings(@Param("board") RankingBoard board, Pageable pageable);
 }

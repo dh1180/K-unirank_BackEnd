@@ -227,6 +227,8 @@ public class VsService {
                 .orElseThrow(() -> bad("비활성 대학입니다."));
         University selected = req.skipped() ? null : req.selectedUniversity().equals(a.getId()) ? a : b;
         long previous = votes.previous(session.getId(), board.getId(), a.getId(), b.getId());
+        long prevA = votes.previousForUniversity(session.getId(), board.getId(), a.getId());
+        long prevB = votes.previousForUniversity(session.getId(), board.getId(), b.getId());
         ComparisonVote vote = votes.saveAndFlush(new ComparisonVote(board, session, a, b, selected, req.skipped()));
         session.increment();
         if (!req.skipped()) {
@@ -237,7 +239,9 @@ public class VsService {
             UniversityRating highRating=ratings.findForVote(board.getId(),high.getId())
                     .orElseGet(()->ratings.saveAndFlush(new UniversityRating(board,high)));
             UniversityRating ratingA=low==a?lowRating:highRating,ratingB=low==a?highRating:lowRating;
-            double weight = previous == 0 ? 1 : previous == 1 ? .35 : 0;
+            double weightA = Glicko2.sessionFatigueWeight(previous, prevA);
+            double weightB = Glicko2.sessionFatigueWeight(previous, prevB);
+            double weight = Math.min(weightA, weightB);
             if (weight > 0) {
                 Glicko2.State beforeA = Glicko2.effective(new Glicko2.State(ratingA.getRating(),
                         ratingA.getRatingDeviation(), ratingA.getVolatility()));
@@ -246,10 +250,16 @@ public class VsService {
                 boolean aWon = selected.getId().equals(a.getId());
                 Glicko2.State afterA = Glicko2.update(beforeA, beforeB, aWon ? 1 : 0);
                 Glicko2.State afterB = Glicko2.update(beforeB, beforeA, aWon ? 0 : 1);
-                ratingA.record(Glicko2.cappedRating(ratingA.getRating(), afterA.rating(),
-                        ratingA.getMatchCount(), weight), afterA.rd(), afterA.volatility(), aWon);
-                ratingB.record(Glicko2.cappedRating(ratingB.getRating(), afterB.rating(),
-                        ratingB.getMatchCount(), weight), afterB.rd(), afterB.volatility(), !aWon);
+                ratingA.record(
+                        Glicko2.cappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight),
+                        Glicko2.weightedStep(beforeA.rd(), afterA.rd(), weight),
+                        Glicko2.weightedStep(beforeA.volatility(), afterA.volatility(), weight),
+                        aWon);
+                ratingB.record(
+                        Glicko2.cappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight),
+                        Glicko2.weightedStep(beforeB.rd(), afterB.rd(), weight),
+                        Glicko2.weightedStep(beforeB.volatility(), afterB.volatility(), weight),
+                        !aWon);
             } else {
                 boolean aWon = selected.getId().equals(a.getId());
                 ratingA.record(ratingA.getRating(), ratingA.getRatingDeviation(), ratingA.getVolatility(), aWon);
