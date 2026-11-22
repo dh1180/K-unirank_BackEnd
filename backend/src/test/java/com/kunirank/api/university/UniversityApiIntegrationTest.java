@@ -4,6 +4,8 @@ import com.kunirank.api.university.entity.University;
 import com.kunirank.api.admission.entity.RecruitmentUnit;
 import com.kunirank.api.admission.repository.RecruitmentUnitRepository;
 import com.kunirank.api.university.repository.UniversityRepository;
+import com.kunirank.api.university.repository.UniversityCampusRepository;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,10 +42,13 @@ class UniversityApiIntegrationTest {
     private UniversityRepository repository;
     @Autowired
     private RecruitmentUnitRepository unitRepository;
+    @Autowired private UniversityCampusRepository campusRepository;
+    @Autowired private JdbcTemplate jdbc;
 
     @BeforeEach
     void setUp() {
         unitRepository.deleteAll();
+        campusRepository.deleteAll();
         repository.deleteAll();
         repository.saveAll(List.of(
                 new University("Alpha University", "서울", true),
@@ -133,5 +138,30 @@ class UniversityApiIntegrationTest {
         mockMvc.perform(get("/api/v1/universities").param("q", "%"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalCount").value(0));
+    }
+    @Test
+    void campusAddressesAreDeduplicatedAndLinkBothWaysWithoutMatchingDifferentSchools() throws Exception {
+        var main=repository.save(new University("중앙대학교","서울",true));
+        var campus=repository.save(new University("중앙대학교 다빈치캠퍼스","경기",true));
+        var different=repository.save(new University("중앙승가대학교","경기",true));
+        var inactive=repository.save(new University("중앙대학교 폐지캠퍼스","경기",false));
+        jdbc.update("UPDATE universities SET address=? WHERE university_id=?","서울특별시 동작구 흑석로 84 (중앙대학교)",main.getId());
+        jdbc.update("UPDATE universities SET address=? WHERE university_id=?","경기도 안성시 대덕면 서동대로 4726",campus.getId());
+        jdbc.update("INSERT INTO university_campuses(university_id,source,campus_name,address) VALUES (?,?,?,?)",main.getId(),"ADIGA","서울캠퍼스","서울 동작구 흑석로 84");
+        jdbc.update("INSERT INTO university_campuses(university_id,source,campus_name,address) VALUES (?,?,?,?)",campus.getId(),"CAREER_NET","제2캠퍼스","경기 안성시 대덕면 서동대로 4726 (중앙대학교)");
+        for(var university:List.of(main,campus))mockMvc.perform(get("/api/v1/universities/{id}",university.getId()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.campuses.length()").value(2))
+                .andExpect(jsonPath("$.campuses[?(@.universityId=="+main.getId()+")]").isNotEmpty())
+                .andExpect(jsonPath("$.campuses[?(@.universityId=="+campus.getId()+")]").isNotEmpty())
+                .andExpect(jsonPath("$.campuses[?(@.universityId=="+different.getId()+")]").isEmpty())
+                .andExpect(jsonPath("$.campuses[?(@.universityId=="+inactive.getId()+")]").isEmpty());
+    }
+    @Test
+    void kangwonIncludesFiveVerifiedCampusAddressesEvenWhenOnlyOneUniversityPageExists() throws Exception {
+        var university=repository.save(new University("강원대학교","강원",true));
+        mockMvc.perform(get("/api/v1/universities/{id}",university.getId()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.campuses.length()").value(5))
+                .andExpect(jsonPath("$.campuses[?(@.label=='도계캠퍼스')].address").value("강원특별자치도 삼척시 도계읍 황조길 346"))
+                .andExpect(jsonPath("$.campuses[?(@.label=='강릉캠퍼스')].sourceUrl").isNotEmpty());
     }
 }
