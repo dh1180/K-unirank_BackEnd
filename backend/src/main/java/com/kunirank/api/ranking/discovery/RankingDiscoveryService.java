@@ -23,9 +23,14 @@ public class RankingDiscoveryService {
     public record Metric(String slug, String code, String label, String category, String kind,
                          boolean ascending, String description) {}
     public record Card(Metric metric, Integer year, int universityCount) {}
-    public record Row(int rank, long universityId, String name, String logoPath, String region,
-                      BigDecimal value, int sampleCount, String sourceUrl, int year) {
-        Row ranked(int rank) { return new Row(rank, universityId, name, logoPath, region, value, sampleCount, sourceUrl, year); }
+    public record Row(Integer rank, long universityId, String name, String logoPath, String region,
+                      BigDecimal value, int sampleCount, String sourceUrl, int year,AdmissionRankingReview.Assessment rankAssessment) {
+        public Row(Integer rank,long id,String name,String logo,String region,BigDecimal value,int count,String url,int year) {
+            this(rank,id,name,logo,region,value,count,url,year,null);
+        }
+        boolean held() {return rankAssessment!=null && rankAssessment.held();}
+        Row ranked(Integer rank) { return new Row(rank, universityId, name, logoPath, region, value, sampleCount, sourceUrl, year,rankAssessment); }
+        Row reviewed(AdmissionRankingReview.Assessment assessment) {return new Row(rank,universityId,name,logoPath,region,value,sampleCount,sourceUrl,year,assessment);}
     }
     public record Page(Metric metric, Integer selectedYear, List<Integer> availableYears,
                        List<String> regions, int totalCount, int page, int size, boolean hasNext, List<Row> items) {}
@@ -42,9 +47,11 @@ public class RankingDiscoveryService {
     private final AdmissionResultRepository results;
     private final AdmissionMetricRepository metrics;
     private final CleanAdmissionAggregates aggregates;
+    private final AdmissionRankingReview review;
 
-    public RankingDiscoveryService(JdbcTemplate jdbc, AdmissionResultRepository results, AdmissionMetricRepository metrics,CleanAdmissionAggregates aggregates) {
+    public RankingDiscoveryService(JdbcTemplate jdbc, AdmissionResultRepository results, AdmissionMetricRepository metrics,CleanAdmissionAggregates aggregates,AdmissionRankingReview review) {
         this.jdbc=jdbc; this.results=results; this.metrics=metrics;this.aggregates=aggregates;
+        this.review=review;
     }
     public List<Card> catalog() {
         return INDICATORS.stream().map(spec -> {
@@ -124,18 +131,25 @@ public class RankingDiscoveryService {
             // Django's college aggregator sorts in Python; preserve its Unicode name tie-break.
             rows.sort(Comparator.comparing(Row::name));
         }
+        if(chosen!=null && !college) {
+            var assessments=review.assess(chosen,phase,susi?"학생부교과":"수능",code);
+            rows=rows.stream().map(row->row.reviewed(assessments.get(row.universityId()))).toList();
+        }
         return paginate(spec,chosen,years,rows,query,region,page,size);
     }
     private Page paginate(Metric metric,Integer year,List<Integer> years,List<Row> source,String query,String region,int page,int size) {
         Comparator<Row> order=Comparator.comparing(Row::value);
         if(!metric.ascending()) order=order.reversed();
         // Stable value sort preserves PostgreSQL collation for official/aggregate ties.
-        List<Row> sorted=source.stream().sorted(order).toList();
+        final Comparator<Row> values=order;
+        List<Row> sorted=source.stream().sorted((a,b)->a.held()!=b.held()?Boolean.compare(a.held(),b.held()):a.held()?a.name().compareTo(b.name()):values.compare(a,b)).toList();
         List<String> regions=sorted.stream().map(Row::region).filter(Objects::nonNull).filter(r->!r.isBlank()).distinct().sorted().toList();
         String q=query==null?"":query.strip().toLowerCase(Locale.ROOT);
         List<Row> filtered=new ArrayList<>();
+        int rank=0;
         for(int i=0;i<sorted.size();i++) {
-            Row row=sorted.get(i).ranked(i+1);
+            Row item=sorted.get(i);
+            Row row=item.ranked(item.held()?null:++rank);
             if((q.isBlank()||row.name().toLowerCase(Locale.ROOT).contains(q)) && (region==null||region.isBlank()||region.equals(row.region()))) filtered.add(row);
         }
         int start=(int)Math.min((long)Math.max(0,page)*size,filtered.size()),end=Math.min(start+size,filtered.size());

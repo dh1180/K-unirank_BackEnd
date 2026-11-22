@@ -99,6 +99,49 @@ class RankingDiscoveryIntegrationTest {
         long result=jdbc.queryForObject("INSERT INTO admission_results(university_id,source_id,recruitment_unit_id,admission_year,admission_phase,selection_category,selection_name,recruitment_group,recruitment_count) VALUES (?,?,?,2026,'SUSI','학생부교과','일반전형','',?) RETURNING result_id",Long.class,university,source,major,weight);
         jdbc.update("INSERT INTO admission_metrics(result_id,metric_code,value,unit) VALUES (?,?,?,?)",result,metric,value,unit);
     }
+    long reviewedResult(long university,long major,String selection,String phase,String code,double value) {
+        long source=jdbc.queryForObject("INSERT INTO admission_sources(university_id,admission_year,source_type,source_url,document_title,collected_at,checksum) VALUES (?,2026,'ADIGA','','',now(),'') RETURNING source_id",Long.class,university);
+        long id=jdbc.queryForObject("INSERT INTO admission_results(university_id,source_id,recruitment_unit_id,admission_year,admission_phase,selection_category,selection_name,recruitment_group,recruitment_count) VALUES (?,?,?,2026,?,?,?,'',10) RETURNING result_id",Long.class,university,source,major,phase,"SUSI".equals(phase)?"학생부교과":"수능",selection);
+        jdbc.update("INSERT INTO admission_metrics(result_id,metric_code,value,unit) VALUES (?,?,?,?)",id,code,value,code.contains("CONVERTED")?"점":code.contains("GRADE")?"등급":"백분위");
+        return id;
+    }
+    long reviewedMajor(long university,String name) {
+        return jdbc.queryForObject("INSERT INTO recruitment_units(university_id,name,college_name,is_active) VALUES (?,?,'',true) RETURNING recruitment_unit_id",Long.class,university,name);
+    }
+    void storedReviewAggregate(long university,String phase,double value) {
+        jdbc.update("INSERT INTO admission_aggregates(university_id,admission_year,admission_phase,selection_category,metric_code,value,sample_count) VALUES (?,2026,?,?,?, ?,3)",university,phase,"SUSI".equals(phase)?"학생부교과":"수능","SUSI".equals(phase)?"STUDENT_GRADE_70_CUT":"CSAT_PERCENTILE_MEAN_70_CUT",value);
+    }
+    @Test void majorityHoldsUniversityIncludingMedicalRowsWithoutDeletingValuesOrConsumingRankNumbers() throws Exception {
+        jdbc.update("UPDATE universities SET name='세명대학교' WHERE university_id=?",a);
+        long first=reviewedMajor(a,"경영학과"),second=reviewedMajor(a,"공학과"),medical=reviewedMajor(a,"한의예과");
+        reviewedResult(a,first,"일반전형","JEONGSI","CSAT_CONVERTED_SCORE_70_CUT",950);
+        reviewedResult(a,first,"일반전형","JEONGSI","CSAT_CONVERTED_SCORE_50_CUT",960); // Same result pair/publication is one combination.
+        reviewedResult(a,second,"일반전형","JEONGSI","CSAT_CONVERTED_SCORE_70_CUT",940);
+        reviewedResult(a,medical,"일반전형","JEONGSI","CSAT_PERCENTILE_MEAN_70_CUT",98);
+        storedReviewAggregate(a,"JEONGSI",98);storedReviewAggregate(b,"JEONGSI",80);
+        mvc.perform(get("/api/v1/rankings/admissions").param("phase","JEONGSI"))
+            .andExpect(jsonPath("$.totalCount").value(2)).andExpect(jsonPath("$.items[0].name").value("나대학"))
+            .andExpect(jsonPath("$.items[0].rank").value(1)).andExpect(jsonPath("$.items[1].rank").isEmpty())
+            .andExpect(jsonPath("$.items[1].value").value(98)).andExpect(jsonPath("$.items[1].rankAssessment.held").value(true))
+            .andExpect(jsonPath("$.items[1].rankAssessment.totalCount").value(3)).andExpect(jsonPath("$.items[1].rankAssessment.selectiveCount").value(2));
+        mvc.perform(get("/api/v1/rankings/admissions").param("phase","JEONGSI").param("q","세명"))
+            .andExpect(jsonPath("$.items[0].rank").isEmpty()).andExpect(jsonPath("$.items[0].value").value(98));
+        org.junit.jupiter.api.Assertions.assertEquals(4,jdbc.queryForObject("SELECT count(*) FROM admission_results WHERE university_id=?",Integer.class,a));
+    }
+    @Test void halfAndUnreviewedCasesKeepRanksAndDuplicatePublicationsNeverCreateMajority() throws Exception {
+        jdbc.update("UPDATE universities SET name='신한대학교' WHERE university_id=?",a);
+        long one=reviewedMajor(a,"컴퓨터학과"),two=reviewedMajor(a,"간호학과");
+        reviewedResult(a,one,"일반전형Ⅰ","JEONGSI","CSAT_PERCENTILE_MEAN_70_CUT",95);
+        reviewedResult(a,one,"일반전형Ⅰ","JEONGSI","CSAT_PERCENTILE_MEAN_50_CUT",96);
+        reviewedResult(a,two,"일반전형Ⅱ","JEONGSI","CSAT_PERCENTILE_MEAN_70_CUT",90);
+        storedReviewAggregate(a,"JEONGSI",92);
+        mvc.perform(get("/api/v1/rankings/admissions").param("phase","JEONGSI"))
+            .andExpect(jsonPath("$.items[0].rank").value(1)).andExpect(jsonPath("$.items[0].rankAssessment.held").value(false))
+            .andExpect(jsonPath("$.items[0].rankAssessment.totalCount").value(2));
+        reviewedResult(a,reviewedMajor(a,"의예과"),"일반전형Ⅰ","JEONGSI","CSAT_PERCENTILE_MEAN_70_CUT",99);
+        mvc.perform(get("/api/v1/rankings/admissions").param("phase","JEONGSI"))
+            .andExpect(jsonPath("$.items[0].rank").isEmpty());
+    }
     @Test void voteReferenceUsesWeightedSameYearCutsAndScoreFallbackWithoutMixingUnits() throws Exception {
         result(a,3,30,"등급","STUDENT_GRADE_70_CUT");
         jdbc.update("INSERT INTO admission_aggregates(university_id,admission_year,admission_phase,selection_category,metric_code,aggregation_method,value) VALUES (?,2026,'SUSI','학생부교과','STUDENT_GRADE_70_CUT','SIMPLE_AVERAGE',4),(?,2026,'SUSI','학생부교과','STUDENT_GRADE_70_CUT','WEIGHTED_BY_RECRUITMENT',3),(?,2026,'SUSI','학생부교과','CONVERTED_SCORE_50_CUT','SIMPLE_AVERAGE',900),(?,2026,'JEONGSI','수능','CSAT_CONVERTED_SCORE_50_CUT','SIMPLE_AVERAGE',650),(?,2025,'SUSI','학생부교과','STUDENT_GRADE_50_CUT','SIMPLE_AVERAGE',2)",a,a,a,a,a);
