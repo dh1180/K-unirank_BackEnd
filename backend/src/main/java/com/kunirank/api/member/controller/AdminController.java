@@ -14,7 +14,7 @@ public class AdminController {
                            List<Stat> stats, long suspiciousPercentiles, long shingyeongjuExcluded,
                            long votesToday, long skipsToday, List<Map<String,Object>> activity,
                            Map<String,Object> aiUsage, List<Map<String,Object>> recentAiRequests,
-                           long activeSessions) {}
+                           long activeSessions, long socialMembers, List<Map<String,Object>> topUniversities) {}
     private final MemberSessionService sessions;
     private final JdbcTemplate jdbc;
     public AdminController(MemberSessionService sessions,JdbcTemplate jdbc) {this.sessions=sessions;this.jdbc=jdbc;}
@@ -55,12 +55,33 @@ public class AdminController {
               WHERE created_at>=date_trunc('day',CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Seoul') AT TIME ZONE 'Asia/Seoul'
               """),
             jdbc.queryForList("""
-              SELECT CASE WHEN u.username LIKE 'oauth!_%' ESCAPE '!' AND NULLIF(BTRIM(u.email), '') IS NOT NULL
-                          THEN u.email ELSE u.username END AS username,
-                     r.status_code,r.elapsed_ms,r.created_at::text created_at FROM kunirank_ai_requests r
-              JOIN auth_user u ON u.id=r.user_id ORDER BY r.created_at DESC,r.request_id DESC LIMIT 10
+              SELECT CASE WHEN u.username LIKE 'oauth!_%' ESCAPE '!'
+                          THEN COALESCE(NULLIF(BTRIM(s.email), ''), NULLIF(BTRIM(s.nickname), ''), u.username)
+                          ELSE u.username END AS username,
+                     s.nickname AS nickname,
+                     (u.username LIKE 'oauth!_%' ESCAPE '!') AS social,
+                     r.status_code,r.elapsed_ms,r.created_at::text created_at
+              FROM kunirank_ai_requests r
+              JOIN auth_user u ON u.id=r.user_id
+              LEFT JOIN LATERAL (
+                SELECT email, nickname FROM kunirank_social_accounts WHERE user_id=u.id ORDER BY created_at LIMIT 1
+              ) s ON true
+              ORDER BY r.created_at DESC,r.request_id DESC LIMIT 10
               """),
-            count("SELECT count(*) FROM kunirank_member_sessions WHERE expires_at>CURRENT_TIMESTAMP"));
+            count("SELECT count(*) FROM kunirank_member_sessions WHERE expires_at>CURRENT_TIMESTAMP"),
+            count("SELECT count(DISTINCT user_id) FROM kunirank_social_accounts"),
+            jdbc.queryForList("""
+              SELECT u.university_id, u.name,
+                     count(*) FILTER(WHERE v.selected_university_id=u.university_id) AS win_count,
+                     count(*) AS match_count
+              FROM comparison_votes v
+              JOIN universities u ON (u.university_id=v.university_a_id OR u.university_id=v.university_b_id) AND u.is_active
+              WHERE NOT v.skipped AND v.created_at>=CURRENT_TIMESTAMP-INTERVAL '7 days'
+              GROUP BY u.university_id, u.name
+              HAVING count(*) > 0
+              ORDER BY win_count DESC, match_count DESC, u.name ASC
+              LIMIT 5
+              """));
     }
 
     @GetMapping("/members")
@@ -70,17 +91,21 @@ public class AdminController {
         sessions.requireAdmin(cookie);
         if(q.length()>80 || page<0 || page>10000 || !List.of("all","active","inactive","admin").contains(state))
             throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST);
-        String where="(username ILIKE ? ESCAPE '!' OR (username LIKE 'oauth!_%' ESCAPE '!' AND email ILIKE ? ESCAPE '!'))"+switch(state) {
-            case "active" -> " AND is_active"; case "inactive" -> " AND NOT is_active";
-            case "admin" -> " AND (is_staff OR is_superuser)"; default -> "";};
+        String where="(u.username ILIKE ? ESCAPE '!' OR coalesce(s.email,'') ILIKE ? ESCAPE '!' OR coalesce(s.nickname,'') ILIKE ? ESCAPE '!')"+switch(state) {
+            case "active" -> " AND u.is_active"; case "inactive" -> " AND NOT u.is_active";
+            case "admin" -> " AND (u.is_staff OR u.is_superuser)"; default -> "";};
         String term="%"+q.strip().replace("!","!!").replace("%","!%").replace("_","!_")+"%";
-        Long total=jdbc.queryForObject("SELECT count(*) FROM auth_user WHERE "+where,Long.class,term,term);
+        String from=" FROM auth_user u LEFT JOIN LATERAL (SELECT email, nickname FROM kunirank_social_accounts WHERE user_id=u.id ORDER BY created_at LIMIT 1) s ON true WHERE "+where;
+        Long total=jdbc.queryForObject("SELECT count(*)"+from,Long.class,term,term,term);
         var items=jdbc.queryForList("""
-              SELECT id,
-                     CASE WHEN username LIKE 'oauth!_%' ESCAPE '!' AND NULLIF(BTRIM(email), '') IS NOT NULL
-                          THEN email ELSE username END AS username,
-                     is_active,(is_staff OR is_superuser) admin,date_joined::text joined
-              FROM auth_user WHERE """+where+" ORDER BY date_joined DESC,id DESC LIMIT 20 OFFSET ?",term,term,page*20);
+              SELECT u.id,
+                     CASE WHEN u.username LIKE 'oauth!_%' ESCAPE '!'
+                          THEN COALESCE(NULLIF(BTRIM(s.email), ''), NULLIF(BTRIM(s.nickname), ''), u.username)
+                          ELSE u.username END AS username,
+                     s.nickname AS nickname,
+                     (u.username LIKE 'oauth!_%' ESCAPE '!') AS social,
+                     u.is_active,(u.is_staff OR u.is_superuser) admin,u.date_joined::text joined
+              """+from+" ORDER BY u.date_joined DESC,u.id DESC LIMIT 20 OFFSET ?",term,term,term,page*20);
         return Map.of("items",items,"total",total,"page",page,"hasNext",(page+1L)*20<total);
     }
 
