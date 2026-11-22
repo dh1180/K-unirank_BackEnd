@@ -24,11 +24,13 @@ public class UniversityService {
 
     private final UniversityRepository universityRepository;
     private final RecruitmentUnitRepository recruitmentUnitRepository;
+    private final UniversityCampusService campusService;
 
     public UniversityService(UniversityRepository universityRepository,
-                             RecruitmentUnitRepository recruitmentUnitRepository) {
+                             RecruitmentUnitRepository recruitmentUnitRepository,UniversityCampusService campusService) {
         this.universityRepository = universityRepository;
         this.recruitmentUnitRepository = recruitmentUnitRepository;
+        this.campusService=campusService;
     }
 
     @Transactional(readOnly = true)
@@ -44,7 +46,7 @@ public class UniversityService {
                 .stream()
                 .map(UniversityDetailResponse.UnitSummary::from)
                 .toList();
-        return UniversityDetailResponse.from(university, units);
+        return UniversityDetailResponse.from(university, units,campusService.locations(university));
     }
 
     @Transactional(readOnly = true)
