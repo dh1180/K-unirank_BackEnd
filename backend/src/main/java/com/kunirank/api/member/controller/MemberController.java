@@ -18,12 +18,15 @@ public class MemberController {
     private final MemberSessionService sessions;
     private final boolean secure;
     private final com.kunirank.api.member.service.RegistrationService registration;
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     public MemberController(MemberSessionService sessions, com.kunirank.api.member.service.RegistrationService registration,
-                            @Value("${MEMBER_COOKIE_SECURE:true}") boolean secure) {
+                            @Value("${MEMBER_COOKIE_SECURE:true}") boolean secure,
+                            org.springframework.jdbc.core.JdbcTemplate jdbc) {
         this.sessions = sessions;
         this.registration = registration;
         this.secure = secure;
+        this.jdbc = jdbc;
     }
 
     public record Credentials(@NotBlank @Size(max = 150) String username,
@@ -62,10 +65,17 @@ public class MemberController {
     }
 
     @GetMapping("/me")
-    public MemberAccount.PublicProfile me(
+    public Object me(
             @CookieValue(name = "kunirank_member", required = false) String session) {
-        return sessions.requireMember(session).publicProfile();
+        var member=sessions.requireMember(session);
+        if(member.username().startsWith("oauth_")) {
+            var profiles=jdbc.query("SELECT nickname,email FROM kunirank_social_accounts WHERE user_id=? ORDER BY created_at LIMIT 1",
+                (rs,n)->new SocialProfile(member.id(),member.username(),member.admin(),rs.getString(1),rs.getString(2)),member.id());
+            if(!profiles.isEmpty())return profiles.getFirst();
+        }
+        return member.publicProfile();
     }
+    public record SocialProfile(long id,String username,boolean admin,String nickname,String email) {}
 
     @PostMapping("/logout")
     public void logout(@CookieValue(name = "kunirank_member", required = false) String session,

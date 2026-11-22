@@ -32,6 +32,7 @@ public class MemberDeploymentFilter extends OncePerRequestFilter {
                 || path.matches("/api/v1/member/favorites/(universities|units)")
                 || path.matches("/api/v1/admin/(overview|members|quality)"));
         boolean write=("POST".equals(method) && (path.matches("/api/v1/member/(login|logout|register|link-vote-session)") || path.equals("/api/v1/member/ai/usage")))
+                || ("POST".equals(method) && path.matches("/api/v1/member/oauth/kakao/(start|complete)"))
                 || (Set.of("PUT","DELETE").contains(method)
                     && path.matches("/api/v1/member/favorites/(universities|units)/[1-9][0-9]*"));
         if (!read && !write) {reject(res,404,"지원하지 않는 요청입니다.");return;}
@@ -40,10 +41,10 @@ public class MemberDeploymentFilter extends OncePerRequestFilter {
             reject(res,403,"인증되지 않은 서비스입니다.");return;
         }
         if (write && !origins.contains(req.getHeader("Origin"))) {reject(res,403,"요청 출처가 올바르지 않습니다.");return;}
-        if (path.endsWith("/login") || path.endsWith("/register")) {
+        if (path.endsWith("/login") || path.endsWith("/register") || path.startsWith("/api/v1/member/oauth/")) {
             String network=req.getHeader("X-Member-Network-Key");
             if (req.getContentType()==null || !req.getContentType().startsWith("application/json")
-                    || req.getContentLengthLong()>2048 || network==null || !network.matches("[a-f0-9]{64}")) {
+                    || req.getContentLengthLong()>(path.startsWith("/api/v1/member/oauth/")?4096:2048) || network==null || !network.matches("[a-f0-9]{64}")) {
                 reject(res,400,"로그인 요청 형식이 잘못되었습니다.");return;
             }
             if (!store.attempt((path.endsWith("/register")?"signup:":"network:")+network,path.endsWith("/register")?5:30,path.endsWith("/register")?3600:600)) {res.setHeader("Retry-After","600");reject(res,429,"잠시 후 다시 로그인해 주세요.");return;}
