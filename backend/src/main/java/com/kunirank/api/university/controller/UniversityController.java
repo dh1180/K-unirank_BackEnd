@@ -25,6 +25,28 @@ public class UniversityController {
     public UniversityDetailResponse detail(@PathVariable @Min(1) Long id) {
         return universityService.findUniversity(id);
     }
+
+    @GetMapping("/{id}/criteria")
+    public java.util.Map<String, Object> criteria(@PathVariable @Min(1) Long id) {
+        return com.kunirank.api.admission.policy.AdmissionCriteriaCatalog.findByUniversityId(id)
+                .<java.util.Map<String, Object>>map(e -> {
+                    var m = new java.util.LinkedHashMap<String, Object>();
+                    m.put("available", true);
+                    m.put("universityId", e.universityId());
+                    m.put("university", e.university());
+                    m.put("year", e.year());
+                    m.put("sourceUrl", e.sourceUrl());
+                    m.put("csatMinimum", e.csatMinimum());
+                    m.put("susiReflection", e.susiReflection());
+                    m.put("jeongsiReflection", e.jeongsiReflection());
+                    m.put("susiSelectiveHold", e.susiSelectiveHold());
+                    m.put("susiHoldReason", e.susiHoldReason());
+                    m.put("jeongsiSelectiveHold", e.jeongsiSelectiveHold());
+                    m.put("jeongsiHoldReason", e.jeongsiHoldReason());
+                    return m;
+                })
+                .orElseGet(() -> java.util.Map.of("available", false, "universityId", id));
+    }
     @GetMapping("/regions")
     public java.util.List<String> regions() { return universityService.regions(); }
 
