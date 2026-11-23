@@ -844,7 +844,7 @@
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
-    "admissionsUrl": "https://ipsi2.uwayapply.com/2027/ksi/khu/?CHA=1",
+    "admissionsUrl": "https://iphak.khu.ac.kr/",
     "guidePageUrl": null,
     "officialPdfs": [
       {
@@ -4689,7 +4689,7 @@
     "susiHoldReason": "석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
-    "admissionsUrl": "https://trs03.uwayapply.com/0384K6BK8TAVVVVVVUONEE/login",
+    "admissionsUrl": null,
     "guidePageUrl": null,
     "officialPdfs": [
       {
@@ -8409,7 +8409,7 @@
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
-    "admissionsUrl": "https://trs03.uwayapply.com/038TK6BK8DAK000000ONEE/login",
+    "admissionsUrl": null,
     "guidePageUrl": null,
     "officialPdfs": [],
     "resultsPageUrl": null
@@ -8427,7 +8427,7 @@
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
-    "admissionsUrl": "https://trs03.uwayapply.com/038TK6BK8DAK000000ONEE/login",
+    "admissionsUrl": null,
     "guidePageUrl": null,
     "officialPdfs": [
       {
@@ -8464,7 +8464,7 @@
     "susiHoldReason": "석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
-    "admissionsUrl": "https://trs03.uwayapply.com/0384K6BK8TAVVVVVVUONEE/login",
+    "admissionsUrl": null,
     "guidePageUrl": null,
     "officialPdfs": [],
     "resultsPageUrl": null
