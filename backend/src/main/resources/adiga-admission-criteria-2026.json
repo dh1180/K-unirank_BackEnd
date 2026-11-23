@@ -640,7 +640,20 @@
     "sourceUrl": null,
     "admissionsUrl": "https://efms.kbu.ac.kr/efms/CMS/Board/Board.do?mCode=MN035&mode=view&mgr_seq=40&board_seq=232454",
     "guidePageUrl": "https://efms.kbu.ac.kr/efms/CMS/Contents/Contents.do?mCode=MN030",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 경복대학교 모집요강 PDF",
+        "url": "https://efms.kbu.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/11/m6YT2azkLD6bULl4.PDF",
+        "year": 2026,
+        "phase": null
+      },
+      {
+        "title": "PDF 파일 다운로드",
+        "url": "https://efms.kbu.ac.kr/efms/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciwzMDg3MSxZ",
+        "year": null,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -795,7 +808,20 @@
     "jeongsiHoldReason": "수능 4개 영역 중 2개 영역 선택 반영",
     "admissionsUrl": "https://kscms.ks.ac.kr/ipsi/intro.do",
     "guidePageUrl": "http://kscms.ks.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN025",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 경성대학교 모집요강 PDF",
+        "url": "https://kscms.ks.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/8/L1NmBKIjHfbh2XkE.PDF",
+        "year": 2026,
+        "phase": null
+      },
+      {
+        "title": "PDF파일 다운로드",
+        "url": "https://kscms.ks.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciwyMDkxMDEsWQ==",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -813,7 +839,32 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.ikw.ac.kr/ipsi/main.tc",
     "guidePageUrl": "https://www.ikw.ac.kr/ipsi/page/2413/1606.tc",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "pdf 저장",
+        "url": "https://www.ikw.ac.kr/resources/templates/ipsi/assets/file/susi_2027_3.pdf?2025_2",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "2027학년도 경운대학교 수시 모집요강 PDF",
+        "url": "https://www.ikw.ac.kr/resources/templates/ipsi/assets/file/susi_2027_3.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "2027학년도 경운대학교 수시 모집요강 PDF",
+        "url": "https://www.ikw.ac.kr/resources/templates/ipsi/assets/file/susi_2027_wonseo.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "2026학년도 경운대학교 수시 모집요강 PDF",
+        "url": "https://www.ikw.ac.kr/resources/templates/ipsi/assets/file/susi_nongchucheon.pdf",
+        "year": null,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -831,7 +882,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.ginue.ac.kr/ipsi/Main.do",
     "guidePageUrl": "http://ipsi.ginue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN019",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2027학년도 수시모집 신입생 모집요강.pdf&nbsp; (531KB)",
+        "url": "https://ipsi.ginue.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNzczNTIsWQ==",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "http://ipsi.ginue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN020"
   },
   {
@@ -1471,7 +1529,26 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.kunsan.ac.kr/iphak/index.kunsan",
     "guidePageUrl": "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000001212002000000",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "view",
+        "url": "https://www.kunsan.ac.kr/pdf/2021.pdf",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "2026학년도 국립군산대학교 모집요강 PDF",
+        "url": "https://www.kunsan.ac.kr/upload_data/board_data/CNT_ATCHDOWN/178709795588027.pdf",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "2026학년도 국립군산대학교 모집요강 PDF",
+        "url": "https://www.kunsan.ac.kr/upload_data/board_data/CNT_ATCHDOWN/163633797047413.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000001227002000000"
   },
   {
@@ -1923,7 +2000,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "http://ipsi.daegu.ac.kr/kor",
     "guidePageUrl": "http://ipsi.daegu.ac.kr/kor/25/pdfViewer/CAT073",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "대구대학교[경북][본교]_2027_수시모집_요강_(최종)",
+        "url": "http://ipsi.daegu.ac.kr/attach/de62fc0fbb713c7e27ada9d3c683da01/5cf69c9412b3bae1fea79630129cb080",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "문서보기",
+        "url": "http://ipsi.daegu.ac.kr/attach/image/de62fc0fbb713c7e27ada9d3c683da01/5cf69c9412b3bae1fea79630129cb080",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -1972,7 +2062,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.dgau.ac.kr/",
     "guidePageUrl": "https://ipsi.dgau.ac.kr/ear.php",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 대구예술대학교 모집요강 PDF",
+        "url": "https://ipsi.dgau.ac.kr/cfgpage/ear/log.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://ipsi.dgau.ac.kr/result"
   },
   {
@@ -1990,7 +2087,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "http://www.dhu.ac.kr/admission/",
     "guidePageUrl": "http://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636520263",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "전체화면으로 보기",
+        "url": "http://www.dhu.ac.kr/data/bbsData/202606081647486a2673a4a380f.pdf#scrollbar=1&toolbar=1&statusbar=0&navpanes=0&zoom=100",
+        "year": 2026,
+        "phase": null
+      },
+      {
+        "title": "PDF파일 다운로드",
+        "url": "http://www.dhu.ac.kr/bbs/bbs_download.php?mv_data=aWR4PTImdGFibGU9Y3NfaWJzaV9wZGY=||&download=h",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "http://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636520307"
   },
   {
@@ -2167,7 +2277,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.daejeon.ac.kr/",
     "guidePageUrl": "https://ipsi.daejeon.ac.kr/guide.php?id=1",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 대전신학대학교 공식 모집요강 PDF",
+        "url": "https://ipsi.daejeon.ac.kr/guide.php?id=1",
+        "year": 2026,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -3159,7 +3276,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://enter.bufs.ac.kr/",
     "guidePageUrl": "https://enter.bufs.ac.kr/bbs/board.php?bo_table=susi_viewer",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 부산외국어대학교 수시 모집요강 PDF",
+        "url": "https://enter.bufs.ac.kr/data/file/susi_viewer/a2a2ffb0ff1ab8958fdc9459817a93af_NAjnRcOw_a978caa9f0a4203e4048e64734813f7881482ea4.pdf",
+        "year": null,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://enter.bufs.ac.kr/bbs/board.php?bo_table=b_result&amp;sca=%EC%88%98%EC%8B%9C"
   },
   {
@@ -3188,7 +3312,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://ipsi.bc.ac.kr/ipsi/intro.do",
     "guidePageUrl": "https://ipsi.bc.ac.kr/ipsi/susi01/guide.do",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "모집요강다운로드(PDF)",
+        "url": "https://ipsi.bc.ac.kr/cms/etcResourceDown.do?site=$cms$JYBwzsQ&key=$cms$EwBmHYH0CEGEFVIEkAKBlJkDi8kBEBRAOgAcATAMyA",
+        "year": null,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -3632,7 +3763,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "http://www.sjs.ac.kr/admission/main/index.php",
     "guidePageUrl": "http://www.sjs.ac.kr/admission/w_03ed/3100.php",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "대학요람",
+        "url": "https://www.sjs.ac.kr/ht_ml/w_01ed/20230720.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -3710,7 +3848,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://ipsi.seojeong.ac.kr/iphak/index.do",
     "guidePageUrl": "https://ipsi.seojeong.ac.kr/iphak/adult-student/recruitment-guidelines.do?srCategoryId=169",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "view",
+        "url": "https://ipsi.seojeong.ac.kr/_attach/seojeong/file/2026/11/fvQtkfpoHveXeawGGbHatwQwCE",
+        "year": 2026,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -4071,7 +4216,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://www.songho.ac.kr/iphak/index.do",
     "guidePageUrl": "https://www.songho.ac.kr/iphak/html.do?menu_idx=8",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "전체화면 보기",
+        "url": "https://www.songho.ac.kr/resources/homepage/iphak/img/pdf/admission.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -4127,7 +4279,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01",
     "guidePageUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01.php",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "새 창에서 보기",
+        "url": "https://www.suwoncatholic.ac.kr/page/05_enter/pdf/jungsi.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -4193,7 +4352,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://entr.swwu.ac.kr/swc.do",
     "guidePageUrl": "https://entr.swwu.ac.kr/viewer/2018/list.do?mno=sub01_01_01",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "문서보기",
+        "url": "https://entr.swwu.ac.kr/download/viewer/64b592cc-db3c-407c-bd43-edbaef5dc728.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -4886,7 +5052,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://enter.yc.ac.kr/enter/index.do",
     "guidePageUrl": "https://enter.yc.ac.kr/enter/susi1-guide.do",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 연암공과대학교 모집요강 PDF",
+        "url": "https://enter.yc.ac.kr/_attach/yonam/file/2026/06/NaXLhkJNJeQSgrWfooXZWVampx.pdf",
+        "year": 2026,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -5254,7 +5427,20 @@
     "sourceUrl": null,
     "admissionsUrl": "https://www.uc.ac.kr/ipsi/Main.do",
     "guidePageUrl": "https://www.uc.ac.kr/ipsi/c/022",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 울산과학대학교 모집요강 PDF",
+        "url": "https://www.uc.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/11/EBqnl17tYg2TVjvE.PDF",
+        "year": 2026,
+        "phase": null
+      },
+      {
+        "title": "PDF 파일 다운로드",
+        "url": "https://www.uc.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciw1NzA4MCxZ",
+        "year": null,
+        "phase": null
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -5935,7 +6121,14 @@
     "jeongsiHoldReason": "수능 2개 영역 선택 반영",
     "admissionsUrl": "https://iphak.jj.ac.kr/iphak/index.do",
     "guidePageUrl": "https://fresh.jj.ac.kr/",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "Benefit 3 학생 1인당 장학금 연평균 456만원 지원 전북 도내 4년제 종합대학 중 최고 수준 (2025년 대학알리미 공시 기준)",
+        "url": "https://iphak.jj.ac.kr/_res/jj/iphak/etc/Benefit_3.pdf",
+        "year": 2025,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://iphak.jj.ac.kr/iphak/assistant/result.do?mode=list&amp;srSearchKey=&amp;srSearchVal=&amp;srCategoryId=45"
   },
   {
@@ -6105,7 +6298,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ibhak.chosun.ac.kr/main/menu?gc=INTRO",
     "guidePageUrl": "https://n.chosun.ac.kr/",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "PDF 확대보기",
+        "url": "https://i.chosun.ac.kr/r/VU8Q7BKSxKew",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "PDF 확대보기",
+        "url": "https://i.chosun.ac.kr/r/Vbm5EkqfHbr7",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://i.chosun.ac.kr/main/menu?gc=SEARCH&keyword=%EC%9E%85%EC%8B%9C%EA%B2%B0%EA%B3%BC"
   },
   {
@@ -6141,7 +6347,14 @@
     "jeongsiHoldReason": "국·영·수 중 상위 2개 영역 선택 반영",
     "admissionsUrl": "https://www.joongbu.ac.kr/ipsi/",
     "guidePageUrl": "https://www.joongbu.ac.kr/menu.es?mid=a60101000000",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "PDF 다운로드",
+        "url": "https://www.joongbu.ac.kr/boardDownload.es?bid=ATT&list_no=338272&seq=1",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://www.joongbu.ac.kr/menu.es?mid=a60103000000"
   },
   {
@@ -6214,7 +6427,32 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.jwu.ac.kr/intro",
     "guidePageUrl": "https://ipsi.jwu.ac.kr/boards/admission-guidelines",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "전체 화면으로 보기",
+        "url": "https://storage.jwu.ac.kr/jwu/sites/1/general/uploads/576d2bcb-360c-44e1-92e8-3ccd0616b1f9.pdf",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "PDF 다운로드",
+        "url": "https://ipsi.jwu.ac.kr/boards/pdf-viewer/posts/11/attachments/27",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "전체 화면으로 보기",
+        "url": "https://storage.jwu.ac.kr/jwu/sites/1/general/uploads/8870c8b0-8f76-46da-8440-ddfc41050f2d.pdf",
+        "year": null,
+        "phase": null
+      },
+      {
+        "title": "PDF 다운로드",
+        "url": "https://ipsi.jwu.ac.kr/boards/pdf-viewer/posts/92/attachments/14905",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://ipsi.jwu.ac.kr/boards/admission-results?category=rolling"
   },
   {
@@ -6232,7 +6470,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.cue.ac.kr/enter/Main.do",
     "guidePageUrl": "https://www.cue.ac.kr/enter/CMS/Contents/Contents.do?mCode=MN017",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2026학년도 진주교육대학교 모집요강 PDF",
+        "url": "https://www.cue.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/5/D8U5SCbxuLpSO5e0.PDF",
+        "year": 2026,
+        "phase": null
+      },
+      {
+        "title": "PDF 파일 다운",
+        "url": "https://www.cue.ac.kr/enter/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciw0MDQ2NyxZ",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://www.cue.ac.kr/enter/CMS/Contents/Contents.do?mCode=MN102"
   },
   {
@@ -7544,7 +7795,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.hanbat.ac.kr/admission/",
     "guidePageUrl": "https://www.hanbat.ac.kr/prog/dataDetail/IPSI1/view.do?detailNo=126",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "2025학년도 국립한밭대학교 모집요강 PDF",
+        "url": "https://www.hanbat.ac.kr/thumbnail/dataDetail/IPSI1_202508270435566621.pdf",
+        "year": 2025,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000119/list.do?mno=sub01_02&kind=notice1"
   },
   {
@@ -7802,7 +8060,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.hanil.ac.kr/portal/ipsi/bbs/list.do?menuId=M0012000100000000",
     "guidePageUrl": "https://www.hanil.ac.kr/portal/ipsi/bbs/list.do?menuId=M0015000100010000",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "정보공개제도",
+        "url": "https://www.hanil.ac.kr/down/info.pdf",
+        "year": null,
+        "phase": null
+      }
+    ],
     "resultsPageUrl": "https://www.hanil.ac.kr/portal/ipsi/bbs/list.do?menuId=M0012000400000000"
   },
   {
@@ -8733,7 +8998,14 @@
     "admissionsUrl": "https://www.gangdong.ac.kr/ipsi/main/index.do",
     "guidePageUrl": "https://www.gangdong.ac.kr/ipsi/contents/IPSI01-02.do",
     "resultsPageUrl": "https://www.gangdong.ac.kr/ipsi/contents/IPSI01-05-01.do",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "PDF 크게보기",
+        "url": "https://www.gangdong.ac.kr/cubersc/upload/down/2027_recruit.pdf",
+        "year": 2027,
+        "phase": null
+      }
+    ],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
