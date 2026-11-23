@@ -1,5 +1,22 @@
 [
   {
+    "universityId": 1,
+    "university": "ICT폴리텍대학",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.ict.ac.kr/home/main",
+    "guidePageUrl": "https://ipsi.ict.ac.kr/menu/susi",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
     "universityId": 2,
     "university": "가야대학교",
     "year": 2026,
@@ -11,7 +28,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·영·수 상위 6과목 + 사·과·한국사·체육 상위 2과목(총 8과목) 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.kaya.ac.kr/Home/Main.mbz;jsessionid=53589D615FBDBD2E9AB409E749802935",
+    "guidePageUrl": "http://ipsi.kaya.ac.kr/Home/BBSView.mbz?action=MAPP_0000000192&amp;schIdx=40603",
+    "officialPdfs": []
   },
   {
     "universityId": 3,
@@ -25,7 +45,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 4,
@@ -39,7 +62,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "반영교과 중 석차등급 우수 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.cku.ac.kr/sites/iphak/index..do",
+    "guidePageUrl": "https://ipsi.cku.ac.kr/iphak/4964/subview.do",
+    "officialPdfs": []
   },
   {
     "universityId": 5,
@@ -53,7 +79,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.kkot.ac.kr/ipsi/main/view/",
+    "guidePageUrl": "https://www.kkot.ac.kr/ipsi/board/read?boardManagementNo=1143&boardNo=26171",
+    "officialPdfs": []
   },
   {
     "universityId": 6,
@@ -61,6 +90,26 @@
     "year": 2026,
     "unvCd": "0000049",
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000049",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.catholic.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 7,
+    "university": "가톨릭상지대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.csj.ac.kr/",
+    "guidePageUrl": "https://ipsi.csj.ac.kr/content/01applic/01_01.html",
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -81,7 +130,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.mtu.ac.kr/NRLogin.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 9,
@@ -92,6 +144,33 @@
     "csatMinimum": "· 수능최저학력기준 신설 학생부종합 · 학교생활우수자전형1 : 서류평가 100% / · - 수능최저학력기준 없음 학교생활기록부만을 전형자료로 활용 면접평가 없음 지원자의 서류(학생부)를 종합적으로 정성평가하여 서류평가 100%로 점수 순으로 최종합격자 선발",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "· [{(국어x0.35)+(수학x0.25)+(영어x0.2)+(탐구 높은 과목x0.2)}÷100]×1000 공학계 · [{(수학(미적분 또는 기하)x1.07x0.35) 또는 (수학(확률과 통계)x0.35)+(국어x0.25)+(영어x0.2)+(탐구 높은 과목x0.2)}÷100]×1000 디자인학과 · 우수한 영역이 국어일 경우 · [{(국어x0.4)+(수학x0.2)+(영어x0.2)+(탐구 높은 과목x0.2)}÷100]×400",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.kangnam.ac.kr/main.htm",
+    "guidePageUrl": "https://admission.kangnam.ac.kr/jeonhyung/yogang.htm?ctg_cd=susi1",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://admission.kangnam.ac.kr/filedown.htm?service=ipsidata&save_nm=20261112091811_24157.pdf&dp_nm=2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%A0%95%EC%8B%9C%20%EC%8B%A0%EC%9E%85%EC%83%9D%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 11,
+    "university": "강릉영동대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.gyu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -109,7 +188,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 14,
@@ -120,6 +202,43 @@
     "csatMinimum": "· [2026 수능최저학력기준 반영 주요 변경사항] ① 농업생명과학대학(식품자원경제학과) 신설: 인문·사회계열에 포함 ② 자유전공학부(자연계열): 과탐 필수 반영 → 탐구 지정 해제 ③ 사범대학(수학교육과): 수학(미적분 또는 기하) 필수 반영 → 필수 지정 과목 폐지 / 수능최저기준 반영과목 및 등급 합 변경 농업생명과학대학, 수학교육과, 자유전공학부(인문), 자유전공학부(자연) 학생부교과",
     "susiReflection": "학생부교과 성적반영 방법 변경 · 석차 등급 · 1등급 · 2등급 · 3등급",
     "jeongsiReflection": "- 모집단위별 수능 반영 영역: ★ 필수반영, ● 선택반영, x 반영하지 않음 계열 · 모집단위 · 국어 · 수학 · 영",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.kangwon.ac.kr/admission/index.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 15,
+    "university": "강원도립대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.gw.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 16,
+    "university": "거제대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://enter.koje.ac.kr/enter/intro",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -137,7 +256,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.konkuk.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 18,
@@ -151,7 +273,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반 모집단위(의예과 제외) 수능 우수 1영역+영어 선택 반영"
+    "jeongsiHoldReason": "일반 모집단위(의예과 제외) 수능 우수 1영역+영어 선택 반영",
+    "admissionsUrl": "https://enter.kku.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 19,
@@ -165,21 +290,27 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.konyang.ac.kr/ipsi.do",
+    "guidePageUrl": "https://ipsi.konyang.ac.kr/prog/info/ipsi/sub01_01/susi/list.do",
+    "officialPdfs": []
   },
   {
-    "universityId": 541,
-    "university": "건양대학교 메디컬캠퍼스",
+    "universityId": 21,
+    "university": "경기과학기술대학교",
     "year": 2026,
-    "unvCd": "0000055",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000055",
-    "csatMinimum": "※ 최저학력기준 적용 · · 전형방법 : 학생부 교과 100% ※ 최저학력기준 적용 일반[면접] / ※ 최저학력기준 적용 일반[면접] · 기존(~에서) · 변경(~으로)",
-    "susiReflection": "※ 학생부 교과 성적산출은 이수단위와 석차등급이 부여된 과목만 반영하여 산출 ※ 반영 과목 총 이수단위가 36미만일 경우 등급변환 점수에 0.97을 곱함 ※ 특성화고교졸업자전형 및 의학과를 제외한 모집 전형 또는 모집단위는 총 반영과목이 12개 미만일지라도 이수단위 36이상인 자는 반영교과 12개 미만 반영 가능 변경 (~으로) · 구분",
-    "jeongsiReflection": "1. 수능 반영 영역 구분 · 반영 영역 수 · 수능 반영 영역 [반영지표 : 백분위] (※영어는 등급변환점수 반영) · 비고",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.gtec.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://www.gtec.ac.kr/ipsi/cms/FrCon/index.do?MENU_ID=10",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
-    "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "국·수·영·탐(1) 중 상위 2개 영역 선택 반영"
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 22,
@@ -193,21 +324,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 542,
-    "university": "경기대학교 서울캠퍼스",
-    "year": 2026,
-    "unvCd": "0000058",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000058",
-    "csatMinimum": "· 수능최저학력기준 변경사항 학생부교과 전형 · · 미인정 결석, 미인정 조퇴, 미인정 지각, 미인정 결과를 모두 반영함 / · - 모든 학생부종합전형에서 수능최저학력 기준을 적용하지 않음 - 평가자료: 학교생활기록부(학교생활기록부가 없는 지원자의 경우 학교생활기록부 대체 서식으로 갈음하여 평가) - 평가방법: 평가요소를 학업탐구역량, 자기계발역량, 공동체역량으로 평가항목을 학업 성취수준, 계열적합성, 자기주도성, 공동체의식으로 구분하여 입학사정관 2~3인이 지원자의 역량을 종합적으로 정성평가 - 고등학교 교육과정에서 누릴 수 있는 다양한 활동과 …",
-    "susiReflection": "· 학생부 교과성적 반영방법 변경 (자세한 사항은 수시모집요강 참조) - 환산점수에 따른 교과성적 반영 석차등급 (진로선택과목성취도)",
-    "jeongsiReflection": "2. 수능 반영방법 가. 활용지표 : 백분위 (영어영역 성적은 등급을 백분위로 변환하여 반영) 나. 영역별 반영방법 전형유형 · 모집단위 · 유형",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 23,
@@ -221,31 +341,53 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·수·영·한국사·사·과 중 상위 10과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.kyungnam.ac.kr/sites/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.kyungnam.ac.kr/ipsi/6809/subview.do",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.kyungnam.ac.kr/sites/ipsi/down/2027%ED%95%99%EB%85%84%EB%8F%84_%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2026학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.kyungnam.ac.kr/sites/ipsi/down/2026%ED%95%99%EB%85%84%EB%8F%84%20%EA%B2%BD%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90%20%ED%8E%B8%EC%9E%85%ED%95%99%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      }
+    ]
   },
   {
-    "universityId": 543,
-    "university": "경동대학교 메디컬캠퍼스",
+    "universityId": 28,
+    "university": "경민대학교",
     "year": 2026,
-    "unvCd": "0002574",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002574",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.kyungmin.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
     "csatMinimum": "",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "· 대학수학능력시험 영역별 반영비율(%) · 가산점 활용 지표 · 반영영역 수 · 국어",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
-    "universityId": 544,
-    "university": "경동대학교 메트로폴캠퍼스",
+    "universityId": 29,
+    "university": "경복대학교",
     "year": 2026,
-    "unvCd": "0002744",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002744",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://efms.kbu.ac.kr/efms/CMS/Board/Board.do?mCode=MN035&mode=view&mgr_seq=40&board_seq=232454",
+    "guidePageUrl": "https://efms.kbu.ac.kr/efms/CMS/Contents/Contents.do?mCode=MN030",
+    "officialPdfs": [],
     "csatMinimum": "",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "· 대학수학능력시험 영역별 반영비율(%) · 가산점 활용 지표 · 반영영역 수 · 국어",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -259,6 +401,43 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000005",
     "csatMinimum": "· 학생부종합전형 지역인재 학교장 추천전형(치의예과) 수능최저 적용 학생부교과전형 · - · 교과전형 교과이수충실도 반영방법 변경 / · 수능최저학력기준 IT대학, 공과대학 등 수학 필수 포함 수시 및 정시 전형 학교폭력 조치사항 반영 · 1. 대학수학능력시험 지정응시 영역 폐지(단, 모바일공학전공은 제외) 2. 응용화학과, 화학공학과가 응용화학공학부 로 변경",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi1.knu.ac.kr/intro/",
+    "guidePageUrl": "https://ipsi1.knu.ac.kr/notice/view.php?r=FxlcTx5JVUZHAHIcEBQAECVnJj4",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 32,
+    "university": "경북보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.gch.ac.kr/front/",
+    "guidePageUrl": "https://ipsi.gch.ac.kr/front/contents/contents.php?no=1&amp;mid=0001",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 33,
+    "university": "경북전문대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kbc.ac.kr/ipsi/Main.do;SESSIONID_IPSI=5KcG9IGTKzUvBWCtAT8193sa45BYv8VDUtLE1EDp0EJWXtOLdyo-!-743080501",
+    "guidePageUrl": "https://ipsi.kbc.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN042",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -277,7 +456,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://new.gnu.ac.kr/new/main.do",
+    "guidePageUrl": "https://new.gnu.ac.kr/new/cm/cntnts/cntntsView.do?mi=4928&cntntsId=2820",
+    "officialPdfs": []
   },
   {
     "universityId": 35,
@@ -291,7 +473,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·수·영·탐 중 석차등급 상위 10과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 4개 영역 중 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 4개 영역 중 2개 영역 선택 반영",
+    "admissionsUrl": "https://kscms.ks.ac.kr/ipsi/intro.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 36,
@@ -305,7 +490,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "교과 성적 상위 9과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.ikw.ac.kr/ipsi/main.tc",
+    "guidePageUrl": "https://www.ikw.ac.kr/ipsi/page/2413/1606.tc",
+    "officialPdfs": []
   },
   {
     "universityId": 37,
@@ -319,7 +507,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.ginue.ac.kr/ipsi/Main.do",
+    "guidePageUrl": "http://ipsi.ginue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN019",
+    "officialPdfs": []
   },
   {
     "universityId": 39,
@@ -333,7 +524,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·영·수·사·과 중 상위 9과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 41,
@@ -347,7 +541,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi2.uwayapply.com/2027/ksi/khu/?CHA=1",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 43,
@@ -358,6 +555,56 @@
     "csatMinimum": "· 수능최저학력 기준 변경 학생부교과 (지역기회균형전형) / · 수능최저학력 기준 변경 학생부종합 (일반전형)",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "· 정시모집 의예과, 약학부 영역별 반영비율 변경 정시모집 (일반,지역, 예체능, 농어촌, 기회균형전형) · 등급 · 1 · 2",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 44,
+    "university": "계명문화대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kmcu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 45,
+    "university": "계원예술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kaywon.ac.kr/CmsHome/MainDefault.aspx",
+    "guidePageUrl": "https://ipsi.kaywon.ac.kr/CmsHome/susi01_01.aspx",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://ipsi.kaywon.ac.kr/dbimage/ipsi/WebData/pdf/2019%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": null,
+        "phase": "ALL"
+      },
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://ipsi.kaywon.ac.kr/dbimage/ipsi/WebData/pdf/2019%EC%8B%A0%EC%9E%85%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -375,7 +622,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://oku.korea.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 48,
@@ -389,7 +639,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://go.korea.ac.kr/go/index.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 50,
@@ -403,7 +656,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.kosin.ac.kr/dream/?ref=1",
+    "guidePageUrl": "https://www.kosin.ac.kr/dream/index.php?pCode=MN7000144",
+    "officialPdfs": []
   },
   {
     "universityId": 52,
@@ -417,7 +673,27 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 53,
+    "university": "국립공주대학교",
+    "year": 2026,
+    "unvCd": "0000008",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000008",
+    "csatMinimum": "· • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학 포함 상위 2개 영역 합산 7등급 이내(단, 수학 과목 중 확률과 통계 과목 응시자는 합산 4등급 이내) · • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학(미적분 또는 기하 필수) 포함하여 상위 2개 영역 합산 7등급 이내 / · • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학(미적분 또는 기하 필수) 포함하여 상위 2개 영역 합산 7등급 이내 · 수학교육과 수능 반영방법 변경",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "수능 반영방법 변경 정시 수능위주전형 (수학교육과) · • 정시 수능반영 방법 - 국어, 영어, 수학, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학 포함 상위 3개 영역 점수 평균(단, 수학 과목 중 확률과 통계 과목 응시자는 수학 점수×0.7 적용) · • 정시 수능반영 방법",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 54,
@@ -431,7 +707,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 56,
@@ -445,7 +724,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 57,
@@ -455,6 +737,26 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000075",
     "csatMinimum": "· 최저학력기준 모집 인원 · 선발방법",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.gjc.ac.kr/",
+    "guidePageUrl": "https://admission.gjc.ac.kr/sub/?mode=notice&act=vew&id=35",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 58,
+    "university": "광주과학기술원",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.gist.ac.kr/uadm/main.html",
+    "guidePageUrl": "https://www.gist.ac.kr/uadm/html/sub02/0204.html",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -473,7 +775,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 60,
@@ -484,6 +789,26 @@
     "csatMinimum": "· 간호학과: 수능최저학력기준 적용(국어/영어/수학/탐구(1과목) 중 등급 우수한 2개 과목 등급 합 11 이내 학생부교과(일반학생) 학생부교과(지역학생) 학생부교과(수급자/차상위/한부모가정)",
     "susiReflection": "반영과목: 반영교과별 등급 우수한 4개 과목씩 총 16과목(교과별 이수 과목이 4과목 미만일 경우, 이수한 과목만으로 평균등급을 산출) 진로선택과목: 미반영 · 반영교과: 4개 교과 (국어, 영어, 수학, 사회/과학/한국사) 반영과목: 반영교과별 등급 우수한 4개 과목씩 총 16과목(교과별 이수 과목이 4과목 미만일 경우, 해당 과목은 9등급 처리) 진로선택과목: 미반영",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 국어 30% + 수학 30% + 영어 25% + 탐구 10% + 한국사 5% 나. 영어/한국사 등급별 점수 모집단위 · 1등급 · 2등급",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.gwangju.ac.kr/",
+    "guidePageUrl": "https://admission.gwangju.ac.kr/?d=early_decision01",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 61,
+    "university": "광주보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.ghu.ac.kr/",
+    "guidePageUrl": "https://ipsi.ghu.ac.kr/SusiRecruitmentGuidelines",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -501,6 +826,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 63,
+    "university": "구미대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.gumi.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -515,17 +860,87 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "국·수·영·탐 중 상위 2개 영역 각 50% 선택 반영"
+    "jeongsiHoldReason": "국·수·영·탐 중 상위 2개 영역 각 50% 선택 반영",
+    "admissionsUrl": "https://ipsi.gknu.ac.kr/admission/sub.htm?nav_code=and1536915398",
+    "guidePageUrl": "https://ipsi.gknu.ac.kr/admission/sub.htm?nav_code=and1537234541",
+    "officialPdfs": []
   },
   {
-    "universityId": 53,
-    "university": "국립공주대학교",
+    "universityId": 65,
+    "university": "국민대학교",
     "year": 2026,
-    "unvCd": "0000008",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000008",
-    "csatMinimum": "· • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학 포함 상위 2개 영역 합산 7등급 이내(단, 수학 과목 중 확률과 통계 과목 응시자는 합산 4등급 이내) · • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학(미적분 또는 기하 필수) 포함하여 상위 2개 영역 합산 7등급 이내 / · • 수시 학생부교과 수능최저기준 - 국어, 수학, 영어, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학(미적분 또는 기하 필수) 포함하여 상위 2개 영역 합산 7등급 이내 · 수학교육과 수능 반영방법 변경",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "수능 반영방법 변경 정시 수능위주전형 (수학교육과) · • 정시 수능반영 방법 - 국어, 영어, 수학, 탐구(사회탐구, 과학탐구 과목 중 1개 과목) 영역 중 수학 포함 상위 3개 영역 점수 평균(단, 수학 과목 중 확률과 통계 과목 응시자는 수학 점수×0.7 적용) · • 정시 수능반영 방법",
+    "unvCd": "0000078",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000078",
+    "csatMinimum": "수능최저학력기준 변경 · 국어, 수학, 영어, 사탐/과탐(상위 1과목) 영역 중 2개 영역 등급 합 6 이내 · 국어, 수학, 영어, 사탐/과탐(상위 1과목) / · - 수능최저학력기준 없음 지원자의 학교생활기록부를 정성적으로 종합평가하며 서류평가와 서류기반의 면접을 통하여 지원자의 역량을 평가 - 학교생활을 충실하게 수행하고, 도전정신을 가진 자기 주도적 인재를 선발 - 고교에서 교과와 비교과 활동을 균형 있게 수행하고, 자신이 하고자 하는 목표를 달성하기 위하여 지속적으로 노력하고 성장한 학생을 주목 - ‘서류기반 맞춤형 개별 면접’을 실시하므로 자신의 활동을 숙지하고 모의면접을 …",
+    "susiReflection": "∙학생부 교과 미반영 ∙면접고사 폐지(실기40%, 수능60% 반영) · ∙학생부 교과 반영 ∙1단계 합격자 300% 선발 후 2단계 실기고사 및 면접고사 시행 시각디자인학과 의상디자인학과",
+    "jeongsiReflection": "- 모집 단위별로 지정한 수능 반영영역(과목)이 하나라도 없는 경우 지원할 수 없음 [전형별 전형요소] 구분 · 전형방법 · 비고 모집",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.kookmin.ac.kr/solution/campustour.php",
+    "guidePageUrl": "https://admission.kookmin.ac.kr/nonschedule/application.php",
+    "officialPdfs": [
+      {
+        "title": "PDF모집요강 확대보기",
+        "url": "https://admission.kookmin.ac.kr/datafiles/contents/%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90_2027%ED%95%99%EB%85%84%EB%8F%84_%EC%88%98%EC%8B%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95(2026.09.09).pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "PDF모집요강 확대보기",
+        "url": "https://admission.kookmin.ac.kr/datafiles/contents/1791954308_2027%ED%95%99%EB%85%84%EB%8F%84_%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90_%EC%A0%95%EC%8B%9C_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%B5%9C%EC%A2%85%EB%B3%B8.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 66,
+    "university": "국제대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kookje.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 68,
+    "university": "국제예술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://kua.ac.kr/enter_gate",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 69,
+    "university": "군산간호대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kcn.ac.kr/index.do",
+    "guidePageUrl": "https://ipsi.kcn.ac.kr/susi.do;jsessionid=5C978EBEFB1CFEE44E796434705E99E9",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -543,147 +958,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 75,
-    "university": "국립금오공과대학교",
-    "year": 2026,
-    "unvCd": "0000010",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000010",
-    "csatMinimum": "수능최저 학력기준 · 기계공학부 스마트모빌리티전공 수능 수학 포함 2개 영역 등급합 8등급 이내 / · 수능최저 학력기준 변경 전형신설",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "1. 반영 영역 및 반영 비율 계열 · 구분 · 국어 · 수학 · 영어",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 135,
-    "university": "국립목포대학교",
-    "year": 2026,
-    "unvCd": "0000011",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000011",
-    "csatMinimum": "※ 약학과 수능최저학력기준 충족 인원 없음(등록 인원 0명) 모집단위 · 기회균형전형 모집",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 모집단위에 따른 반영 영역 및 비율 1) 인문계/예체능계: 국어 40% + 영어 30% + 수학/탐구(1과목) 상위 1과목 30% 2) 자연계/자율전공학부: 수학 40% + 영어 30% + 국어/탐구(1과목) 상위 1과목 30% 3) 약학과: 수학(미/기) 40% + 과탐(화 또는 생 포함 2과목 평균) 30% + 국어/영어 상위 1과목 30% - 수학능력시험 가산점 부여 ※ 전 모집단위 적용(약학과 포함)",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 136,
-    "university": "국립목포해양대학교",
-    "year": 2026,
-    "unvCd": "0000012",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000012",
-    "csatMinimum": "",
-    "susiReflection": "· - 학생부 교과별 반영비율 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 과학/사회 20% · - 학생부 교과별 반영비율 해군사관학부 : 국어 10%, 수학 35%, 영어 35%, 과학/사회 20% · 학생부 교과별 반영비율 변경 수능위주전형 · - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 20%, 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(전 모집단위) 단, 수능 한국사 필수 응시",
-    "jeongsiReflection": "· - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 20%, 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(전 모집단위) 단, 수능 한국사 필수 응시 · - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 15%, 한국사 5%, 해군사관학부 : 국어 10%, 수학 35%, 영어 35%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(해상운송학부를 제외한 전 모집단위) 단, 수능 한국사…",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 144,
-    "university": "국립부경대학교",
-    "year": 2026,
-    "unvCd": "0000013",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000013",
-    "csatMinimum": "",
-    "susiReflection": "· [학생부교과전형] 정량평가, [학생부종합전형] 정성평가 반영 서류평가 요소 중 “공동체 역량(20점)”에서 반영하며, 조치사항 각 호수(제1호～제9호)에 따라 9단계 평정 기준(A+(20점) ～ E(0점))내에서 D+(5점), D0(2.5점), E(0점)로 평가함 ※ 단, 서류평가 “공동체 역량” 요소에서 2명의 평가위원으로부터 “E”를 받은 경우 서류평가 탈락(불합격)으로 처리함 · [전 모집단위(단과대학 소속 자유전공학부 제외)] : 서류평가 요소중 “인성” 영역에서 학생부의 학교폭력 조치사항의 내용에 따라 정성적으로 평가…",
-    "jeongsiReflection": "※ 수능 반영영역 미응시자의 경우 미응시영역 성적은 0점 처리/ 수능 한국사 영역 미응시자의 경우 전과목 0점 처리 ❍ 가산점 부여 계열 · 모집단위 · 가산점 전 계열",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 205,
-    "university": "국립순천대학교",
-    "year": 2026,
-    "unvCd": "0000020",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000020",
-    "csatMinimum": "‣ 최저학력기준 등급 적용 시 소수점을 절사하여 수험생 부담 완화 ‣ 약학과 수시 전체 전형 (수능 3개 영역 합 7~8 등급 이내) · ‣ 약학과 수시 전체 전형 / · - 수능최저학력 없음(단, 약학과 제외) 사회다양성 전형I · - 수능최저학력 없음 사회다양성 전형II",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "가. 반영 영역 : 2025학년도 대학수학능력시험 성적의 백분위를 반영 나. 계열별 반영 영역 : 3개 영역의 백분위를 반영(300점 만점) 계열 구분 · 반영 방법 · 국어 · 수학",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 292,
-    "university": "국립창원대학교",
-    "year": 2026,
-    "unvCd": "0000028",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000028",
-    "csatMinimum": "수시모집 수능 최저학력기준 · 경영학과, 식품영양학과 (학업성적우수자전형: 없음) · 경영학과 (학업성적우수자전형: 수능 국어, 수학, 영어, 탐구(사회/과학영역 상위 1과목) 영역 중 2개 영역 합이 8등급 이내) / 수능최저학력기준 없음 지역인재전형 · 국립창원대학교 학생부종합전형으로 부산‧울산‧경남에 소재하고 있는 고교졸업자(예정자 및 동등 학력)면 누구나 지원가능. 인성, 창의성 전문성을 갖춘 글로벌 인재 양성이라는 교육목표를 통해 자기주도적 지역선도 인재라는 인재상을 설정하고 있음. 학교 내신성적에 강점을 보이는 수험생에게 적합한 전형. 서류일괄평가로 진행되며 3가지 평가요소 중 ‘학업역량’은 정량평가, ‘진로역량’, ‘공동체 역량…",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "가. 대학수학능력시험 영역별 반영비율 모집단위 · 점수활용 지표 · 수능반영 점수",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 320,
-    "university": "국립한국교통대학교",
-    "year": 2026,
-    "unvCd": "0000034",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000034",
-    "csatMinimum": "국립한국교통대학교 학생부종합전형은 수능최저학력기준을 설정하지 않는 등 수험생 부담 완화를 위하여 노력하고 있습니다. [전형별 전형요소] 전형 · 전형방법",
-    "susiReflection": "· 학생부교과 성적 반영 교과와 동일 모집단위 · 나비인재전형Ⅱ 모집인원 · 경쟁률 · 충원",
-    "jeongsiReflection": "※ 수능 반영영역 중 미응시영역 성적은 0점 처리 후 상위 3개 영역 적용 2. 영어 반영 방법 : 각 등급을 백분위 점수로 환산하여 활용 영어등급 · 1등급 · 2등급 · 3등급",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 368,
-    "university": "국립한국해양대학교",
-    "year": 2026,
-    "unvCd": "0000033",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000033",
-    "csatMinimum": "- 수능최저학력기준 충족자 중 고득점자 순으로 최종합격자 선발 아치해양인재전형Ⅱ · - 지원자격: 국내 고등학교 졸업(예정)자 또는 법령에 의하여 고등학교 졸업 이상의 학력이 있다고 인정되는 자로서 국가보훈대상자, 소년·소녀가정세대 또는 가정위탁보호자, 다문화가족자녀, 선원자녀, 기초생활수급자, 차상위계층, 한부모가족지원대상자, 아동복지시설 생활자, 경찰·소방공무원 및 직업군인의 자녀 - 서류평가 100%(정성) / - 수능최저학력기준 미적용 [전형별 전형요소] 구분 · 전형개요",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "· 수능 반영영역 미응시자의 경우 미응시영역 성적은 “0점” 처리 인문·사회계 · ○ · ○ · ○ · ○",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 374,
-    "university": "국립한밭대학교",
-    "year": 2026,
-    "unvCd": "0000039",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000039",
-    "csatMinimum": "※대학수학능력시험 최저학력기준 미적용 · ▪특성화고교졸업자전형 2025학년도 ▪ 교과(군) 이수단위 가중치 반영 / ※대학수학능력시험 최저학력기준 미적용 실기(일반)전형 반영교과(군)변경 · 2026학년도",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 65,
-    "university": "국민대학교",
-    "year": 2026,
-    "unvCd": "0000078",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000078",
-    "csatMinimum": "수능최저학력기준 변경 · 국어, 수학, 영어, 사탐/과탐(상위 1과목) 영역 중 2개 영역 등급 합 6 이내 · 국어, 수학, 영어, 사탐/과탐(상위 1과목) / · - 수능최저학력기준 없음 지원자의 학교생활기록부를 정성적으로 종합평가하며 서류평가와 서류기반의 면접을 통하여 지원자의 역량을 평가 - 학교생활을 충실하게 수행하고, 도전정신을 가진 자기 주도적 인재를 선발 - 고교에서 교과와 비교과 활동을 균형 있게 수행하고, 자신이 하고자 하는 목표를 달성하기 위하여 지속적으로 노력하고 성장한 학생을 주목 - ‘서류기반 맞춤형 개별 면접’을 실시하므로 자신의 활동을 숙지하고 모의면접을 …",
-    "susiReflection": "∙학생부 교과 미반영 ∙면접고사 폐지(실기40%, 수능60% 반영) · ∙학생부 교과 반영 ∙1단계 합격자 300% 선발 후 2단계 실기고사 및 면접고사 시행 시각디자인학과 의상디자인학과",
-    "jeongsiReflection": "- 모집 단위별로 지정한 수능 반영영역(과목)이 하나라도 없는 경우 지원할 수 없음 [전형별 전형요소] 구분 · 전형방법 · 비고 모집",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.kunsan.ac.kr/iphak/index.kunsan",
+    "guidePageUrl": "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000001212002000000",
+    "officialPdfs": []
   },
   {
     "universityId": 72,
@@ -697,7 +975,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 74,
@@ -708,6 +989,69 @@
     "csatMinimum": "· 수능최저학력 없음 학생부 성적 100%로 선발함 금강인재추천전형 · 수능최저학력 없음 / · 수능최저학력 없음 학생부 성적 100%로 선발함 종교단체(민법상 비영리 재단법인으로 설립 허가된 종교단체. 다만, 불교의 경우 한국불교종단 협의회에 가입된 종단)에 재직 중인 성직자 또는 일반 불제자로서 종교단체장(또는 주지스님)의 추천을 받은 자(단, 불교종립고등학교의 경우 학교장 추천 가능) 기회균형특별전형",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 : 전 모집단위, 모든 전형유형 동일 적용함 - 2026학년도 수능 국어/영어/수학 영역 중 2개 영역을 선택하고, 전체 탐구영역 중 상위 1과목 선택 반영 - 한국사는 필수 과목으로 반드시 응시하여야 함 - ex) 국어 35%, 수학 35%, 탐구 30% 나. 수능성적 산출방법 : 백분위 점수 활용(단, 영어는 등급 값을 환산하여 산출) 1) 국어, 수학, 영어 : 각 영역 백분위 × 3.5",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.ggu.ac.kr/matriculation",
+    "guidePageUrl": "https://www.ggu.ac.kr/matriculation/sub0201",
+    "officialPdfs": [
+      {
+        "title": "정시모집요강 다운로드",
+        "url": "https://www.ggu.ac.kr/doc/2026_jungsi_mo.pdf",
+        "year": 2026,
+        "phase": "JEONGSI"
+      }
+    ]
+  },
+  {
+    "universityId": 75,
+    "university": "국립금오공과대학교",
+    "year": 2026,
+    "unvCd": "0000010",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000010",
+    "csatMinimum": "수능최저 학력기준 · 기계공학부 스마트모빌리티전공 수능 수학 포함 2개 영역 등급합 8등급 이내 / · 수능최저 학력기준 변경 전형신설",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "1. 반영 영역 및 반영 비율 계열 · 구분 · 국어 · 수학 · 영어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.kumoh.ac.kr/ipsi/index.do?sso=ok",
+    "guidePageUrl": "https://iphak.kumoh.ac.kr/ipsi/sub0101.do",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://iphak.kumoh.ac.kr/cms/fileOpen.do?path=%2F_res%2Fipsi%2Fetc%2F2027susi_mozip.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://iphak.kumoh.ac.kr/cms/fileOpen.do?path=%2F_res%2Fipsi%2Fetc%2F2027jungsi_mozip.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2028 기본계획 원서 접수 전 확정, 공지된 모집요강을 반드시 확인하시기 바랍니다.",
+        "url": "https://iphak.kumoh.ac.kr/cms/fileDownload.do?path=%2F_res%2Fipsi%2Fetc%2F2028basic_plan.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 76,
+    "university": "기독간호대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://ccn.ac.kr/Admission/",
+    "guidePageUrl": "http://ccn.ac.kr/Admission/sub.jsp?sID=0204",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -725,6 +1069,50 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ibhak.gimcheon.ac.kr/",
+    "guidePageUrl": "https://ibhak.gimcheon.ac.kr/site/ibhak/html/sub2/0201.html",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 78,
+    "university": "김포대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.ukp.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 79,
+    "university": "김해대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.gimhae.ac.kr/ipsi",
+    "guidePageUrl": "https://ipsi.gimhae.ac.kr/ipsi/content/376?mc=606",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://ipsi.gimhae.ac.kr/site/resource/gimhae/ipsi/file/recruitment01.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -739,7 +1127,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 81,
@@ -753,7 +1144,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.nambu.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.nambu.ac.kr/board/IPSI_BOARD_007/boardView.do?menuCd=ipsi005001&bdId=BD_00000000000110951",
+    "officialPdfs": []
   },
   {
     "universityId": 82,
@@ -767,21 +1161,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 415,
-    "university": "단국대학교 죽전캠퍼스",
-    "year": 2026,
-    "unvCd": "0000082",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000082",
-    "csatMinimum": "수능최저학력기준 없음 학교생활에 충실하며 교과 및 비교과활동을 통해 잠재력과 인성을 갖춘 자 서류평가 : 학교생활기록부(교과, 비교과)를 통하여 학업역량, 진로역량, 공동체역량 등을 종합적으로 평가 DKU인재(면접형) / 수능최저학력기준 없음 학교생활에 충실하며 소프트웨어 분야에 관심과 활동이 있는 자 서류평가 : 학교생활기록부(교과, 비교과)를 통하여 학업역량, 진로역량, 공동체역량 등을 종합적으로 평가 면접평가 : 학교생활기록부를 기반으로 한 질의응답을 통해 진로역량, 발전가능성, 공동체역량을 종합평가(블라인드 면접으로 진행하며, 면접 과정을 녹화‧녹음할 수 있음)",
-    "susiReflection": "반영교과 중 성취도 전 과목 반영 · [진로선택과목 성취도 반영과목 수] 반영교과 중 성취도 상위 3과목 반영 수능 위주 · <나군> SW융합대학 인공지능학과",
-    "jeongsiReflection": "2. 수능 반영방법 가. 영역별 반영비율 계열 · 모집단위 · 국어 · 수학",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.namseoul.net/submenu.do?menuurl=gs9VR9BYi%2fZXLMGbXvzNGw%3d%3d&categoryid=37",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 84,
@@ -792,6 +1175,26 @@
     "csatMinimum": "- 수능최저학력기준 ‧ 의예과 : 국, 수(미적분/기하), 영, 탐(과탐 2개 평균 소수점 절사 안함) 중 수학 포함 3합 4 이내 ‧ 치의예과 : 국, 수(미적분/기하), 영, 탐(과탐 2개 평균 소수점 절사 안함) 중 수학 포함 3합 5 이내 ‧ 약학과 : 국, 수(미적분/기하), 영, 탐(과탐 2개 평균 소수점 절사 안함) 중 수학 포함 3합 6 이내 / - 수능최저 : 없음 · 【취업자, 특성화고졸재직자 전형】 - 모집단위 : 공공정책학과(야) - 전형방법 : 학생부 100%",
     "susiReflection": "[학생부교과] 처분 호수에 따라 입학 총점(1,000점)에서 최고 50점 ~ 최저 0점까지 감점 처리하여 반영함 · - · 학교폭력 조치사항 신설 [반영교과] 계열",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 · ※ 한국사는 반드시 응시하여야 함 캠퍼스 · 계열 · 모집단위 · 국어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.dankook.ac.kr/web/kor/ipsi",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 85,
+    "university": "대경대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.dkuway.com/apply4/apply.php",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -809,6 +1212,26 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "상위 9개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.cu.ac.kr/index.php",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 88,
+    "university": "대구공업대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.ttc.ac.kr/",
+    "guidePageUrl": "https://entr.ttc.ac.kr/contents/counsel/counsel11.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -823,7 +1246,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.dnue.ac.kr/ipsi/Main.do;jsessionid=9E587C1A8D74E452C2C8C6C9420F8A2A.tomcat2",
+    "guidePageUrl": "http://admission.dnue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN019",
+    "officialPdfs": []
   },
   {
     "universityId": 91,
@@ -836,6 +1262,33 @@
     "jeongsiReflection": "· 2026학년도 수능최저학력기준 반영영역: 국어, 수학, 영어, 탐구 (탐구영역은 상위 1개 과목만 반영) [수시] 학생부 요소별 반영비율 변경 · 교과 90% + 출결 10% · 교과 70% + 출결 30% [수시] 학생부 진로선택과목 반영교과 변경 · 국어, 수학, 영어, 사회, 과학",
     "susiSelectiveHold": true,
     "susiHoldReason": "국·수·영·한국사·사·과 중 상위 12개 과목 선택 반영",
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://ipsi.daegu.ac.kr/kor",
+    "guidePageUrl": "http://ipsi.daegu.ac.kr/kor/25/pdfViewer/CAT073",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 92,
+    "university": "대구보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://www.dhc.ac.kr/iphak/",
+    "guidePageUrl": "http://www.dhc.ac.kr/iphak/fresh/fresh01.jsp",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "http://www.dhc.ac.kr/iphak/fresh/2019_DHC_mojib.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
@@ -851,7 +1304,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.dgau.ac.kr/",
+    "guidePageUrl": "https://ipsi.dgau.ac.kr/ear.php",
+    "officialPdfs": []
   },
   {
     "universityId": 95,
@@ -865,6 +1321,26 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "일반 모집단위(한의예 제외) 상위 9개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.dhu.ac.kr/admission/",
+    "guidePageUrl": "http://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636520263",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 97,
+    "university": "대동대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.daedong.ac.kr/ipsi/Main.do",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -875,6 +1351,46 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000093",
     "csatMinimum": "",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.daeshin.ac.kr/html/02_admission/",
+    "guidePageUrl": "http://www.daeshin.ac.kr/html/02_admission/01_1.php",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "http://www.daeshin.ac.kr/upfile/data/2026/09/2027%20%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2026학년도 공식 모집요강 PDF",
+        "url": "http://www.daeshin.ac.kr/upfile/data/2026/02/2026%20%EC%B6%94%EA%B0%80%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%9520260206%20.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 100,
+    "university": "대원대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.daewon.ac.kr/mbs/ipsi/",
+    "guidePageUrl": "https://www.daewon.ac.kr/mbs/ipsi/subview.jsp?id=ipsi_010301000000",
+    "officialPdfs": [
+      {
+        "title": "신입생모집요강",
+        "url": "https://www.daewon.ac.kr/mbs/ipsi/files/mojibyogang/mojibyogang_2027.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -893,6 +1409,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 102,
+    "university": "대전과학기술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.dst.ac.kr/ipsi/intro.do;jsessionid=B61DA68AC8F67B050E062101BA29148F",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -907,7 +1443,27 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반학과 수능 2개 영역 선택 반영"
+    "jeongsiHoldReason": "일반학과 수능 2개 영역 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 104,
+    "university": "대전보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.hit.ac.kr/consult/applicant",
+    "guidePageUrl": "https://ipsi.hit.ac.kr/consult/report-apply",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 105,
@@ -921,7 +1477,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.daejeon.ac.kr/",
+    "guidePageUrl": "https://ipsi.daejeon.ac.kr/guide.php?id=1",
+    "officialPdfs": []
   },
   {
     "universityId": 106,
@@ -935,7 +1494,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "상위 1개 영역 60% + 그 외 1개 영역 40%(2영역) 선택 반영"
+    "jeongsiHoldReason": "상위 1개 영역 60% + 그 외 1개 영역 40%(2영역) 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 107,
@@ -949,7 +1511,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.duksung.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 109,
@@ -963,7 +1528,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "학생부교과 석차등급 상위 10과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.dongguk.edu/admission/html/main/main.asp",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 110,
@@ -974,6 +1542,39 @@
     "csatMinimum": "수능최저 학력기준 · ○ 한의예과 - 지역인재(교과), 지역인재(종합), / - 수능최저학력 기준은 일부학과에만 적용(한의예과, 의예과, 간호학과) - 일반학과(한의예과, 의예과, 간호학과 제외)는 학교생활기록부 기반 서류평가 100%로 총점 순으로 최종합격자 선발 - 의학계열(한의예과, 의예과, 간호학과)는 학교생활기록부 기반 서류평가 100%로 5배수를 선발하고, 2단계에서 1단계 서류 100%와 서류확인면접 30%를 합산하여 총점 순으로 최종합격자 선발 지역인재(종합)",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "- 수능최저학력기준 적용 : 수능 반영영역(2과목) 5등급 이내인 자 - 지원자격 ○ ｢장애인복지법｣ 제32조에 따른 장애인 등록을 필한 자 ○ ｢장애인 등에 대한 특수교육법｣ 제15조제1항의 규정에 따른 대상자 ○ 기타 국가보훈 관계 법령에 의한 상이 및 장애등급자 다군",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 111,
+    "university": "동남보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.dongnam.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.dongnam.ac.kr/ipsi/1555/subview.do",
+    "officialPdfs": [
+      {
+        "title": "전년도(2026학년도) 신입생 모집요강(수시및정시)",
+        "url": "https://ipsi.dongnam.ac.kr/sites/ipsi/files/2026%ED%95%99%EB%85%84%EB%8F%84%20%EC%8B%A0%EC%9E%85%EC%83%9D%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2026,
+        "phase": "JEONGSI"
+      },
+      {
+        "title": "모집요강 다운로드(pdf)",
+        "url": "https://ipsi.dongnam.ac.kr/sites/ipsi/files/2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%8B%A0%EC%9E%85%EC%83%9D%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -991,7 +1592,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.dongduk.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 113,
@@ -1005,7 +1609,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "상위 8과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.tu.ac.kr/iphak/index.do",
+    "guidePageUrl": "https://www.tu.ac.kr/iphak/sub01_01.do?mode=view&amp;articleNo=152981&amp;article.offset=0&amp;articleLimit=10",
+    "officialPdfs": []
   },
   {
     "universityId": 114,
@@ -1019,7 +1626,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.dongseo.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 116,
@@ -1033,7 +1643,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 117,
@@ -1047,6 +1660,26 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·영·수·사/과 구분 없이 상위 12개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.donga.ac.kr/about/pr-center/donga-news",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 118,
+    "university": "동아방송예술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.dima.ac.kr/ipsi/main.do;jsessionid=CA59F77C49490673098B07085CD975CC",
+    "guidePageUrl": "https://wmw.dima.ac.kr/ipsi/_hak/hap/",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -1058,6 +1691,102 @@
     "csatMinimum": "수능최저학력기준 변경 · - · 국어, 수학, 영어, 탐구(1과목,직업탐구 제외) 4개 영역 중 우수 1개 영역이 5등급 이내 고른기회전형",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "영역별 반영비율 · 활용지표 · 한국사 · 지정 과목 국어 · 수학",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.dyu.ac.kr/",
+    "guidePageUrl": "https://ipsi.dyu.ac.kr/susi/susi_01/",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.dyu.ac.kr/wp-content/uploads/2026/10/2027%ED%95%99%EB%85%84%EB%8F%84-%EB%8F%99%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90-%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91-%EC%9A%94%EA%B0%95%EC%B5%9C%EC%A2%85.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2027학년도-동양대학교-수시모집-요강최종.pdf",
+        "url": "https://ipsi.dyu.ac.kr/wp-content/uploads/2026/10/2027학년도-동양대학교-수시모집-요강최종.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.dyu.ac.kr/wp-content/uploads/2026/11/2027%ED%95%99%EB%85%84%EB%8F%84-%EB%8F%99%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90-%EC%A0%95%EC%8B%9C%EB%AA%A8%EC%A7%91-%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2027학년도-동양대학교-정시모집-모집요강.pdf",
+        "url": "https://ipsi.dyu.ac.kr/wp-content/uploads/2026/11/2027학년도-동양대학교-정시모집-모집요강.pdf",
+        "year": 2027,
+        "phase": "JEONGSI"
+      }
+    ]
+  },
+  {
+    "universityId": 121,
+    "university": "동양미래대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.dongyang.ac.kr/dongyang_ipsi/index.do",
+    "guidePageUrl": "https://ipsi.dongyang.ac.kr/dongyang_ipsi/501/subview.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 122,
+    "university": "동원과학기술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://ipsi.dist.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN033",
+    "guidePageUrl": "http://ipsi.dist.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN041",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 123,
+    "university": "동원대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.tw.ac.kr/main.do;jsessionid=02FBA28BFB55FE6E94532FFB1FA51636?isMaster=N&isLogined=N&viewPrefix=%2FWEB-INF%2Fjsp%2Fcms&urlRootPath=&siteResourcePath=%2Fsite%2Fipsi",
+    "guidePageUrl": "https://ipsi.tw.ac.kr/contents/contents.do?ciIdx=123&amp;menuId=1055",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 124,
+    "university": "동의과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.dit.ac.kr/ipsi/",
+    "guidePageUrl": "https://ipsi.dit.ac.kr/ipsi/index.php?pCode=susi100",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1075,7 +1804,17 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·수·영·한국사·사·과 중 석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.deu.ac.kr/main.do",
+    "guidePageUrl": "https://ipsi.deu.ac.kr/submenu.do?menuUrl=Cf5PbokbyGk5VfLO98MtrA%3d%3d&",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://ipsi.deu.ac.kr/file/download.do?ofn=2027%ed%95%99%eb%85%84%eb%8f%84+%eb%8f%99%ec%9d%98%eb%8c%80+%ec%a0%95%ec%8b%9c+%ec%8b%a0%ec%9e%85%ec%83%9d+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95.pdf&sfp=common%2f&sfn=20261014102331964_2027%ed%95%99%eb%85%84%eb%8f%84+%eb%8f%99%ec%9d%98%eb%8c%80+%ec%a0%95%ec%8b%9c+%ec%8b%a0%ec%9e%85%ec%83%9d+%eb%aa%a8%ec%a7%91%ec%9a%94%ea%b0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
   },
   {
     "universityId": 128,
@@ -1089,7 +1828,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://ltu-admission.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 130,
@@ -1103,21 +1845,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 424,
-    "university": "명지대학교 자연캠퍼스",
-    "year": 2026,
-    "unvCd": "0000109",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000109",
-    "csatMinimum": "",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "인문/자연계열은 수능 반영영역이 국어와 영어는 필수이고, 수학과 탐구 중에서 고득점 영역 반영 예체능계열은 수능 반영영역이 국어와 영어만 반영 [전형별 전형요소] 구분 · 전형방법 · 비고",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.mju.ac.kr/main/index.php",
+    "guidePageUrl": "https://iphak.mju.ac.kr/pages/?p=10&mj=01",
+    "officialPdfs": []
   },
   {
     "universityId": 132,
@@ -1131,7 +1862,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 최우수 2개 영역(과목) 선택 반영"
+    "jeongsiHoldReason": "수능 최우수 2개 영역(과목) 선택 반영",
+    "admissionsUrl": "https://enter.mokwon.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 133,
@@ -1142,6 +1876,84 @@
     "csatMinimum": "· - 수능최저학력 없음 광주광역시·전라남도 소재 고교에서 전 교육과정을 이수한 졸업자 또는 졸업예정자 - 학생부 교과 성적 40%는 정량 반영하고 서류평가 60%는 지원자의 서류(학생부)를 종합평가하여 서류평가 성적과 학생부 교과 성적을 합산하여 총점 순으로 최종합격자 선발 국가보훈대상자 전형 / · - 수능최저학력 없음 - 학생부 교과 성적 40%는 정량 반영하고 서류평가 60%는 지원자의 서류(학생부)를 종합평가하여 서류평가 성적과 학생부 교과 성적을 합산하여 총점 순으로 최종합격자 선발 기초생활수급자 및 차상위계층자 · - 수능최저학력 없음",
     "susiReflection": "- 학생부 교과 성적 40%는 정량 반영하고 서류평가 60%는 지원자의 서류(학생부)를 종합평가하여 서류평가 성적과 학생부 교과 성적을 합산하여 총점 순으로 최종합격자 선발 국가보훈대상자 전형 · - 수능최저학력 없음 - 학생부 교과 성적 40%는 정량 반영하고 서류평가 60%는 지원자의 서류(학생부)를 종합평가하여 서류평가 성적과 학생부 교과 성적을 합산하여 총점 순으로 최종합격자 선발 기초생활수급자 및 차상위계층자 · - 수능최저학력 없음",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 영역 · 반영방법 (백분위점수) · 비고 국어 · 1개 영역만 반영",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.mcu.ac.kr/ipsi/",
+    "guidePageUrl": "http://www.mcu.ac.kr/ipsi/co/contentsView.php?pageID=ipsi0104000000",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 134,
+    "university": "목포과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.msu.ac.kr/ipsi/main/view/",
+    "guidePageUrl": "https://www.msu.ac.kr/ipsi/menu/baseView?menuLevel=2&amp;menuNo=477",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://www.msu.ac.kr/template/resources/attach/ipsi/2027%EB%AA%A9%EA%B3%BC%EB%8C%80%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 135,
+    "university": "국립목포대학교",
+    "year": 2026,
+    "unvCd": "0000011",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000011",
+    "csatMinimum": "※ 약학과 수능최저학력기준 충족 인원 없음(등록 인원 0명) 모집단위 · 기회균형전형 모집",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 모집단위에 따른 반영 영역 및 비율 1) 인문계/예체능계: 국어 40% + 영어 30% + 수학/탐구(1과목) 상위 1과목 30% 2) 자연계/자율전공학부: 수학 40% + 영어 30% + 국어/탐구(1과목) 상위 1과목 30% 3) 약학과: 수학(미/기) 40% + 과탐(화 또는 생 포함 2과목 평균) 30% + 국어/영어 상위 1과목 30% - 수학능력시험 가산점 부여 ※ 전 모집단위 적용(약학과 포함)",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.mokpo.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 136,
+    "university": "국립목포해양대학교",
+    "year": 2026,
+    "unvCd": "0000012",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000012",
+    "csatMinimum": "",
+    "susiReflection": "· - 학생부 교과별 반영비율 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 과학/사회 20% · - 학생부 교과별 반영비율 해군사관학부 : 국어 10%, 수학 35%, 영어 35%, 과학/사회 20% · 학생부 교과별 반영비율 변경 수능위주전형 · - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 20%, 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(전 모집단위) 단, 수능 한국사 필수 응시",
+    "jeongsiReflection": "· - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 20%, 해군사관학부 : 국어 20%, 수학 30%, 영어 30%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(전 모집단위) 단, 수능 한국사 필수 응시 · - 수능 영역별 반영비율 해상운송학부 : 국어 20%, 수학 20%, 영어 40%, 탐구 15%, 한국사 5%, 해군사관학부 : 국어 10%, 수학 35%, 영어 35%, 탐구 20% - 수능 영역별 반영비율 한국사 미반영(해상운송학부를 제외한 전 모집단위) 단, 수능 한국사…",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 137,
+    "university": "문경대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.mkc.ac.kr/ipsi/",
+    "guidePageUrl": "https://www.mkc.ac.kr/ipsi/?kboard_content_redirect=3649",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1159,6 +1971,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.pcu.ac.kr/IRLogin.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 139,
+    "university": "배화여자대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.baewha.ac.kr/main.do;jsessionid=D448E940151CFD0F7865599832F9F604?isMaster=N&isLogined=N&viewPrefix=%2FWEB-INF%2Fjsp%2Fcms&urlRootPath=&siteResourcePath=%2Fsite%2Fenter",
+    "guidePageUrl": "https://ipsi.baewha.ac.kr/contents/contents.do?ciIdx=1010&menuId=2774",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -1173,7 +2005,27 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 144,
+    "university": "국립부경대학교",
+    "year": 2026,
+    "unvCd": "0000013",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000013",
+    "csatMinimum": "",
+    "susiReflection": "· [학생부교과전형] 정량평가, [학생부종합전형] 정성평가 반영 서류평가 요소 중 “공동체 역량(20점)”에서 반영하며, 조치사항 각 호수(제1호～제9호)에 따라 9단계 평정 기준(A+(20점) ～ E(0점))내에서 D+(5점), D0(2.5점), E(0점)로 평가함 ※ 단, 서류평가 “공동체 역량” 요소에서 2명의 평가위원으로부터 “E”를 받은 경우 서류평가 탈락(불합격)으로 처리함 · [전 모집단위(단과대학 소속 자유전공학부 제외)] : 서류평가 요소중 “인성” 영역에서 학생부의 학교폭력 조치사항의 내용에 따라 정성적으로 평가…",
+    "jeongsiReflection": "※ 수능 반영영역 미응시자의 경우 미응시영역 성적은 0점 처리/ 수능 한국사 영역 미응시자의 경우 전과목 0점 처리 ❍ 가산점 부여 계열 · 모집단위 · 가산점 전 계열",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 145,
@@ -1184,6 +2036,43 @@
     "csatMinimum": "· · 수능최저학력기준 없음 · 국내 고등학교 졸업자(예정자) · [일괄합산] 서류 100% 학생부종합 / · · 수능최저학력기준 없음 · 부산·울산·경남지역에 소재한 고교에서 전 교육과정을 이수한 졸업자(혹은 졸업예정자) · [일괄합산] 서류 100% 학생부종합",
     "susiReflection": "· 학생부 교과 성적 반영방법 변경 학생부교과 전체 전형 · 학교폭력 조치사항 평가반영 구분",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율(800점 만점) 반영영역 · 반영점수 · 반영비율 · 비고 국어영역",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.cup.ac.kr/cup/ipsi/main.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 146,
+    "university": "부산경상대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.bsks.ac.kr/main",
+    "guidePageUrl": "https://iphak.bsks.ac.kr/admission/early1/",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 147,
+    "university": "부산과학기술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.bist.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1201,7 +2090,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.bnue.ac.kr/home/main;jsessionid=599FF01542480C7DC7E829D6BC27EAF2.tomcat2",
+    "guidePageUrl": "https://enter.bnue.ac.kr/menu/susi",
+    "officialPdfs": []
   },
   {
     "universityId": 149,
@@ -1212,6 +2104,50 @@
     "csatMinimum": "· 수능최저학력기준 완화 약학부 · 국어, 수학(미적분, 기하 중 택1), 영어, 과학탐구 영역 중 수학 포함 3개 영역 등급 합 4 이내 · 국어, 수학, 영어, 사회/과학탐구 / · 수능최저학력기준 설정 수능(수능전형, 지역인재전형, 지역인재 저소득층학생전형) · 의예과, 치의예과 · 모집단위",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "* 비율 : 서류(학생부) 평가 100%에 대한 각 평가영역별 반영비율입니다. ※ 관련 전형자료 이외 학생부의 모든 내용을 전형자료로 활용합니다. ※ “모집단위별 인재상, 관련 교과군, (핵심)권장과목”을 서류평가에 활용합니다. “모집단위별 인재상, 관련 교과군, (핵심)권장과목”은 입학정보홈페이지(http://go.pusan.ac.kr) 공지사항을 참고하기 바랍니다. 2) 전형별 서류평가 평가요소 비율 구분 · 내용",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 151,
+    "university": "부산보건대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.bhu.ac.kr/ipsi",
+    "guidePageUrl": "https://ipsi.bhu.ac.kr/ipsi/content/1",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://ipsi.bhu.ac.kr/site/resource/dongju/ipsi/file/2026/2027%ED%95%99%EB%85%84%EB%8F%84_%EB%B6%80%EC%82%B0%EB%B3%B4%EA%B1%B4%EB%8C%80_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 152,
+    "university": "부산여자대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.bwc.ac.kr/ipsi/index.asp",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1229,7 +2165,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.bufs.ac.kr/",
+    "guidePageUrl": "https://enter.bufs.ac.kr/bbs/board.php?bo_table=susi_viewer",
+    "officialPdfs": []
   },
   {
     "universityId": 155,
@@ -1239,6 +2178,26 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000222",
     "csatMinimum": "",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.bpu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 156,
+    "university": "부천대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.bc.ac.kr/ipsi/intro.do",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -1257,7 +2216,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://ipsi.syu.ac.kr/intro.asp",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 160,
@@ -1271,21 +2233,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 540,
-    "university": "상명대학교 천안캠퍼스",
-    "year": 2026,
-    "unvCd": "0002959",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002959",
-    "csatMinimum": "수능최저학력기준 없음 전형방법 •인문/자연/예체능계 일부(AR·VR미디어디자인전공, 문화예술경영전공) [일괄합산] 서류평가 100% •예체능계(단, AR·VR미디어디자인전공, 문화예술경영전공 제외) / 수능최저학력기준: 없음 전형방법: 서류평가 100% 특성화고졸재직자전형 · 지원자격: 산업체 근무경력이 통산 3년 이상인 재직자로 2026학년도 수시모집요강의",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "수능반영영역 및 비율 인문/예체능: 국어/수학/영어 중 상위 2개 영역 각 40% + 탐구(1과목) 20% 자연계: 수학 40% + 국어/영어 중 상위 1개 영역 40% + 탐구(1과목) 20% [전형별 전형요소] 구분 · 전형방법",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.smu.ac.kr/kor/intro/whySangmyung.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 161,
@@ -1299,7 +2250,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "전 모집단위 백분위 상위 2개 영역(80%/20%) 선택 반영"
+    "jeongsiHoldReason": "전 모집단위 백분위 상위 2개 영역(80%/20%) 선택 반영",
+    "admissionsUrl": "https://www.sangji.ac.kr/go/index.do",
+    "guidePageUrl": "https://www.sangji.ac.kr/go/sub01_01.do;jsessionid=F465C33206AC8BE47700DF29E5522A9C",
+    "officialPdfs": []
   },
   {
     "universityId": 162,
@@ -1313,7 +2267,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 163,
@@ -1327,7 +2284,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://go.skuniv.ac.kr/",
+    "guidePageUrl": "https://go.skuniv.ac.kr/index.php?mid=notice&amp;category=182",
+    "officialPdfs": []
   },
   {
     "universityId": 166,
@@ -1341,7 +2301,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.seoultech.ac.kr/cms/FR_BBS_CON/BoardView.do?MENU_ID=380&amp;CONTENTS_NO=1&amp;SITE_NO=2&amp;BOARD_SEQ=3&amp;BBS_SEQ=543",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 167,
@@ -1355,7 +2318,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.snue.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 168,
@@ -1369,7 +2335,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 169,
@@ -1383,7 +2352,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.snu.ac.kr/index.html",
+    "guidePageUrl": "https://admission.snu.ac.kr/undergraduate/early/guide",
+    "officialPdfs": []
   },
   {
     "universityId": 172,
@@ -1397,7 +2369,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.uos.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 173,
@@ -1408,6 +2383,26 @@
     "csatMinimum": "· 학생부종합전형 모든 전형에서 수능최저학력기준을 적용하지 않음 모든 학생부종합전형은 다수 다단계 평가로 1단계 서류평가에서 모집인원의 4배수를 선발하고 2단계에서 면접을 실시함. 면접 미응시자는 불합격 처리함 서류평가시 학교생활기록부 교과영역은 3학년 1학기까지 이수한 전과목의 학업성적과 성적추이 그리고 모집단위 관련 교과목의 학업능력 등을 전반적으로 고려하여 종합평가하며, 비교과영역은 출결상황, 창의적 체험활동, 독서활동…",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "· 수능영역별 반영비율(100%) · 비고 국어 · 수학 · 영어 (등급)",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.stu.ac.kr/",
+    "guidePageUrl": "https://ipsi.stu.ac.kr/CmsHome/susi_01.eznic",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 174,
+    "university": "서울여자간호대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.snjc.ac.kr/",
+    "guidePageUrl": "https://ipsi.snjc.ac.kr/recruit/recruit.php",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1425,7 +2420,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 177,
@@ -1439,7 +2437,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.sjs.ac.kr/admission/main/index.php",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 178,
@@ -1453,7 +2454,23 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.shyu.ac.kr/fro_end/html/main/",
+    "guidePageUrl": "https://ipsi.shyu.ac.kr/fro_end/html/dep_01/1000.php",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.shyu.ac.kr/fro_end/html/dep_02/mozip/2027regular_admission_guideline(2026.9.1).pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2027학년도 공식 모집요강 PDF",
+        "url": "https://ipsi.shyu.ac.kr/fro_end/html/dep_01/mozip/2027_%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
   },
   {
     "universityId": 179,
@@ -1467,7 +2484,44 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 상위 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 상위 2개 영역 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 181,
+    "university": "서정대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.seojeong.ac.kr/iphak/index.do",
+    "guidePageUrl": "https://ipsi.seojeong.ac.kr/iphak/adult-student/recruitment-guidelines.do?srCategoryId=169",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 182,
+    "university": "선린대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.sunlin.ac.kr/",
+    "guidePageUrl": "https://admission.sunlin.ac.kr/anytime",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 183,
@@ -1481,7 +2535,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "전 계열 국·수·영·탐 중 우수 2개 영역 선택 반영"
+    "jeongsiHoldReason": "전 계열 국·수·영·탐 중 우수 2개 영역 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 184,
@@ -1495,7 +2552,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 3개 영역 중 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 3개 영역 중 2개 영역 선택 반영",
+    "admissionsUrl": "https://admission.sungkyul.ac.kr/login/login.jsp",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 185,
@@ -1509,7 +2569,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 국어·수학 중 택1 + 탐구 1과목 + 영어(백분위 2영역) 선택 반영"
+    "jeongsiHoldReason": "수능 국어·수학 중 택1 + 탐구 1과목 + 영어(백분위 2영역) 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 186,
@@ -1523,7 +2586,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 187,
@@ -1531,6 +2597,26 @@
     "year": 2026,
     "unvCd": "0000136",
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000136",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 188,
+    "university": "성운대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.sw.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.sw.ac.kr/ipsi/susi01/recruitment.do",
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -1551,7 +2637,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "모집단위별 우수 10·15·20과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반 모집단위 수능 우수 2개 영역·과목 선택 반영"
+    "jeongsiHoldReason": "일반 모집단위 수능 우수 2개 영역·과목 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 192,
@@ -1565,7 +2654,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.sejong.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.sejong.ac.kr/ipsi/early/recruitment-guidelines.do",
+    "officialPdfs": []
   },
   {
     "universityId": 194,
@@ -1579,7 +2671,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 196,
@@ -1590,6 +2685,43 @@
     "csatMinimum": "",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구 분 · 내 용 · 비 고 학년별 반영비율 · 1학년",
     "jeongsiReflection": "1) 수능영역별 반영방법 구분 · 반영 영역수 · 수능성적 활용지표",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.songwon.ac.kr/",
+    "guidePageUrl": "https://iphak.songwon.ac.kr/SE_Contents.asp?pgKey=3",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 197,
+    "university": "송호대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.songho.ac.kr/iphak/index.do",
+    "guidePageUrl": "https://www.songho.ac.kr/iphak/html.do?menu_idx=8",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 198,
+    "university": "수성대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.sc.ac.kr/",
+    "guidePageUrl": "https://ipsi.sc.ac.kr/susi01",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1607,6 +2739,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01",
+    "guidePageUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01.php",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 200,
+    "university": "수원과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.ssc.ac.kr/quick/admissionApply.do?link_seq=1",
+    "guidePageUrl": "https://ipsi.ssc.ac.kr/recruitment/index.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -1618,6 +2770,26 @@
     "csatMinimum": "수능최저학력기준 적용(2개 영역 합 7등급 이내(단, 간호학과는 2개 영역 합 6등급 이내)) 고교추천전형 · 학교장 추천 전형 검정고시 출신자 지원불사 / 수능최저학력기준 적용(1개 영역 4등급 이내) 면접위주교과전형 · 단계별 선발 1) 1단계 : 모집인원 5배수 선발(학생부100%)",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "⋙ 반영영역 모집단위 · 반 영 영 역 국어 · 수학 · 영어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.suwon.ac.kr/",
+    "guidePageUrl": "https://comm.suwon.ac.kr/exam/popExamPrtLoginForm.do",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 202,
+    "university": "수원여자대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://entr.swwu.ac.kr/swc.do",
+    "guidePageUrl": "https://entr.swwu.ac.kr/viewer/2018/list.do?mno=sub01_01_01",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1635,6 +2807,56 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.sookmyung.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 205,
+    "university": "국립순천대학교",
+    "year": 2026,
+    "unvCd": "0000020",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000020",
+    "csatMinimum": "‣ 최저학력기준 등급 적용 시 소수점을 절사하여 수험생 부담 완화 ‣ 약학과 수시 전체 전형 (수능 3개 영역 합 7~8 등급 이내) · ‣ 약학과 수시 전체 전형 / · - 수능최저학력 없음(단, 약학과 제외) 사회다양성 전형I · - 수능최저학력 없음 사회다양성 전형II",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "가. 반영 영역 : 2025학년도 대학수학능력시험 성적의 백분위를 반영 나. 계열별 반영 영역 : 3개 영역의 백분위를 반영(300점 만점) 계열 구분 · 반영 방법 · 국어 · 수학",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.scnu.ac.kr/iphak/main.do",
+    "guidePageUrl": "https://www.scnu.ac.kr/iphak/cm/cntnts/cntntsView.do?mi=1633&cntntsId=1449",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://www.scnu.ac.kr/upload/download/iphak/2027susi_0617.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "모집요강 크게보기",
+        "url": "https://www.scnu.ac.kr/upload/html/themes/iphak/download/2027susi_0617.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 206,
+    "university": "순천제일대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://web.suncheon.ac.kr/ipsi/",
+    "guidePageUrl": "https://web.suncheon.ac.kr/ipsi/0001/",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -1649,7 +2871,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.sch.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 208,
@@ -1663,19 +2888,49 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.ssu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 210,
+    "university": "숭의여자대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.sewu.ac.kr/admission/index.do",
+    "guidePageUrl": "https://www.sewu.ac.kr/admission/info/info06.do",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://ipsi.sewu.ac.kr/_res/sewc/_share/etc/admission_guideline_2024.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
-    "universityId": 434,
-    "university": "신경주대학교",
+    "universityId": 211,
+    "university": "신구대학교",
     "year": 2026,
-    "unvCd": "0000065",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000065",
-    "csatMinimum": "※ 수능최저학력기준 없음 [전형별 전형요소] 구분 · 전형방법",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 모집단위에 따른 반영 영역 및 비율 1) 인문사회/예체능계열 : 국어 40%+영어 30%+사회/과학/직업 탐구상위1과목 30% 2) 자연/보건/공학계열 : 국어 25%+수학 25%+영어 25%+사회/과학/직업 탐구상위1과목 25% 나. 수능성적 산출방법 - 성적 반영 방법",
-    "susiSelectiveHold": true,
-    "susiHoldReason": "학년별 상위 3개 교과 각 1과목(총 9과목) 선택 반영",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://enter.shingu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
@@ -1688,6 +2943,26 @@
     "csatMinimum": "- 수능최저학력기준 없음 학교생활종합전형Ⅱ (사범대학, 항공운항학과) · - 학교생활기록부 70% + 면접 30% (사범대학, 항공운항학과) / - 수능최저학력기준 없음 [전형별 전형요소] 구분 · 전형방법",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "■ 수능 반영 영역(비율) 및 반영 점수 모집군 · 전 형 · 모집단위 · 반영 영역 및 반영 비율 · 반영",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.silla.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 213,
+    "university": "신성대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.shinsung.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1705,21 +2980,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "우수 10과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 일반전형Ⅰ 2영역 선택 반영"
-  },
-  {
-    "universityId": 435,
-    "university": "신한대학교 동두천캠퍼스",
-    "year": 2026,
-    "unvCd": "0002712",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002712",
-    "csatMinimum": "수능최저학력기준 적용 · - 수능최적학력기준: 없음 · - 수능최저학력기준: 논술전형만 해당 - 전체 모집단위: 국어, 수학, 영어, 탐구영역(1개) 중 1개 영역 5등급 이내 · 수능최저학력기준 폐지 / · - 수능최저학력기준: 논술전형만 해당 - 전체 모집단위: 국어, 수학, 영어, 탐구영역(1개) 중 1개 영역 5등급 이내 · 수능최저학력기준 폐지 학교폭력조치사항 반영방법",
-    "susiReflection": "· - 국어, 영어, 수학, 사회, 과학, 한국사 교과군의 우수 10개 과목 반영 [석차등급이 있는 과목 10과목 또는 석차등급이 있는 9과목 + 진로선택 과목 성취도(A·B·C) 1과목 반영 가능] 등급 · A · B · C 점수",
-    "jeongsiReflection": "· 각 영역별 반영비율 국어 영역 · 수학 영역 · 한국사",
-    "susiSelectiveHold": true,
-    "susiHoldReason": "우수 10과목 선택 반영",
-    "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 일반전형Ⅰ 2영역 선택 반영"
+    "jeongsiHoldReason": "수능 일반전형Ⅰ 2영역 선택 반영",
+    "admissionsUrl": "https://ipsi.shinhan.ac.kr/",
+    "guidePageUrl": "http://ipsi.shinhan.ac.kr/ihp/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000040&cateId=1&relateImagePath=svis_5&nttId=1111",
+    "officialPdfs": []
   },
   {
     "universityId": 216,
@@ -1733,7 +2997,29 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.acts.ac.kr/admission/design/index.asp",
+    "guidePageUrl": null,
+    "officialPdfs": [
+      {
+        "title": "AdmissionGuide_1.pdf",
+        "url": "https://www.acts.ac.kr/admission/file/AdmissionGuide_1.pdf",
+        "year": null,
+        "phase": "ALL"
+      },
+      {
+        "title": "AdmissionGuide_3.pdf",
+        "url": "https://www.acts.ac.kr/admission/file/AdmissionGuide_3.pdf",
+        "year": null,
+        "phase": "ALL"
+      },
+      {
+        "title": "AdmissionGuide_9.pdf",
+        "url": "https://www.acts.ac.kr/admission/file/AdmissionGuide_9.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ]
   },
   {
     "universityId": 217,
@@ -1744,6 +3030,67 @@
     "csatMinimum": "수능최저학력기준 적용: 국어, 수학(선택과목 제한 없음), 영어, 탐구(과탐, 사탐 중 2과목 평균) 등급 합 6 이내 · 미선발 학생부종합전형 · - 국방IT우수인재1전형 전형구분 변경 / 국방IT우수인재2전형 수능최저학력기준 변경 수학(선택과목 제한 없음), 탐구(과탐, 사탐 중 2개 과목 평균) 등급 합 6 이내 · 한국사 3등급 이내 2026학년도 전형평가기준 및 결과공개 자료입니다.",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "1. 수능 반영영역 및 반영비율 계열구분 · 모집단위 · 국어 · 수학 · 영어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.iajou.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 218,
+    "university": "아주자동차대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.motor.ac.kr/CmsHome/MainDefault.aspx",
+    "guidePageUrl": "https://ipsi.motor.ac.kr/CmsHome/susi.aspx",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 219,
+    "university": "안동과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.asc.ac.kr/ascc/index.do",
+    "guidePageUrl": "https://ipsi.asc.ac.kr/ascc/susi.do",
+    "officialPdfs": [
+      {
+        "title": "모집요강",
+        "url": "https://ipsi.asc.ac.kr/sites/ascc/files/2027%ED%95%99%EB%85%84%EB%8F%84_%EC%8B%A0%EC%9E%85%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 220,
+    "university": "안산대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.ansan.ac.kr/iphak",
+    "guidePageUrl": "https://iphak.ansan.ac.kr/iphak/ipsi_guideline/00",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1761,19 +3108,42 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://trs03.uwayapply.com/0384K6BK8TAVVVVVVUONEE/login",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 222,
+    "university": "여주대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.yit.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.yit.ac.kr/ipsi/cms/menu.do?MENU_SN=1867",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
-    "universityId": 545,
-    "university": "안양대학교 강화캠퍼스",
+    "universityId": 223,
+    "university": "연성대학교",
     "year": 2026,
-    "unvCd": "0000148",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000148",
-    "csatMinimum": "· 수능최저학력 기준 없음 우리대학 평가기준에 따라 학교생활기록부를 바탕으로 종합적으로 평가 1단계 합격자(서류평가 100%로 6배수 선발)에 한해 면접을 실시하며, 1단계 서류평가 점수 70%, 2단계 면접 점수 30% 반영하여 최종 선발 아리학생부종합Ⅱ / · 수능최저학력 기준 없음 우리대학 평가기준에 따라 학교생활기록부를 바탕으로 종합적으로 평가 서류평가 점수 100% 선발 [전형별 전형요소]",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "· 수능시험 영역별 반영비율(100%) · 한국사 국어 · 수학 · 영어 · 사회/과학/직업 탐구영역",
-    "susiSelectiveHold": true,
-    "susiHoldReason": "석차등급 상위 12과목 선택 반영",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.yeonsung.ac.kr/ipsi/index.do",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
@@ -1789,7 +3159,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.yonsei.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 225,
@@ -1802,6 +3175,26 @@
     "jeongsiReflection": "나. 반영 영역 및 반영 비율 1) 모집단위에 따른 반영 영역 및 비율 가) [가]군 수능(일반전형): AI반도체학부, 데이터사이언스학부, 소프트웨어학부, 디지털헬스케어학부, 임상병리학과, 방사선학과 (1) 반영영역: 국어, 수학, 영어, 탐구(과학) 상위 1과목, 한국사 (2) 반영비율: 국어 24.75%, 수학 37.13%, 영어 12.37%, 탐구(과학) 24.75%, 한국사 1% (3) 동점자 처리기준 우선순위: 수학, 과학탐구, 국어, 영어, 한국사(등급) 순",
     "susiSelectiveHold": true,
     "susiHoldReason": "국·수·영·사·과 중 상위 10과목 선택 반영",
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.yonsei.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 226,
+    "university": "연암공과대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://enter.yc.ac.kr/enter/index.do",
+    "guidePageUrl": "https://enter.yc.ac.kr/enter/susi1-guide.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
@@ -1817,7 +3210,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.yu.ac.kr/main/index.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 230,
@@ -1827,6 +3223,26 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000153",
     "csatMinimum": "",
     "susiReflection": "3) 반영교과목: 국어, 영어, 사회 교과목의 석차 등급(최상위)을 반영한다. * 해당 과목이 없을 경우 과학, 수학, 기타 과목 순으로 최상위 석차 등급 과목을 반영 함. 4) 교과 성적 석차등급 기준표(등급 간 점수: 35점) 등급 · 1등급 · 2등급",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://entra.ytus.ac.kr/",
+    "guidePageUrl": "https://entra.ytus.ac.kr/content/12",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 231,
+    "university": "영남외국어대학",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://ipsi.yflc.ac.kr/admission/adm.doc.htm?CUMENUCODE=000000006772",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -1845,21 +3261,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 439,
-    "university": "영산대학교 양산캠퍼스",
-    "year": 2026,
-    "unvCd": "0003194",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0003194",
-    "csatMinimum": "",
-    "susiReflection": "· 교과성적 우수자 전형(학생부 교과성적 100% 반영) 성인학습자전형/면접전형 · 학생부교과(70/60) + 면접(30/40) 반영 실기전형 · 학생부교과(30) + 실기(70) 반영 [전형별 전형요소]",
-    "jeongsiReflection": "· 수능반영방법 다군 (일반전형) · 학생부30%+수능70% · 전 모집단위 (예․체능 계열 제외)",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.ysu.ac.kr/ipsi/Main.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 234,
@@ -1873,7 +3278,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://youngsan.ac.kr/bbs/content.php?co_id=2_1_1",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 237,
@@ -1884,6 +3292,50 @@
     "csatMinimum": "· 수능 최저학력 기준 있음 ※ 학생부 교과전형 수능 최저학력 기준 일반전형, 지역인재전형 국어, 수학(확률과 통계), 영어, 과학/사회탐구(상위 1과목) 중 2개 등급 합이 10등급 이내(10등급 포함)",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "1. 수능활용 영역 및 영역별 반영비율 모집단위 · 점수 활용 지표 · 수능시험 영역별 반영비율(100%)",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.jesus.ac.kr/enter/",
+    "guidePageUrl": "https://www.jesus.ac.kr/enter/?menu=183",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 238,
+    "university": "예원예술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.yewon.ac.kr/main/",
+    "guidePageUrl": "https://admission.yewon.ac.kr/main/?menu=292",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 239,
+    "university": "오산대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.osan.ac.kr/?menuno=517",
+    "guidePageUrl": "https://iphak.osan.ac.kr/?menuno=441",
+    "officialPdfs": [
+      {
+        "title": "모집요강 원문 PDF",
+        "url": "https://iphak.osan.ac.kr/usr/upload/ftp/2027_full_web.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -1901,7 +3353,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.yongin.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 242,
@@ -1915,7 +3370,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "교과 중 상위 10개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.woosuk.ac.kr/",
+    "guidePageUrl": "https://enter.woosuk.ac.kr/main/?menu=49",
+    "officialPdfs": []
   },
   {
     "universityId": 243,
@@ -1923,6 +3381,50 @@
     "year": 2026,
     "unvCd": "0000240",
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000240",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 244,
+    "university": "우송정보대학",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ent.wsi.ac.kr/main/index.jsp",
+    "guidePageUrl": "https://ent.wsi.ac.kr/page/index.jsp?code=ent0201",
+    "officialPdfs": [
+      {
+        "title": "모집요강 보기",
+        "url": "https://ent.wsi.ac.kr/site/ent/image/wsi2027.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 246,
+    "university": "울산과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.uc.ac.kr/ipsi/Main.do;jsessionid=D5F4F1AD0800666E347E13A355919779.uchome2",
+    "guidePageUrl": "https://www.uc.ac.kr/ipsi/c/022",
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -1943,6 +3445,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.ulsan.ac.kr/main",
+    "guidePageUrl": "https://uwin.ulsan.ac.kr/guwin/enff/eentn/w/BAW001.aspx",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 248,
+    "university": "웅지세무대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://www.wat.ac.kr/ipsi/",
+    "guidePageUrl": "http://www.wat.ac.kr/ipsi/early/guide/",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -1957,7 +3479,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.wku.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 252,
@@ -1971,7 +3496,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.uu.ac.kr/",
+    "guidePageUrl": "https://ipsi.uu.ac.kr/bbs/content.php?co_id=0103",
+    "officialPdfs": []
   },
   {
     "universityId": 253,
@@ -1985,7 +3513,27 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "반영교과 상위 9과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "국·영·수·탐 중 상위 2개 영역 선택 반영"
+    "jeongsiHoldReason": "국·영·수·탐 중 상위 2개 영역 선택 반영",
+    "admissionsUrl": "https://ipsi.u1.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.u1.ac.kr/ipsi/admission/schedule.do",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 254,
+    "university": "유한대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://sky.yuhan.ac.kr/index.do",
+    "guidePageUrl": "https://sky.yuhan.ac.kr/prospectus.do?menu_idx=4004&gubun=15",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 256,
@@ -1999,35 +3547,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반전형 수능 2영역 이하 선택 반영"
-  },
-  {
-    "universityId": 444,
-    "university": "을지대학교 대전캠퍼스",
-    "year": 2026,
-    "unvCd": "0000161",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000161",
-    "csatMinimum": "- 수능최저학력기준 반영  지역의료인재(특별형) - 학생부종합 - 서류평가 100% / - 수능최저학력기준 반영 · <수시모집-의과대학>  지역균형, 지역의료인재 - 학생부교과",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "· 수능 영역별 반영비율(100%) · 수능성적 가산점부여 국어 · 수학 · 영어 · 탐구",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 546,
-    "university": "을지대학교 의정부캠퍼스",
-    "year": 2026,
-    "unvCd": "0002911",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002911",
-    "csatMinimum": "",
-    "susiReflection": "",
-    "jeongsiReflection": "",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반전형 수능 2영역 이하 선택 반영"
+    "jeongsiHoldReason": "일반전형 수능 2영역 이하 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 257,
@@ -2038,6 +3561,26 @@
     "csatMinimum": "2. 수능 최저학력기준 적용 - 국어, 수학, 영어, 탐구(사회/과학) 4개 영역 중 2개 영역 등급 합 5이내 3. 지원자격 - 3학년 1학기까지 국내 고등학교 교육과정에서 통산 5학기 이상의 성적을 취득한 자 / 2. 수능 최저학력기준 없음 3. 지원자격 - 3학년 1학기까지 국내 고등학교 교육과정에서 통산 5학기 이상의 성적을 취득한 자 · 전형방법 변경,",
     "susiReflection": "· 교과목 석차등급 또는 원점수(평균/표준편차), 성취도, 수강자 수, 성취수준별 학생 비율 등을 활용하여 도출한 학업 능력 지표와 교과목 이수 현황, 노력 등을 기반으로 평가한 교과의 성취 수준이나 학업적 발전의 정도 심화학업역량 · 고교 교육과정에서 지원 전공(계열)의 수학에 기초가 되는 과목 수강 및 해당 과목에 대한 학업 성취 수준 학교활동의 우수성 · 지식탐구역량 · 어떤 대상에 대해 호기심을 가지고 깊고 폭넓게 탐구할 수 있는 능력",
     "jeongsiReflection": "■ 모집단위별 응시계열에 따른 반영 영역 및 반영 비율 계열* · 대학수학능력시험 반영 영역 · 계열별 해당 대학 및 모집단위 국어 · 수학",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.ewha.ac.kr/admission/html/main/intro.asp",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 258,
+    "university": "인덕대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.induk.ac.kr/IPSI/cms/CM_PV01_CON/CM_PV01_V01.do?MENU_SN=72",
+    "guidePageUrl": "https://ipsi.induk.ac.kr/IPSI/cms/CM_PV01_CON/CM_PV01_V01.do?MENU_SN=32",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2055,7 +3598,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 260,
@@ -2069,21 +3615,17 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 2개 영역 선택 반영"
-  },
-  {
-    "universityId": 550,
-    "university": "인천가톨릭대학교 강화캠퍼스",
-    "year": 2026,
-    "unvCd": "0000168",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000168",
-    "csatMinimum": "- 수능최저학력 없음. - 단계별선발 방법으로 1단계(선발비율 300%(3배수)) 학생부교과 100% 반영하고 동점자는 모두 선발하며 2단계(선발비율100%) 학생부교과 60%, 면접 40%반영하여 최종합격자 선발함. [전형별 전형요소] 구분",
-    "susiReflection": "- 단계별선발 방법으로 1단계(선발비율 300%(3배수)) 학생부교과 100% 반영하고 동점자는 모두 선발하며 2단계(선발비율100%) 학생부교과 60%, 면접 40%반영하여 최종합격자 선발함. [전형별 전형요소] 구분 · 전형방법 · 비고 모집",
-    "jeongsiReflection": "",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": "수능 2개 영역 선택 반영",
+    "admissionsUrl": "https://admission.iccu.ac.kr/default.php",
+    "guidePageUrl": "https://admission.iccu.ac.kr/admission/php/rolling_a.php",
+    "officialPdfs": [
+      {
+        "title": "2019학년도 정시 신입생 모집요강",
+        "url": "https://admission.iccu.ac.kr/sc_pdf/menu_02_01.pdf",
+        "year": null,
+        "phase": "JEONGSI"
+      }
+    ]
   },
   {
     "universityId": 261,
@@ -2094,6 +3636,26 @@
     "csatMinimum": "(수능 최저학력기준) - 인문･자연계열, 디자인학부 (동북아국제통상전공 제외) : 2개 영역 등급합 7 이내 / · (수능 최저학력기준) - 인문･자연계열, 디자인학부 : 2개 영역 등급합 7 이내 사범대학",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "수능 반영 영역 및 지정 영역 통일 학생부교과 (사회통합전형) · - 학생부교과전형, 학생부교과 100% · 학생부종합전형, 서류 100% · 전형유형 및 방법 변경",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 262,
+    "university": "인천재능대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://apply.jeiu.ac.kr:4443/apply/",
+    "guidePageUrl": "https://apply.jeiu.ac.kr:4443/apply/pdf.do?menuSeq=43",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2111,7 +3673,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 265,
@@ -2121,6 +3686,43 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000170",
     "csatMinimum": "· 수능최저학력 기준 없음 평가는 학생부 25.20%, 면접 35.43%, 서류 39.37%로 반영됨 학교생활기록부(학교생활기록부 대체서식)으로 서류 평가함 지원자격 :국내 대안학교(고교과정) 졸업(예정)자, 비인가 대안학교의 경우 고졸 검정고시 합격자 / · 수능최저학력 기준 없음 평가는 면접 39.39%, 서류 60.61%로 반영됨 학교생활기록부(학교생활기록부 대체서식)으로 서류 평가함 - 지원자격",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 266,
+    "university": "장안대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.jangan.ac.kr/kor/index.asp",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 267,
+    "university": "전남과학대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.cntu.ac.kr/",
+    "guidePageUrl": "https://ipsi.cntu.ac.kr/contents.cntu?searchMojib=1&cat1=11&cat2=1",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -2139,17 +3741,23 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.jnu.ac.kr/",
+    "guidePageUrl": "https://admission.jnu.ac.kr/Susi/Viewer",
+    "officialPdfs": []
   },
   {
-    "universityId": 547,
-    "university": "전남대학교 여수캠퍼스",
+    "universityId": 270,
+    "university": "전북과학대학교",
     "year": 2026,
-    "unvCd": "0000024",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000024",
-    "csatMinimum": "· - 수능최저학력기준 미적용 ※ 의학계열(수의과대학, 약학대학, 의과대학, 치의학전문대학원)은 수능최저학력기준 적용 - 제출서류: 학교생활기록부(검정고시 합격자는 합격증명서와 성적증명서 제출) - (단계선발) 1단계는 서류평가로 평가요소에 따라 학교생활기록부를 정성평가하고(3배수 선발, 의학계열 6배수) 2단계는 1단계 70%, 면접 30%를 반영하여 전형총점순으로 선발 / · - 수능최저학력기준 미적용 - 제출서류: 학교생활기록부(검정고시 합격자는 합격증명서와 성적증명서 제출) - (일괄선발) 서류평가 평가요소에 따라 학교생활기록부를 정성평가하고 전형총점순으로 선발 학생부종합 (후계농업경영인)",
-    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
-    "jeongsiReflection": "○ 전형요소별 반영점수 및 수능 영역별 반영비율 계열 · 수능 · 실기 · 전형 총점",
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.jbsc.ac.kr/portal/ipsi/main/main.do",
+    "guidePageUrl": "https://www.jbsc.ac.kr/portal/ipsi/bbs/list.do?menuId=M0009000100070000",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2167,7 +3775,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 272,
@@ -2175,6 +3786,26 @@
     "year": 2026,
     "unvCd": "0000258",
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000258",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.jnue.kr/portal/enter/main/main.do",
+    "guidePageUrl": "https://www.jnue.kr/portal/enter/bbs/list.do?menuId=M0007000200000000",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 273,
+    "university": "전주기전대학",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.kijeon.ac.kr/",
+    "guidePageUrl": "https://admission.kijeon.ac.kr/admission/freshman/guide",
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -2195,7 +3826,61 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 2개 영역 선택 반영",
+    "admissionsUrl": "https://iphak.jj.ac.kr/iphak/index.do",
+    "guidePageUrl": "https://fresh.jj.ac.kr/",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 275,
+    "university": "전주비전대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.jvision.ac.kr/main/",
+    "guidePageUrl": "https://iphak.jvision.ac.kr/main/?menu=292",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 276,
+    "university": "정화예술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.jb.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 277,
+    "university": "제주관광대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://enter.jtu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 278,
@@ -2209,7 +3894,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 279,
@@ -2220,6 +3908,43 @@
     "csatMinimum": "수시모집 수능최저 기준 완화 (간호학과) · 3개 영역(국어, 수학, 영어, 탐구) 등급 합 11 · 3개 영역(국어, 수학, 영어, 탐구) 등급 합 10 2026학년도 전형평가기준 및 결과공개 자료입니다. / · - 수능최저학력기준: 없음 - 평가자료: 학교생활기록부(학생부 대체서류 포함) - 학교생활기록부(학생부 대체서류 포함)를 바탕으로 평가하여 최종합격자 선발(면접평가 없음) 일반학생2(면접형)",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "1.수능 반영영역 ※ 한국사: 필수응시 모집단위 · 수능 반영영역 국어 · 수학 · 영어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 280,
+    "university": "제주한라대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.chu.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 281,
+    "university": "조선간호대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://iphak.cnc.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2237,6 +3962,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ibhak.chosun.ac.kr/main/menu?gc=INTRO",
+    "guidePageUrl": "https://n.chosun.ac.kr/",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 283,
+    "university": "조선이공대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.cst.ac.kr/",
+    "guidePageUrl": "https://ipsi.cst.ac.kr/page/?site=new_ipsi&amp;mn=1369",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -2251,7 +3996,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "국·영·수 중 상위 2개 영역 선택 반영"
+    "jeongsiHoldReason": "국·영·수 중 상위 2개 영역 선택 반영",
+    "admissionsUrl": "https://www.joongbu.ac.kr/ipsi/",
+    "guidePageUrl": "https://www.joongbu.ac.kr/menu.es?mid=a60101000000",
+    "officialPdfs": []
   },
   {
     "universityId": 285,
@@ -2265,21 +4013,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
-  },
-  {
-    "universityId": 548,
-    "university": "중앙대학교 다빈치캠퍼스",
-    "year": 2026,
-    "unvCd": "0000174",
-    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000174",
-    "csatMinimum": "",
-    "susiReflection": "",
-    "jeongsiReflection": "",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
-    "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.cau.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 286,
@@ -2293,7 +4030,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 287,
@@ -2307,7 +4047,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.jwu.ac.kr/intro",
+    "guidePageUrl": "https://ipsi.jwu.ac.kr/boards/admission-guidelines",
+    "officialPdfs": []
   },
   {
     "universityId": 288,
@@ -2321,7 +4064,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.cue.ac.kr/enter/Main.do",
+    "guidePageUrl": "https://www.cue.ac.kr/enter/CMS/Contents/Contents.do?mCode=MN017",
+    "officialPdfs": []
   },
   {
     "universityId": 290,
@@ -2335,7 +4081,35 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.cha.ac.kr/",
+    "guidePageUrl": "https://admission.cha.ac.kr/%ec%88%98%ec%8b%9c%eb%aa%a8%ec%a7%91/%ec%88%98%ec%8b%9c-%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://admission.cha.ac.kr/wp-content/uploads/2026/07/%EA%B3%B5%EA%B0%9C-2027%ED%95%99%EB%85%84%EB%8F%84-%EC%B0%A8%EC%9D%98%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90-%EC%88%98%EC%8B%9C-%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95-%EB%94%94%EC%9E%90%EC%9D%B8%EB%B3%B8.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "공개-2027학년도-차의과학대학교-수시-모집요강-디자인본.pdf",
+        "url": "https://admission.cha.ac.kr/wp-content/uploads/2026/07/공개-2027학년도-차의과학대학교-수시-모집요강-디자인본.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://admission.cha.ac.kr/wp-content/uploads/2025/09/%EA%B3%B5%EA%B0%9C-2026%ED%95%99%EB%85%84%EB%8F%84-%EC%B0%A8%EC%9D%98%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90-%EC%88%98%EC%8B%9C-%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95-%EB%94%94%EC%9E%90%EC%9D%B8%EB%B3%B8.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      },
+      {
+        "title": "공개-2026학년도-차의과학대학교-수시-모집요강-디자인본.pdf",
+        "url": "https://admission.cha.ac.kr/wp-content/uploads/2025/09/공개-2026학년도-차의과학대학교-수시-모집요강-디자인본.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      }
+    ]
   },
   {
     "universityId": 291,
@@ -2346,6 +4120,60 @@
     "csatMinimum": "",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 : 국어 30% + 수학 30% + 영어 30% + 탐구(사/과) 1과목 10% 나. 반영방법 - 영역별 가중치는 적용하지 않으며, 영역별 백분위(등급)에 따른 점수를 부여함 - 미응시 영역은 최하점 부여(백분위를 0으로 간주하여 처리) - 선택과목 구분",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.cs.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 292,
+    "university": "국립창원대학교",
+    "year": 2026,
+    "unvCd": "0000028",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000028",
+    "csatMinimum": "수시모집 수능 최저학력기준 · 경영학과, 식품영양학과 (학업성적우수자전형: 없음) · 경영학과 (학업성적우수자전형: 수능 국어, 수학, 영어, 탐구(사회/과학영역 상위 1과목) 영역 중 2개 영역 합이 8등급 이내) / 수능최저학력기준 없음 지역인재전형 · 국립창원대학교 학생부종합전형으로 부산‧울산‧경남에 소재하고 있는 고교졸업자(예정자 및 동등 학력)면 누구나 지원가능. 인성, 창의성 전문성을 갖춘 글로벌 인재 양성이라는 교육목표를 통해 자기주도적 지역선도 인재라는 인재상을 설정하고 있음. 학교 내신성적에 강점을 보이는 수험생에게 적합한 전형. 서류일괄평가로 진행되며 3가지 평가요소 중 ‘학업역량’은 정량평가, ‘진로역량’, ‘공동체 역량…",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "가. 대학수학능력시험 영역별 반영비율 모집단위 · 점수활용 지표 · 수능반영 점수",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 294,
+    "university": "청강문화산업대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.ck.ac.kr/",
+    "guidePageUrl": "https://ipsi.ck.ac.kr/bbs/board.php?bo_table=info_2025",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 295,
+    "university": "청암대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://ca.ac.kr/exam/",
+    "guidePageUrl": "http://ca.ac.kr/exam/contentsView.do?pageId=exam22",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2363,7 +4191,17 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 필수 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 필수 2개 영역 선택 반영",
+    "admissionsUrl": "https://enter.chungwoon.ac.kr/enter/index.do",
+    "guidePageUrl": "https://enter.chungwoon.ac.kr/enter/contents.do?key=59",
+    "officialPdfs": [
+      {
+        "title": "여기를 눌러 다운로드",
+        "url": "https://enter.chungwoon.ac.kr/DATA/download/enter/2027%ED%95%99%EB%85%84%EB%8F%84_%EC%B2%AD%EC%9A%B4%EB%8C%80%ED%95%99%EA%B5%90_%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ]
   },
   {
     "universityId": 297,
@@ -2377,7 +4215,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 298,
@@ -2391,7 +4232,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "총 상위 8개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.cju.ac.kr/site/intro2/main.html",
+    "guidePageUrl": "https://www.cju.ac.kr/ipsi/contents.do?key=783&",
+    "officialPdfs": []
   },
   {
     "universityId": 299,
@@ -2405,7 +4249,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·영·수·사·과·한국사 중 상위 10과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.cdu.ac.kr/index.do",
+    "guidePageUrl": "https://admission.cdu.ac.kr/mod/page/view.do?MID=ADM_01020100",
+    "officialPdfs": []
   },
   {
     "universityId": 300,
@@ -2419,7 +4266,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 301,
@@ -2433,7 +4283,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 국어 50% + 영어 50% (2영역) 선택 반영"
+    "jeongsiHoldReason": "수능 국어 50% + 영어 50% (2영역) 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 302,
@@ -2447,7 +4300,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.cnue.ac.kr/enter/index.do",
+    "guidePageUrl": "https://enter.cnue.ac.kr/enter/susi/guide.do",
+    "officialPdfs": []
   },
   {
     "universityId": 304,
@@ -2458,6 +4314,26 @@
     "csatMinimum": "· ○ 수능최저학력기준 반영과목 확대 약학대학 : 국어, 영어, 과학탐구(2과목 평균) 중 상위 2개 영역과 수학 합산 6등급 이내 수의과대학 : 국어, 영어, 과학탐구(2과목 평균) 중 상위 2개 영역과 수학 합산 7등급 이내 사범대학(국어교육/영어교육/교육학과) 국어, 수학, 영어, 탐구(1과목)중 상위 3개 영역 합산 9등급 이내 / · ○ 수능최저학력기준 약학대학 : 수학, 영어 및 과학탐구(2과목 평균) 합산 6등급 이내 수의과대학 : 수학, 영어 및 과학탐구(2과목 평균) 합산 7등급 이내 사범대학(국어교육/영어교육/교육학과) : 국어, 영어 및 탐구(1과목) 합산 9등급 이내",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "· ○ 수능 반영영역 변경 공과대학, 자연과학대학, 생명시스템과학대학 : 사회탐구 응시자 지원 가능, 단 과학탐구 응시자에게 취득 표준점수 10% 가산 · ○ 수능 반영영역 공과대학, 자연과학대학, 생명시스템과학대학 : 사회탐구 응시자 지원 불가 · 수능 반영영역 변경 ○ 사범대학 면접고사 미실시",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.cnu.ac.kr/intro.html",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 305,
+    "university": "충남도립대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.cnsu.ac.kr/entra/main.do",
+    "guidePageUrl": "https://www.cnsu.ac.kr/entra/rolling/guide.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2475,6 +4351,56 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.chungbuk.ac.kr/",
+    "guidePageUrl": "https://ipsi.chungbuk.ac.kr/kor/bbs/BBSMSTR_000000000001/lst.do",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 307,
+    "university": "충북도립대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.cpu.ac.kr/ipsi/main.do",
+    "guidePageUrl": "https://www.cpu.ac.kr/ipsi/sub.do?menukey=4906",
+    "officialPdfs": [
+      {
+        "title": "2027학년도 신입생 모집요강",
+        "url": "https://www.cpu.ac.kr/download/2027_guideline.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2027학년도 학생모집 안내자료",
+        "url": "https://www.cpu.ac.kr/download/2027_guideline2.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 309,
+    "university": "충청대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.ok.ac.kr/site/intro/main.html",
+    "guidePageUrl": "https://www.ok.ac.kr/ipsi/contents.do?key=5009",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -2489,7 +4415,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.calvin.ac.kr/iphak/index.do?brd_mgrno=0&menu_no=1075",
+    "guidePageUrl": "http://www.calvin.ac.kr/iphak/boardList.do?brd_mgrno=728&menu_no=2491",
+    "officialPdfs": []
   },
   {
     "universityId": 311,
@@ -2503,7 +4432,40 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 상위 1~2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 상위 1~2개 영역 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 312,
+    "university": "포항공과대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://adm-u.postech.ac.kr/",
+    "guidePageUrl": "https://adm-u.postech.ac.kr/entrance-exam/guide/",
+    "officialPdfs": [
+      {
+        "title": "2027학년도_POSTECH_모집요강_web.pdf",
+        "url": "https://adm-u.postech.ac.kr/wp-content/uploads/2025/05/2027%ED%95%99%EB%85%84%EB%8F%84_POSTECH_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_web.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "2027학년도_POSTECH_모집요강_web.pdf",
+        "url": "https://adm-u.postech.ac.kr/wp-content/uploads/2025/05/2027학년도_POSTECH_모집요강_web.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
   },
   {
     "universityId": 314,
@@ -2517,7 +4479,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "수능 4개 영역 중 2개 영역 선택 반영"
+    "jeongsiHoldReason": "수능 4개 영역 중 2개 영역 선택 반영",
+    "admissionsUrl": "https://ipsi.hknu.ac.kr/",
+    "guidePageUrl": "https://ipsi.hknu.ac.kr/notice/notice.php?m_type=SUSI",
+    "officialPdfs": []
   },
   {
     "universityId": 316,
@@ -2528,6 +4493,39 @@
     "csatMinimum": "⑤ 수능최저학력기준 - 없음 융합인재 · ① 전형요소별 반영비율 / ⑤ 수능최저학력기준 - 없음 창의인재 · ① 전형요소별 반영비율",
     "susiReflection": "· 석차등급/성취도/원점수/평균/표준편차/이수단위/수강자수/성취도별 분포 비율 등을 종합적으로 고려한 기본 교과목별 학업성취도는 적절한가? 선택과목(일반/진로)은 교과목 학습위계에 따라 적절히 이수했는가? 새로운 지식을 습득하기 위해 자기주도적으로 노력하고 있는가? 수업시간에 적극적으로 참여하려는 태도를 보이는가? 진로역량 · 석차등급/성취도/원점수/평균/표준편차/이수단위/수강자수/성취도별 분포 비율 등을 종합적으로 고려한 전공(진로) 관련 교과목별 학업성취도는 적절한가?",
     "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 모집단위에 따른 반영 영역 및 비율 1) 일반학생1(공학계열) : 국어 25% + 수학 35% + 영어 20% + 사회/과학 탐구상위1과목 20% 2) 일반학생1(경영학부) : 국어 30% + 수학 30% + 영어 20% + 사회/과학 탐구상위1과목 20% 3) 일반학생2(전 계열) : 상위 3개 영역(수학 필수 포함), 우수 영역 순 45%, 35%, 20% 4) 농어촌학생(공학계열) : 국어 25% + 수학 35% + 영어 20% + 사회/과학.직업 탐구상위1과목 20%",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.tukorea.ac.kr/intro.html",
+    "guidePageUrl": "https://iphak.tukorea.ac.kr/susi/guide.htm",
+    "officialPdfs": [
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://iphak.tukorea.ac.kr/bbs/fileview.php?bbsid=guide&file_seq=2041&save_file_nm=guide_20261029152250_4347.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      },
+      {
+        "title": "공식 모집요강 PDF",
+        "url": "https://iphak.tukorea.ac.kr/bbs/filedown.php?bbsid=guide&file_seq=2041&save_file_nm=guide_20261029152250_4347.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 317,
+    "university": "한국과학기술원",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.kaist.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2545,7 +4543,27 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.knue.ac.kr/ipsi_intro/index.jsp",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 320,
+    "university": "국립한국교통대학교",
+    "year": 2026,
+    "unvCd": "0000034",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000034",
+    "csatMinimum": "국립한국교통대학교 학생부종합전형은 수능최저학력기준을 설정하지 않는 등 수험생 부담 완화를 위하여 노력하고 있습니다. [전형별 전형요소] 전형 · 전형방법",
+    "susiReflection": "· 학생부교과 성적 반영 교과와 동일 모집단위 · 나비인재전형Ⅱ 모집인원 · 경쟁률 · 충원",
+    "jeongsiReflection": "※ 수능 반영영역 중 미응시영역 성적은 0점 처리 후 상위 3개 영역 적용 2. 영어 반영 방법 : 각 등급을 백분위 점수로 환산하여 활용 영어등급 · 1등급 · 2등급 · 3등급",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.ut.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 321,
@@ -2559,6 +4577,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 322,
+    "university": "한국농수산대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://eais.af.ac.kr/nxweb/SE0996W.do",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -2569,6 +4607,43 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000191",
     "csatMinimum": "",
     "susiReflection": "반영교과 변경 · 동일 · 국어, 수학, 영어, 사회, 과학교과 전과목 특수교육대상자전형 모집인원 변경 · 10명 · 9명",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.bible.ac.kr/",
+    "guidePageUrl": "https://ipsi.bible.ac.kr/throughout/outline.aspx",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 327,
+    "university": "한국에너지공과대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.kentech.ac.kr/ipsi",
+    "guidePageUrl": "https://admission.kentech.ac.kr/submenu.do?menuurl=JBfuklRhjE%2bxe4VU91%2fWeA%3d%3d&amp;siteName=ipsi&amp;lang=kor&siteName=ipsi&lang=kor",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 330,
+    "university": "한국예술종합학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.karts.ac.kr/usr/etc/cln/index.do?sect=A",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -2587,6 +4662,26 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 332,
+    "university": "한국전통문화대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.knuh.ac.kr/admission/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
   },
   {
@@ -2601,7 +4696,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.knsu.ac.kr/ipsi/index.do",
+    "guidePageUrl": "https://ipsi.knsu.ac.kr/ipsi/regular/susi.do",
+    "officialPdfs": []
   },
   {
     "universityId": 334,
@@ -2615,7 +4713,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.kbtus.ac.kr/ipsi/Main.do",
+    "guidePageUrl": "http://ipsi.kbtus.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN020",
+    "officialPdfs": []
   },
   {
     "universityId": 367,
@@ -2629,7 +4730,34 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ibhak.kau.ac.kr/admission/html/main/main.asp",
+    "guidePageUrl": null,
+    "officialPdfs": [
+      {
+        "title": "2027학년도 수시모집 신입생 모집요강(공지용, 2026-08-13)",
+        "url": "https://ibhak.kau.ac.kr/upload/GUIDES/20260813105041001.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ]
+  },
+  {
+    "universityId": 368,
+    "university": "국립한국해양대학교",
+    "year": 2026,
+    "unvCd": "0000033",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000033",
+    "csatMinimum": "- 수능최저학력기준 충족자 중 고득점자 순으로 최종합격자 선발 아치해양인재전형Ⅱ · - 지원자격: 국내 고등학교 졸업(예정)자 또는 법령에 의하여 고등학교 졸업 이상의 학력이 있다고 인정되는 자로서 국가보훈대상자, 소년·소녀가정세대 또는 가정위탁보호자, 다문화가족자녀, 선원자녀, 기초생활수급자, 차상위계층, 한부모가족지원대상자, 아동복지시설 생활자, 경찰·소방공무원 및 직업군인의 자녀 - 서류평가 100%(정성) / - 수능최저학력기준 미적용 [전형별 전형요소] 구분 · 전형개요",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "· 수능 반영영역 미응시자의 경우 미응시영역 성적은 “0점” 처리 인문·사회계 · ○ · ○ · ○ · ○",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.kmou.ac.kr/ipsi/main.do",
+    "guidePageUrl": "https://www.kmou.ac.kr/ipsi/na/ntt/selectNttList.do?bbsId=10319&amp;mi=3310&amp;currPage=1&amp;srch_aditCol1=%EC%88%98%EC%8B%9C",
+    "officialPdfs": []
   },
   {
     "universityId": 369,
@@ -2640,6 +4768,45 @@
     "csatMinimum": "※ 수능최저학력기준 없음 [전형별 전형요소] 구분 · 전형방법 / ‧ 대학수학능력시험 최저학력기준 없음 ‧ 학년별 반영비율 없음(모든 학년의 성적을 균등하게 반영) ‧ 1학년 1학기부터 3학년 1학기까지의 과목 중, 이수단위가 1이상이고 석차등급이 있는 3개 교과군(국어, 영어, 수학) 과목의 이수단위 합이 56 이상인 경우 환산총점에 가산점 30점을 부여하며, 환산총점을 초과하여 반영하지 않음. 단, 특성화고교출신자전형과 어학인재전형은 국영수 이수단위에 따른 가산점을 적용하지 않음 ‧ 상…",
     "susiReflection": "· ❏ 수시 학생부교과 교과성적 반영방법 ▪ 적용전형: 학생부교과 전체 전형 ▪ 반영방법: 계열별 필수/선택 교과 반영 ▪ 반영과목: 국어, 수학, 영어, 사회(한국사 포함), 과학 교과 중 석차등급이 있는 과목 적용",
     "jeongsiReflection": "· 반영 영역 및 반영 방법 인문 · 필수반영: 국어 선택반영: 수학, 영어, 탐구영역 중 백분위 성적이 높은 2개 영역 자연 · 필수반영: 수학",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 370,
+    "university": "한동대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admissions.handong.edu/",
+    "guidePageUrl": "https://admissions.handong.edu/early/recruit/",
+    "officialPdfs": [
+      {
+        "title": "PDF 다운",
+        "url": "https://admissions.handong.edu/dcp/editor/files/%ED%95%9C%EB%8F%99%EB%8C%80%ED%95%99%EA%B5%90%202027%ED%95%99%EB%85%84%EB%8F%84%20%EC%88%98%EC%8B%9C%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "PDF 다운",
+        "url": "https://admissions.handong.edu/dcp/editor/files/2027%ED%95%99%EB%85%84%EB%8F%84%20%ED%95%9C%EB%8F%99%EB%8C%80%ED%95%99%EA%B5%90%20%EC%A0%95%EC%8B%9C%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "PDF 다운",
+        "url": "https://admissions.handong.edu/dcp/editor/files/2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%9E%AC%EC%99%B8%EA%B5%AD%EB%AF%BC%EA%B3%BC%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95(20260513)(1).pdf",
+        "year": 2027,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2657,7 +4824,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "국·영·수·사·과 중 우수 10과목 선택 반영",
     "jeongsiSelectiveHold": true,
-    "jeongsiHoldReason": "일반학생 수능 우수 2영역·과목 선택 반영"
+    "jeongsiHoldReason": "일반학생 수능 우수 2영역·과목 선택 반영",
+    "admissionsUrl": "https://ipsi.halla.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 372,
@@ -2671,7 +4841,51 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.hallym.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 373,
+    "university": "한림성심대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://www.hsc.ac.kr/intro_ipsi2_2.jsp",
+    "guidePageUrl": "https://ipsi.hsc.ac.kr/ipsi/contents.do?key=1436",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://ipsi.hsc.ac.kr/site/ipsi/download/transfer27_2611.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 374,
+    "university": "국립한밭대학교",
+    "year": 2026,
+    "unvCd": "0000039",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000039",
+    "csatMinimum": "※대학수학능력시험 최저학력기준 미적용 · ▪특성화고교졸업자전형 2025학년도 ▪ 교과(군) 이수단위 가중치 반영 / ※대학수학능력시험 최저학력기준 미적용 실기(일반)전형 반영교과(군)변경 · 2026학년도",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.hanbat.ac.kr/admission/",
+    "guidePageUrl": "https://www.hanbat.ac.kr/prog/dataDetail/IPSI1/view.do?detailNo=126",
+    "officialPdfs": []
   },
   {
     "universityId": 375,
@@ -2685,7 +4899,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 376,
@@ -2699,7 +4916,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 377,
@@ -2713,7 +4933,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 378,
@@ -2727,7 +4950,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 379,
@@ -2741,7 +4967,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 380,
@@ -2752,6 +4981,39 @@
     "csatMinimum": "- 수능 최저학력기준 미적용 · • 재능우수자(체육일반) 전형 - 모집인원 : 15명 - 전형방법 : 실기 100% / - 수능 최저학력기준 적용 재능우수자 (무용) 세부전공 및 모집인원 변경",
     "susiReflection": "• 학생부교과 : 미반영 • 학생부종합, 실기/실적(디자인,, 체육특기) : 정성평가 • 실기/실적(무용, 실용음악, 체육일반) : 미반영 (정시) • 수능, 실기/실적 : 미반영 • 학생부종합 : 정성평가",
     "jeongsiReflection": "2. 영역별 반영비율 계열/학과 · 국어 · 수학 · 영어 · 탐구",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 383,
+    "university": "한영대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://www.hanyeong.ac.kr/ipsi/Page/Default.aspx",
+    "guidePageUrl": "http://www.hanyeong.ac.kr/ipsi/Page/Sub.aspx?mc=7",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "http://www.hanyeong.ac.kr/ipsi/Common/file/application_2027.pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "모집요강",
+        "url": "http://www.hanyeong.ac.kr/ipsi/Common/file/application.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
@@ -2769,7 +5031,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.hanil.ac.kr/portal/ipsi/bbs/list.do?menuId=M0012000100000000",
+    "guidePageUrl": "https://www.hanil.ac.kr/portal/ipsi/bbs/list.do?menuId=M0015000100010000",
+    "officialPdfs": []
   },
   {
     "universityId": 386,
@@ -2783,7 +5048,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 388,
@@ -2797,7 +5065,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://enter.honam.ac.kr/",
+    "guidePageUrl": "https://enter.honam.ac.kr/enterPDF",
+    "officialPdfs": []
   },
   {
     "universityId": 389,
@@ -2807,6 +5078,26 @@
     "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000209",
     "csatMinimum": "",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 390,
+    "university": "호산대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "http://iphak.hosan.ac.kr/front/index.php?",
+    "guidePageUrl": "http://iphak.hosan.ac.kr/front/guide/rolling.php",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
     "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
@@ -2825,7 +5116,10 @@
     "susiSelectiveHold": true,
     "susiHoldReason": "석차등급 상위 12과목 선택 반영",
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.hoseo.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 392,
@@ -2839,7 +5133,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
   },
   {
     "universityId": 393,
@@ -2853,7 +5150,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.hongik.ac.kr/kr/admission/undergraduate-admission.do",
+    "guidePageUrl": "https://www.hongik.ac.kr/kr/admission/recruitment.do",
+    "officialPdfs": []
   },
   {
     "universityId": 394,
@@ -2867,7 +5167,10 @@
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,
-    "jeongsiHoldReason": null
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.hongik.ac.kr/kr/admission/undergraduate-admission.do",
+    "guidePageUrl": "https://www.hongik.ac.kr/kr/admission/recruitment.do",
+    "officialPdfs": []
   },
   {
     "universityId": 395,
@@ -2878,6 +5181,429 @@
     "csatMinimum": "- 수능최저학력 없음 (간호학과 일반전형은 수능최저 반영, 국/영/수 3개 과목 중 2개 과목 합이 10등급 이하) - 인문계열↔자연계열간 교차지원 가능 [전형별 전형요소]",
     "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
     "jeongsiReflection": "· 반영영역 및 점수반영율 · 비고 국어 · 수학 · 영어 · 사탐/과탐/",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.hsmu.ac.kr/admission/main/index.do",
+    "guidePageUrl": "https://www.hsmu.ac.kr/admission/contents/AMS10100000.do",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 414,
+    "university": "나주대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.naju.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "http://ipsi.kgrc.ac.kr/data/iphak/entrance.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 415,
+    "university": "단국대학교 죽전캠퍼스",
+    "year": 2026,
+    "unvCd": "0000082",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000082",
+    "csatMinimum": "수능최저학력기준 없음 학교생활에 충실하며 교과 및 비교과활동을 통해 잠재력과 인성을 갖춘 자 서류평가 : 학교생활기록부(교과, 비교과)를 통하여 학업역량, 진로역량, 공동체역량 등을 종합적으로 평가 DKU인재(면접형) / 수능최저학력기준 없음 학교생활에 충실하며 소프트웨어 분야에 관심과 활동이 있는 자 서류평가 : 학교생활기록부(교과, 비교과)를 통하여 학업역량, 진로역량, 공동체역량 등을 종합적으로 평가 면접평가 : 학교생활기록부를 기반으로 한 질의응답을 통해 진로역량, 발전가능성, 공동체역량을 종합평가(블라인드 면접으로 진행하며, 면접 과정을 녹화‧녹음할 수 있음)",
+    "susiReflection": "반영교과 중 성취도 전 과목 반영 · [진로선택과목 성취도 반영과목 수] 반영교과 중 성취도 상위 3과목 반영 수능 위주 · <나군> SW융합대학 인공지능학과",
+    "jeongsiReflection": "2. 수능 반영방법 가. 영역별 반영비율 계열 · 모집단위 · 국어 · 수학",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://www.dankook.ac.kr/web/kor/ipsi",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 424,
+    "university": "명지대학교 자연캠퍼스",
+    "year": 2026,
+    "unvCd": "0000109",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000109",
+    "csatMinimum": "",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "인문/자연계열은 수능 반영영역이 국어와 영어는 필수이고, 수학과 탐구 중에서 고득점 영역 반영 예체능계열은 수능 반영영역이 국어와 영어만 반영 [전형별 전형요소] 구분 · 전형방법 · 비고",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://iphak.mju.ac.kr/main/index.php",
+    "guidePageUrl": "https://iphak.mju.ac.kr/pages/?p=10&mj=01",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 434,
+    "university": "신경주대학교",
+    "year": 2026,
+    "unvCd": "0000065",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000065",
+    "csatMinimum": "※ 수능최저학력기준 없음 [전형별 전형요소] 구분 · 전형방법",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "가. 반영 영역 및 반영 비율 - 모집단위에 따른 반영 영역 및 비율 1) 인문사회/예체능계열 : 국어 40%+영어 30%+사회/과학/직업 탐구상위1과목 30% 2) 자연/보건/공학계열 : 국어 25%+수학 25%+영어 25%+사회/과학/직업 탐구상위1과목 25% 나. 수능성적 산출방법 - 성적 반영 방법",
+    "susiSelectiveHold": true,
+    "susiHoldReason": "학년별 상위 3개 교과 각 1과목(총 9과목) 선택 반영",
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://sgu.ac.kr/admissions",
+    "guidePageUrl": "https://sgu.ac.kr/admissions/guides/early",
+    "officialPdfs": [
+      {
+        "title": "새 창에서 모집요강 열기",
+        "url": "https://d3ahhveld6u9g3.cloudfront.net/files/sgu/6a1924dc59eaf.pdf",
+        "year": null,
+        "phase": "ALL"
+      },
+      {
+        "title": "새 창에서 모집요강 열기",
+        "url": "https://d3ahhveld6u9g3.cloudfront.net/files/sgu/6a94e723bc136.pdf",
+        "year": null,
+        "phase": "ALL"
+      }
+    ]
+  },
+  {
+    "universityId": 435,
+    "university": "신한대학교 동두천캠퍼스",
+    "year": 2026,
+    "unvCd": "0002712",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002712",
+    "csatMinimum": "수능최저학력기준 적용 · - 수능최적학력기준: 없음 · - 수능최저학력기준: 논술전형만 해당 - 전체 모집단위: 국어, 수학, 영어, 탐구영역(1개) 중 1개 영역 5등급 이내 · 수능최저학력기준 폐지 / · - 수능최저학력기준: 논술전형만 해당 - 전체 모집단위: 국어, 수학, 영어, 탐구영역(1개) 중 1개 영역 5등급 이내 · 수능최저학력기준 폐지 학교폭력조치사항 반영방법",
+    "susiReflection": "· - 국어, 영어, 수학, 사회, 과학, 한국사 교과군의 우수 10개 과목 반영 [석차등급이 있는 과목 10과목 또는 석차등급이 있는 9과목 + 진로선택 과목 성취도(A·B·C) 1과목 반영 가능] 등급 · A · B · C 점수",
+    "jeongsiReflection": "· 각 영역별 반영비율 국어 영역 · 수학 영역 · 한국사",
+    "susiSelectiveHold": true,
+    "susiHoldReason": "우수 10과목 선택 반영",
+    "jeongsiSelectiveHold": true,
+    "jeongsiHoldReason": "수능 일반전형Ⅰ 2영역 선택 반영",
+    "admissionsUrl": "https://ipsi.shinhan.ac.kr/",
+    "guidePageUrl": "http://ipsi.shinhan.ac.kr/ihp/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000040&cateId=1&relateImagePath=svis_5&nttId=1111",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 439,
+    "university": "영산대학교 양산캠퍼스",
+    "year": 2026,
+    "unvCd": "0003194",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0003194",
+    "csatMinimum": "",
+    "susiReflection": "· 교과성적 우수자 전형(학생부 교과성적 100% 반영) 성인학습자전형/면접전형 · 학생부교과(70/60) + 면접(30/40) 반영 실기전형 · 학생부교과(30) + 실기(70) 반영 [전형별 전형요소]",
+    "jeongsiReflection": "· 수능반영방법 다군 (일반전형) · 학생부30%+수능70% · 전 모집단위 (예․체능 계열 제외)",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://ipsi.ysu.ac.kr/ipsi/Main.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 444,
+    "university": "을지대학교 대전캠퍼스",
+    "year": 2026,
+    "unvCd": "0000161",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000161",
+    "csatMinimum": "- 수능최저학력기준 반영  지역의료인재(특별형) - 학생부종합 - 서류평가 100% / - 수능최저학력기준 반영 · <수시모집-의과대학>  지역균형, 지역의료인재 - 학생부교과",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "· 수능 영역별 반영비율(100%) · 수능성적 가산점부여 국어 · 수학 · 영어 · 탐구",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 458,
+    "university": "태재대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.taejae.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 460,
+    "university": "한국골프과학기술대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kg.ac.kr/fro_end/html/main/",
+    "guidePageUrl": "https://ipsi.kg.ac.kr/fro_end/html/dep_01/1100.php",
+    "officialPdfs": [
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://ipsi.kg.ac.kr/fro_end/html/dep_01/file/%ED%95%9C%EA%B5%AD%EA%B3%A8%ED%94%84%EB%8C%80%ED%95%99%EA%B5%90_%EC%8B%A0%EC%9E%85%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95(2027).pdf",
+        "year": 2027,
+        "phase": "ALL"
+      },
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://ipsi.kg.ac.kr/fro_end/html/dep_01/file/2026_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EB%A6%AC%ED%94%8C%EB%A6%BF_%EC%98%81%EB%AC%B8.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      },
+      {
+        "title": "모집요강 다운로드",
+        "url": "https://ipsi.kg.ac.kr/fro_end/html/dep_01/file/%ED%95%9C%EA%B5%AD%EA%B3%A8%ED%94%84%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EB%8C%80%ED%95%99%EA%B5%90%202026%ED%95%99%EB%85%84%EB%8F%84%20%ED%95%99%EC%82%AC%ED%95%99%EC%9C%84%20%EC%A0%84%EA%B3%B5%EC%8B%AC%ED%99%94%EA%B3%BC%EC%A0%95%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+        "year": 2026,
+        "phase": "ALL"
+      }
+    ],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 540,
+    "university": "상명대학교 천안캠퍼스",
+    "year": 2026,
+    "unvCd": "0002959",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002959",
+    "csatMinimum": "수능최저학력기준 없음 전형방법 •인문/자연/예체능계 일부(AR·VR미디어디자인전공, 문화예술경영전공) [일괄합산] 서류평가 100% •예체능계(단, AR·VR미디어디자인전공, 문화예술경영전공 제외) / 수능최저학력기준: 없음 전형방법: 서류평가 100% 특성화고졸재직자전형 · 지원자격: 산업체 근무경력이 통산 3년 이상인 재직자로 2026학년도 수시모집요강의",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "수능반영영역 및 비율 인문/예체능: 국어/수학/영어 중 상위 2개 영역 각 40% + 탐구(1과목) 20% 자연계: 수학 40% + 국어/영어 중 상위 1개 영역 40% + 탐구(1과목) 20% [전형별 전형요소] 구분 · 전형방법",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "http://www.smuc.ac.kr/kor/intro/whySangmyung.do",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 541,
+    "university": "건양대학교 메디컬캠퍼스",
+    "year": 2026,
+    "unvCd": "0000055",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000055",
+    "csatMinimum": "※ 최저학력기준 적용 · · 전형방법 : 학생부 교과 100% ※ 최저학력기준 적용 일반[면접] / ※ 최저학력기준 적용 일반[면접] · 기존(~에서) · 변경(~으로)",
+    "susiReflection": "※ 학생부 교과 성적산출은 이수단위와 석차등급이 부여된 과목만 반영하여 산출 ※ 반영 과목 총 이수단위가 36미만일 경우 등급변환 점수에 0.97을 곱함 ※ 특성화고교졸업자전형 및 의학과를 제외한 모집 전형 또는 모집단위는 총 반영과목이 12개 미만일지라도 이수단위 36이상인 자는 반영교과 12개 미만 반영 가능 변경 (~으로) · 구분",
+    "jeongsiReflection": "1. 수능 반영 영역 구분 · 반영 영역 수 · 수능 반영 영역 [반영지표 : 백분위] (※영어는 등급변환점수 반영) · 비고",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": true,
+    "jeongsiHoldReason": "국·수·영·탐(1) 중 상위 2개 영역 선택 반영",
+    "admissionsUrl": "https://ipsi.konyang.ac.kr/ipsi.do",
+    "guidePageUrl": "https://ipsi.konyang.ac.kr/prog/info/ipsi/sub01_01/susi/list.do",
+    "officialPdfs": []
+  },
+  {
+    "universityId": 542,
+    "university": "경기대학교 서울캠퍼스",
+    "year": 2026,
+    "unvCd": "0000058",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000058",
+    "csatMinimum": "· 수능최저학력기준 변경사항 학생부교과 전형 · · 미인정 결석, 미인정 조퇴, 미인정 지각, 미인정 결과를 모두 반영함 / · - 모든 학생부종합전형에서 수능최저학력 기준을 적용하지 않음 - 평가자료: 학교생활기록부(학교생활기록부가 없는 지원자의 경우 학교생활기록부 대체 서식으로 갈음하여 평가) - 평가방법: 평가요소를 학업탐구역량, 자기계발역량, 공동체역량으로 평가항목을 학업 성취수준, 계열적합성, 자기주도성, 공동체의식으로 구분하여 입학사정관 2~3인이 지원자의 역량을 종합적으로 정성평가 - 고등학교 교육과정에서 누릴 수 있는 다양한 활동과 …",
+    "susiReflection": "· 학생부 교과성적 반영방법 변경 (자세한 사항은 수시모집요강 참조) - 환산점수에 따른 교과성적 반영 석차등급 (진로선택과목성취도)",
+    "jeongsiReflection": "2. 수능 반영방법 가. 활용지표 : 백분위 (영어영역 성적은 등급을 백분위로 변환하여 반영) 나. 영역별 반영방법 전형유형 · 모집단위 · 유형",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 543,
+    "university": "경동대학교 메디컬캠퍼스",
+    "year": 2026,
+    "unvCd": "0002574",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002574",
+    "csatMinimum": "",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "· 대학수학능력시험 영역별 반영비율(%) · 가산점 활용 지표 · 반영영역 수 · 국어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://trs03.uwayapply.com/038TK6BK8DAK000000ONEE/login",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 544,
+    "university": "경동대학교 메트로폴캠퍼스",
+    "year": 2026,
+    "unvCd": "0002744",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002744",
+    "csatMinimum": "",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "· 대학수학능력시험 영역별 반영비율(%) · 가산점 활용 지표 · 반영영역 수 · 국어",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://trs03.uwayapply.com/038TK6BK8DAK000000ONEE/login",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 545,
+    "university": "안양대학교 강화캠퍼스",
+    "year": 2026,
+    "unvCd": "0000148",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000148",
+    "csatMinimum": "· 수능최저학력 기준 없음 우리대학 평가기준에 따라 학교생활기록부를 바탕으로 종합적으로 평가 1단계 합격자(서류평가 100%로 6배수 선발)에 한해 면접을 실시하며, 1단계 서류평가 점수 70%, 2단계 면접 점수 30% 반영하여 최종 선발 아리학생부종합Ⅱ / · 수능최저학력 기준 없음 우리대학 평가기준에 따라 학교생활기록부를 바탕으로 종합적으로 평가 서류평가 점수 100% 선발 [전형별 전형요소]",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "· 수능시험 영역별 반영비율(100%) · 한국사 국어 · 수학 · 영어 · 사회/과학/직업 탐구영역",
+    "susiSelectiveHold": true,
+    "susiHoldReason": "석차등급 상위 12과목 선택 반영",
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://trs03.uwayapply.com/0384K6BK8TAVVVVVVUONEE/login",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 546,
+    "university": "을지대학교 의정부캠퍼스",
+    "year": 2026,
+    "unvCd": "0002911",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0002911",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": true,
+    "jeongsiHoldReason": "일반전형 수능 2영역 이하 선택 반영",
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 547,
+    "university": "전남대학교 여수캠퍼스",
+    "year": 2026,
+    "unvCd": "0000024",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000024",
+    "csatMinimum": "· - 수능최저학력기준 미적용 ※ 의학계열(수의과대학, 약학대학, 의과대학, 치의학전문대학원)은 수능최저학력기준 적용 - 제출서류: 학교생활기록부(검정고시 합격자는 합격증명서와 성적증명서 제출) - (단계선발) 1단계는 서류평가로 평가요소에 따라 학교생활기록부를 정성평가하고(3배수 선발, 의학계열 6배수) 2단계는 1단계 70%, 면접 30%를 반영하여 전형총점순으로 선발 / · - 수능최저학력기준 미적용 - 제출서류: 학교생활기록부(검정고시 합격자는 합격증명서와 성적증명서 제출) - (일괄선발) 서류평가 평가요소에 따라 학교생활기록부를 정성평가하고 전형총점순으로 선발 학생부종합 (후계농업경영인)",
+    "susiReflection": "* 학생부 교과성적 학년별 반영비율 및 반영방법 구분 · 교과성적 · 1학년 · 2학년 · 3학년",
+    "jeongsiReflection": "○ 전형요소별 반영점수 및 수능 영역별 반영비율 계열 · 수능 · 실기 · 전형 총점",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": null,
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 548,
+    "university": "중앙대학교 다빈치캠퍼스",
+    "year": 2026,
+    "unvCd": "0000174",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000174",
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.cau.ac.kr/",
+    "guidePageUrl": null,
+    "officialPdfs": []
+  },
+  {
+    "universityId": 549,
+    "university": "예원예술대학교 전북희망캠퍼스",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://admission.yewon.ac.kr/main/",
+    "guidePageUrl": "https://admission.yewon.ac.kr/main/?menu=292",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 550,
+    "university": "인천가톨릭대학교 강화캠퍼스",
+    "year": 2026,
+    "unvCd": "0000168",
+    "sourceUrl": "https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000168",
+    "csatMinimum": "- 수능최저학력 없음. - 단계별선발 방법으로 1단계(선발비율 300%(3배수)) 학생부교과 100% 반영하고 동점자는 모두 선발하며 2단계(선발비율100%) 학생부교과 60%, 면접 40%반영하여 최종합격자 선발함. [전형별 전형요소] 구분",
+    "susiReflection": "- 단계별선발 방법으로 1단계(선발비율 300%(3배수)) 학생부교과 100% 반영하고 동점자는 모두 선발하며 2단계(선발비율100%) 학생부교과 60%, 면접 40%반영하여 최종합격자 선발함. [전형별 전형요소] 구분 · 전형방법 · 비고 모집",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null,
+    "admissionsUrl": "https://admission.iccu.ac.kr/default.php",
+    "guidePageUrl": "https://admission.iccu.ac.kr/admission/php/rolling_a.php",
+    "officialPdfs": [
+      {
+        "title": "2019학년도 정시 신입생 모집요강",
+        "url": "https://admission.iccu.ac.kr/sc_pdf/menu_02_01.pdf",
+        "year": null,
+        "phase": "JEONGSI"
+      }
+    ]
+  },
+  {
+    "universityId": 552,
+    "university": "한국폴리텍대학",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://ipsi.kopo.ac.kr/poly/wonseo/wonseoSearch.do?daehag_cd=1030000&gwajeong_gb=34",
+    "guidePageUrl": "https://ipsi.kopo.ac.kr/poly/m_112/content.do",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
+    "susiSelectiveHold": false,
+    "susiHoldReason": null,
+    "jeongsiSelectiveHold": false,
+    "jeongsiHoldReason": null
+  },
+  {
+    "universityId": 553,
+    "university": "재능대학교",
+    "year": 2026,
+    "unvCd": null,
+    "sourceUrl": null,
+    "admissionsUrl": "https://apply.jeiu.ac.kr:4443/apply/",
+    "guidePageUrl": "https://apply.jeiu.ac.kr:4443/apply/pdf.do?menuSeq=43",
+    "officialPdfs": [],
+    "csatMinimum": "",
+    "susiReflection": "",
+    "jeongsiReflection": "",
     "susiSelectiveHold": false,
     "susiHoldReason": null,
     "jeongsiSelectiveHold": false,

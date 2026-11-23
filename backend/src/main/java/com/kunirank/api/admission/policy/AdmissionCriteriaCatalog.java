@@ -1,5 +1,6 @@
 package com.kunirank.api.admission.policy;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -7,16 +8,23 @@ import java.io.InputStream;
 import java.util.*;
 
 /**
- * Immutable catalog of 2026 official ADIGA admission reflection criteria,
- * CSAT minimums, and selective-reflection hold flags for 206 four-year universities.
+ * Immutable catalog of official university admissions portals, direct official guideline PDFs,
+ * 2026 reflection criteria, CSAT minimums, and selective-reflection hold flags.
  */
 public final class AdmissionCriteriaCatalog {
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record OfficialPdf(String title, String url, Integer year, String phase) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public record Entry(
             long universityId,
             String university,
             int year,
             String unvCd,
             String sourceUrl,
+            String admissionsUrl,
+            String guidePageUrl,
+            List<OfficialPdf> officialPdfs,
             String csatMinimum,
             String susiReflection,
             String jeongsiReflection,
@@ -24,7 +32,11 @@ public final class AdmissionCriteriaCatalog {
             String susiHoldReason,
             boolean jeongsiSelectiveHold,
             String jeongsiHoldReason
-    ) {}
+    ) {
+        public List<OfficialPdf> safePdfs() {
+            return officialPdfs == null ? List.of() : officialPdfs;
+        }
+    }
 
     private static final List<Entry> ENTRIES = load();
     private static final Map<Long, Entry> BY_ID;
