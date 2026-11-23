@@ -24,6 +24,7 @@ public final class AdmissionCriteriaCatalog {
             String sourceUrl,
             String admissionsUrl,
             String guidePageUrl,
+            String resultsPageUrl,
             List<OfficialPdf> officialPdfs,
             String csatMinimum,
             String susiReflection,

@@ -37,6 +37,7 @@ public class UniversityController {
                     m.put("year", e.year());
                     m.put("admissionsUrl", e.admissionsUrl());
                     m.put("guidePageUrl", e.guidePageUrl());
+                    m.put("resultsPageUrl", e.resultsPageUrl());
                     m.put("officialPdfs", e.safePdfs());
                     m.put("sourceUrl", e.sourceUrl());
                     m.put("csatMinimum", e.csatMinimum());

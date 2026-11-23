@@ -51,6 +51,7 @@ class AiConversationPolicyTest {
         assertFalse(specific.passages().isEmpty());
         specific.passages().forEach(p->assertTrue(p.page()>=47 && p.page()<=51));
         assertTrue(guides.answer(ask("항공대 2026 수능최저 알려줘",null),"최저").passages().isEmpty());
-        assertTrue(guides.answer(ask("건국대 2027 면접 알려줘",null),"면접").passages().isEmpty());
+        assertFalse(guides.answer(ask("건국대 2027 면접 알려줘",null),"면접").passages().isEmpty());
+        assertTrue(guides.answer(ask("건국대 2026 면접 알려줘",null),"면접").passages().isEmpty());
     }
 }
