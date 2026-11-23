@@ -26,9 +26,8 @@ public class RegistrationService {
         String normalizedEmail = input.email() == null ? "" : input.email().strip();
         if (!normalizedEmail.isEmpty()) {
             boolean emailTaken = Boolean.TRUE.equals(jdbc.queryForObject(
-                    "SELECT EXISTS(SELECT 1 FROM auth_user WHERE lower(email)=lower(?)) "
-                            + "OR EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
-                    Boolean.class, normalizedEmail, normalizedEmail));
+                    "SELECT EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
+                    Boolean.class, normalizedEmail));
             if (emailTaken) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 같은 이메일로 가입된 계정이 있습니다. 기존 로그인 방식을 이용해 주세요.");
             }

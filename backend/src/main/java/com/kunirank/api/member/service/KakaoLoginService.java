@@ -46,9 +46,8 @@ public class KakaoLoginService {
                 Boolean.class,profile.subject()));
         if(!existingSocial && profile.email()!=null && !profile.email().isBlank()) {
             boolean emailTaken=Boolean.TRUE.equals(jdbc.queryForObject(
-                    "SELECT EXISTS(SELECT 1 FROM auth_user WHERE lower(email)=lower(?)) "
-                            + "OR EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
-                    Boolean.class,profile.email(),profile.email()));
+                    "SELECT EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
+                    Boolean.class,profile.email()));
             if(emailTaken) {
                 throw new ResponseStatusException(CONFLICT,"이미 같은 이메일로 가입된 계정이 있습니다. 기존 로그인 방식을 이용해 주세요.");
             }

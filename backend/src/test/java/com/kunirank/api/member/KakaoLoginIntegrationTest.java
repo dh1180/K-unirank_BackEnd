@@ -50,7 +50,8 @@ class KakaoLoginIntegrationTest {
                 .content(json.writeValueAsString(Map.of("state",f.state(),"browserToken",f.browser(),"code",code))));
     }
     @Test void rejectsDuplicateEmailAndCreatesNonAdminAccountForNewEmailWithRevocableSession() throws Exception {
-        jdbc.update("INSERT INTO auth_user(username,password,email,is_staff,is_superuser) VALUES ('existing-admin','!','member@example.com',true,true)");
+        Long existingId=jdbc.queryForObject("INSERT INTO auth_user(username,password,email,is_staff,is_superuser) VALUES ('existing-google','!','member@example.com',false,false) RETURNING id",Long.class);
+        jdbc.update("INSERT INTO kunirank_social_accounts(provider,subject,user_id,nickname,email,email_verified) VALUES ('google','g-1',?,'구글유저','member@example.com',true)",existingId);
         complete(start("/ai/"),"dup-code").andExpect(status().isConflict());
         assertEquals(1,jdbc.queryForObject("SELECT count(*) FROM auth_user",Integer.class));
 
