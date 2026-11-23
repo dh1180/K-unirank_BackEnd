@@ -49,14 +49,18 @@ class KakaoLoginIntegrationTest {
         return mvc.perform(post("/api/v1/member/oauth/kakao/complete").contentType("application/json")
                 .content(json.writeValueAsString(Map.of("state",f.state(),"browserToken",f.browser(),"code",code))));
     }
-    @Test void createsSeparateNonAdminAccountDespiteMatchingEmailAndUsesExistingRevocableSession() throws Exception {
+    @Test void rejectsDuplicateEmailAndCreatesNonAdminAccountForNewEmailWithRevocableSession() throws Exception {
         jdbc.update("INSERT INTO auth_user(username,password,email,is_staff,is_superuser) VALUES ('existing-admin','!','member@example.com',true,true)");
+        complete(start("/ai/"),"dup-code").andExpect(status().isConflict());
+        assertEquals(1,jdbc.queryForObject("SELECT count(*) FROM auth_user",Integer.class));
+
+        when(kakao.exchange(anyString())).thenReturn(new KakaoClient.Profile("123456","카카오닉네임","fresh@example.com",true));
         var result=complete(start("/ai/"),"valid-code").andExpect(status().isOk()).andExpect(jsonPath("$.next").value("/ai/"))
                 .andReturn().getResponse();
         String cookie=result.getHeader("Set-Cookie");assertNotNull(cookie);assertTrue(cookie.contains("HttpOnly"));assertTrue(cookie.contains("SameSite=Lax"));
         Cookie session=new Cookie("kunirank_member",cookie.split(";")[0].split("=",2)[1]);
         mvc.perform(get("/api/v1/member/me").cookie(session)).andExpect(status().isOk())
-                .andExpect(jsonPath("$.nickname").value("카카오닉네임")).andExpect(jsonPath("$.email").value("member@example.com"))
+                .andExpect(jsonPath("$.nickname").value("카카오닉네임")).andExpect(jsonPath("$.email").value("fresh@example.com"))
                 .andExpect(jsonPath("$.admin").value(false));
         assertEquals(2,jdbc.queryForObject("SELECT count(*) FROM auth_user",Integer.class));
         assertTrue(jdbc.queryForObject("SELECT password FROM auth_user WHERE username LIKE 'oauth_%'",String.class).startsWith("!"));

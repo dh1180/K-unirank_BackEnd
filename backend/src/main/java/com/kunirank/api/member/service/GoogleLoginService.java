@@ -63,6 +63,18 @@ public class GoogleLoginService {
             throw new ResponseStatusException(BAD_REQUEST, "구글 인증 코드가 없습니다.");
         }
         var profile = google.exchange(code);
+        boolean existingSocial = Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE provider='google' AND subject=?)",
+                Boolean.class, profile.subject()));
+        if (!existingSocial && profile.email() != null && !profile.email().isBlank()) {
+            boolean emailTaken = Boolean.TRUE.equals(jdbc.queryForObject(
+                    "SELECT EXISTS(SELECT 1 FROM auth_user WHERE lower(email)=lower(?)) "
+                            + "OR EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
+                    Boolean.class, profile.email(), profile.email()));
+            if (emailTaken) {
+                throw new ResponseStatusException(CONFLICT, "이미 같은 이메일로 가입된 계정이 있습니다. 기존 로그인 방식을 이용해 주세요.");
+            }
+        }
         Long id = jdbc.queryForObject("SELECT kunirank_social_member(?,?,?,?,?)",
                 Long.class, "google", profile.subject(), profile.nickname(), profile.email(), profile.verified());
         if (id == null) {

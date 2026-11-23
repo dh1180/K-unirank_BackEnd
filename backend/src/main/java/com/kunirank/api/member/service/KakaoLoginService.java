@@ -41,6 +41,18 @@ public class KakaoLoginService {
         if(error!=null && !error.isBlank()) throw new ResponseStatusException(BAD_REQUEST,"카카오 로그인이 취소되었습니다.");
         if(code==null || code.isBlank() || code.length()>2048) throw new ResponseStatusException(BAD_REQUEST,"카카오 인증 코드가 없습니다.");
         var profile=kakao.exchange(code);
+        boolean existingSocial=Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE provider='kakao' AND subject=?)",
+                Boolean.class,profile.subject()));
+        if(!existingSocial && profile.email()!=null && !profile.email().isBlank()) {
+            boolean emailTaken=Boolean.TRUE.equals(jdbc.queryForObject(
+                    "SELECT EXISTS(SELECT 1 FROM auth_user WHERE lower(email)=lower(?)) "
+                            + "OR EXISTS(SELECT 1 FROM kunirank_social_accounts WHERE lower(email)=lower(?))",
+                    Boolean.class,profile.email(),profile.email()));
+            if(emailTaken) {
+                throw new ResponseStatusException(CONFLICT,"이미 같은 이메일로 가입된 계정이 있습니다. 기존 로그인 방식을 이용해 주세요.");
+            }
+        }
         Long id=jdbc.queryForObject("SELECT kunirank_social_member(?,?,?,?,?)",Long.class,"kakao",profile.subject(),profile.nickname(),profile.email(),profile.verified());
         if(id==null)throw new ResponseStatusException(SERVICE_UNAVAILABLE,"회원 정보를 저장하지 못했습니다.");
         return new Complete(sessions.socialLogin(id),NEXT.contains(paths.getFirst())?paths.getFirst():"/mypage/");
