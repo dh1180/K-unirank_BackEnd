@@ -2,6 +2,7 @@ package com.kunirank.api.admission.dto;
 
 import com.kunirank.api.admission.entity.AdmissionResult;
 import com.kunirank.api.admission.policy.AdmissionCriteriaCatalog;
+import com.kunirank.api.admission.policy.OfficialRatioCatalog;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -29,13 +30,28 @@ public record AdmissionResultResponse(
                 }
             }
         }
+        Integer quota = result.getRecruitmentCount();
+        BigDecimal comp = result.getCompetitionRate();
+        if (quota == null || comp == null) {
+            var ratio = OfficialRatioCatalog.find(
+                    result.getAdmissionYear(),
+                    result.getUniversity().getId(),
+                    result.getPhase(),
+                    result.getUnit().getName(),
+                    result.getSelectionName()
+            );
+            if (ratio.isPresent()) {
+                if (quota == null) quota = ratio.get().q();
+                if (comp == null) comp = ratio.get().c();
+            }
+        }
         return new AdmissionResultResponse(
                 result.getId(), result.getAdmissionYear(), result.getUniversity().getId(),
                 result.getUniversity().getName(), result.getUnit().getId(),
                 result.getUnit().getName(), result.getPhase(), result.getSelectionCategory(),
                 result.getSelectionName(), sourceType,
-                sourceUrl, result.getRecruitmentCount(),
-                result.getCompetitionRate(), metrics
+                sourceUrl, quota,
+                comp, metrics
         );
     }
 }
