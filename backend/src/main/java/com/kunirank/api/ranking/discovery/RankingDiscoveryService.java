@@ -24,13 +24,14 @@ public class RankingDiscoveryService {
                          boolean ascending, String description) {}
     public record Card(Metric metric, Integer year, int universityCount) {}
     public record Row(Integer rank, long universityId, String name, String logoPath, String region,
-                      BigDecimal value, int sampleCount, String sourceUrl, int year,AdmissionRankingReview.Assessment rankAssessment) {
+                      BigDecimal value, int sampleCount, String sourceUrl, int year, AdmissionRankingReview.Assessment rankAssessment, Boolean singleInquiry) {
         public Row(Integer rank,long id,String name,String logo,String region,BigDecimal value,int count,String url,int year) {
-            this(rank,id,name,logo,region,value,count,url,year,null);
+            this(rank,id,name,logo,region,value,count,url,year,null,null);
         }
         boolean held() {return rankAssessment!=null && rankAssessment.held();}
-        Row ranked(Integer rank) { return new Row(rank, universityId, name, logoPath, region, value, sampleCount, sourceUrl, year,rankAssessment); }
-        Row reviewed(AdmissionRankingReview.Assessment assessment) {return new Row(rank,universityId,name,logoPath,region,value,sampleCount,sourceUrl,year,assessment);}
+        Row ranked(Integer rank) { return new Row(rank, universityId, name, logoPath, region, value, sampleCount, sourceUrl, year,rankAssessment,singleInquiry); }
+        Row reviewed(AdmissionRankingReview.Assessment assessment) {return new Row(rank,universityId,name,logoPath,region,value,sampleCount,sourceUrl,year,assessment,singleInquiry);}
+        Row withSingleInquiry(Boolean single) {return new Row(rank,universityId,name,logoPath,region,value,sampleCount,sourceUrl,year,rankAssessment,single);}
     }
     public record Page(Metric metric, Integer selectedYear, List<Integer> availableYears,
                        List<String> regions, int totalCount, int page, int size, boolean hasNext, List<Row> items) {}
@@ -133,9 +134,38 @@ public class RankingDiscoveryService {
         }
         if(chosen!=null && !college) {
             var assessments=review.assess(chosen,phase,susi?"학생부교과":"수능",code);
-            rows=rows.stream().map(row->row.reviewed(assessments.get(row.universityId()))).toList();
+            Set<Long> singleInq=susi?Set.of():loadSingleInquiryUniversities(chosen);
+            rows=rows.stream().map(row->{
+                Row reviewed=row.reviewed(assessments.get(row.universityId()));
+                return susi?reviewed:reviewed.withSingleInquiry(singleInq.contains(row.universityId()));
+            }).toList();
         }
         return paginate(spec,chosen,years,rows,query,region,page,size);
+    }
+    private Set<Long> loadSingleInquiryUniversities(int year) {
+        Map<Long,int[]> counts=new HashMap<>();
+        jdbc.query("""
+            SELECT r.university_id, u.name, ru.name, ru.college_name, r.selection_name,
+                   EXISTS(SELECT 1 FROM admission_metrics m1 WHERE m1.result_id=r.result_id AND m1.metric_code='CSAT_INQUIRY1_PERCENTILE_70_CUT') AS has_i1,
+                   EXISTS(SELECT 1 FROM admission_metrics m2 WHERE m2.result_id=r.result_id AND m2.metric_code='CSAT_INQUIRY2_PERCENTILE_70_CUT') AS has_i2
+            FROM admission_results r
+            JOIN universities u ON u.university_id=r.university_id
+            JOIN recruitment_units ru ON ru.recruitment_unit_id=r.recruitment_unit_id
+            WHERE r.admission_year=? AND r.admission_phase='JEONGSI' AND r.selection_category='수능' AND u.is_active AND ru.is_active
+            """, rs -> {
+                if(CleanAdmissionAggregates.isExcludedForGeneralRanking(rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5))) return;
+                boolean i1=rs.getBoolean(6), i2=rs.getBoolean(7);
+                if(!i1 && !i2) return;
+                int[] c=counts.computeIfAbsent(rs.getLong(1),k->new int[2]);
+                c[0]++;
+                if(i1 && i2) c[1]++;
+            }, year);
+        Set<Long> single=new HashSet<>();
+        for(var entry:counts.entrySet()) {
+            int total=entry.getValue()[0], both=entry.getValue()[1];
+            if(total>0 && (total-both)*2>total) single.add(entry.getKey());
+        }
+        return single;
     }
     private Page paginate(Metric metric,Integer year,List<Integer> years,List<Row> source,String query,String region,int page,int size) {
         Comparator<Row> order=Comparator.comparing(Row::value);
