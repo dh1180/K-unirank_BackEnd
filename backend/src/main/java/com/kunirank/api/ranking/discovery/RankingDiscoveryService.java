@@ -115,8 +115,13 @@ public class RankingDiscoveryService {
             eligible.forEach(r->byId.put(r.getId(),r));
             Map<Long,List<AdmissionMetric>> groups=new HashMap<>();
             if(!byId.isEmpty()) for(var metric:metrics.findByResultIdInOrderByResultIdAscMetricCodeAsc(byId.keySet())) {
-                boolean validUnit=unit.equals(metric.getUnit()) || (!susi && (metric.getUnit()==null||metric.getUnit().isEmpty()) && metric.getValue().compareTo(BigDecimal.valueOf(9))>0 && metric.getValue().compareTo(BigDecimal.valueOf(100))<=0);
+                boolean validScoreRange=susi || (metric.getValue().compareTo(BigDecimal.valueOf(9))>0 && metric.getValue().compareTo(BigDecimal.valueOf(100))<=0);
+                boolean validUnit=(unit.equals(metric.getUnit()) || (!susi && (metric.getUnit()==null||metric.getUnit().isEmpty()))) && validScoreRange;
                 if(code.equals(metric.getMetricCode()) && validUnit && UniversityMetricQuality.include(metric)) groups.computeIfAbsent(metric.getResult().getUniversity().getId(),ignored->new ArrayList<>()).add(metric);
+            }
+            Map<String, com.kunirank.api.admission.policy.AdmissionRankingEligibility.Rule> collegeRules=new HashMap<>();
+            for(var rule:com.kunirank.api.admission.policy.AdmissionRankingEligibility.rules(chosen,phase)) {
+                collegeRules.put(rule.university(),rule);
             }
             for(var group:groups.values()) {
                 var weighted=group.stream().filter(m->m.getResult().getRecruitmentCount()!=null && m.getResult().getRecruitmentCount()>0).toList();
@@ -127,7 +132,19 @@ public class RankingDiscoveryService {
                     numerator=numerator.add(metric.getValue().multiply(weight)); denominator=denominator.add(weight);
                 }
                 var u=used.get(0).getResult().getUniversity();
-                rows.add(new Row(0,u.getId(),u.getName(),u.getLogoPath(),u.getRegion(),numerator.divide(denominator,MathContext.DECIMAL128),used.size(),"",chosen));
+                Row row=new Row(0,u.getId(),u.getName(),u.getLogoPath(),u.getRegion(),numerator.divide(denominator,MathContext.DECIMAL128),used.size(),"",chosen);
+                var explicitRule=collegeRules.get(u.getName());
+                if(explicitRule!=null) {
+                    row=row.reviewed(new AdmissionRankingReview.Assessment(true,used.size(),used.size(),used.size(),List.of(explicitRule)));
+                } else if(isCollegeHealthOnlyTinySample(u.getName(), used)) {
+                    var autoRule=new com.kunirank.api.admission.policy.AdmissionRankingEligibility.Rule(
+                            "college-health-bias-"+u.getId(), u.getName(), chosen, phase,
+                            "소수 보건·간호 표본 편향",
+                            "공개 표본이 3개 이하이며 간호·보건계열만 집계되어 대학 전체 순위 비교 불가",
+                            "");
+                    row=row.reviewed(new AdmissionRankingReview.Assessment(true,used.size(),used.size(),used.size(),List.of(autoRule)));
+                }
+                rows.add(row);
             }
             // Django's college aggregator sorts in Python; preserve its Unicode name tie-break.
             rows.sort(Comparator.comparing(Row::name));
@@ -142,6 +159,28 @@ public class RankingDiscoveryService {
         }
         return paginate(spec,chosen,years,rows,query,region,page,size);
     }
+    private static final Set<String> TWO_INQUIRY_EXCLUSIONS = Set.of(
+            "연세대학교 미래캠퍼스",
+            "국립창원대학교"
+    );
+
+    private static final List<String> COLLEGE_HEALTH_MARKERS = List.of(
+            "간호", "치위생", "물리치료", "방사선", "임상병리", "응급구조", "작업치료", "치기공", "안경광학"
+    );
+
+    private static boolean isCollegeHealthOnlyTinySample(String universityName, List<AdmissionMetric> used) {
+        if (used.size() > 3 || universityName == null) return false;
+        if (universityName.contains("간호") || universityName.contains("보건")) return false;
+        int healthCount = 0;
+        for (var m : used) {
+            String unit = m.getResult().getUnit() == null ? "" : m.getResult().getUnit().getName();
+            if (unit != null && COLLEGE_HEALTH_MARKERS.stream().anyMatch(unit::contains)) {
+                healthCount++;
+            }
+        }
+        return healthCount == used.size();
+    }
+
     private Set<Long> loadSingleInquiryUniversities(int year) {
         Map<Long,int[]> counts=new HashMap<>();
         jdbc.query("""
@@ -154,7 +193,9 @@ public class RankingDiscoveryService {
             JOIN recruitment_units ru ON ru.recruitment_unit_id=r.recruitment_unit_id
             WHERE r.admission_year=? AND r.admission_phase='JEONGSI' AND r.selection_category='수능' AND u.is_active AND ru.is_active
             """, rs -> {
-                if(CleanAdmissionAggregates.isExcludedForGeneralRanking(rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5))) return;
+                String univName = rs.getString(2);
+                if(TWO_INQUIRY_EXCLUSIONS.contains(univName)) return;
+                if(CleanAdmissionAggregates.isExcludedForGeneralRanking(univName,rs.getString(3),rs.getString(4),rs.getString(5))) return;
                 boolean i1=rs.getBoolean(6), i2=rs.getBoolean(7), decimalI1=rs.getBoolean(8);
                 if(!i1 && !i2) return;
                 int[] c=counts.computeIfAbsent(rs.getLong(1),k->new int[3]);
