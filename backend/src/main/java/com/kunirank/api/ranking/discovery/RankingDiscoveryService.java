@@ -159,11 +159,6 @@ public class RankingDiscoveryService {
         }
         return paginate(spec,chosen,years,rows,query,region,page,size);
     }
-    private static final Set<String> TWO_INQUIRY_EXCLUSIONS = Set.of(
-            "연세대학교 미래캠퍼스",
-            "국립창원대학교"
-    );
-
     private static final List<String> COLLEGE_HEALTH_MARKERS = List.of(
             "간호", "치위생", "물리치료", "방사선", "임상병리", "응급구조", "작업치료", "치기공", "안경광학"
     );
@@ -194,7 +189,6 @@ public class RankingDiscoveryService {
             WHERE r.admission_year=? AND r.admission_phase='JEONGSI' AND r.selection_category='수능' AND u.is_active AND ru.is_active
             """, rs -> {
                 String univName = rs.getString(2);
-                if(TWO_INQUIRY_EXCLUSIONS.contains(univName)) return;
                 if(CleanAdmissionAggregates.isExcludedForGeneralRanking(univName,rs.getString(3),rs.getString(4),rs.getString(5))) return;
                 boolean i1=rs.getBoolean(6), i2=rs.getBoolean(7), decimalI1=rs.getBoolean(8);
                 if(!i1 && !i2) return;
