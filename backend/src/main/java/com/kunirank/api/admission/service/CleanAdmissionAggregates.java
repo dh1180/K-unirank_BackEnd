@@ -39,6 +39,10 @@ public class CleanAdmissionAggregates {
     }
 
     public static boolean isExcludedForGeneralRanking(String universityName, String unitName, String collegeName, String selectionName) {
+        return isExcludedForGeneralRanking(universityName, null, unitName, collegeName, selectionName);
+    }
+
+    public static boolean isExcludedForGeneralRanking(String universityName, String phase, String unitName, String collegeName, String selectionName) {
         String sel = normalize(selectionName);
         if ("수원대학교".equals(universityName) && (sel.contains("일반전형2") || sel.contains("일반전형II"))) {
             return true;
@@ -47,6 +51,10 @@ public class CleanAdmissionAggregates {
             if (sel.contains(marker)) {
                 return true;
             }
+        }
+        // 한국체대·추계예대 수시 학생부교과(비실기 전과목)는 일반 교과전형과 동일하므로 수시 순위에서 유지
+        if ("SUSI".equals(phase) && ("한국체육대학교".equals(universityName) || "추계예술대학교".equals(universityName))) {
+            return false;
         }
         String unit = normalize(unitName);
         String college = normalize(collegeName);
@@ -93,12 +101,12 @@ public class CleanAdmissionAggregates {
             String unit=metric.contains("PERCENTILE")?"백분위":metric.contains("GRADE")?"등급":"점";
             boolean contaminated=samples.stream().anyMatch(s->
                     !UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
-                    || isExcludedForGeneralRanking(row.university(),s.unitName(),s.collegeName(),s.selectionName()));
+                    || isExcludedForGeneralRanking(row.university(),row.key().phase(),s.unitName(),s.collegeName(),s.selectionName()));
             BigDecimal value=row.value();int count=row.count();
             if(contaminated || !UniversityMetricQuality.include(row.university(),metric,unit,value)) {
                 var valid=samples.stream().filter(s->
                         UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
-                        && !isExcludedForGeneralRanking(row.university(),s.unitName(),s.collegeName(),s.selectionName())).toList();
+                        && !isExcludedForGeneralRanking(row.university(),row.key().phase(),s.unitName(),s.collegeName(),s.selectionName())).toList();
                 var weighted=valid.stream().filter(s->s.weight()!=null && s.weight()>0).toList();
                 boolean useWeights="WEIGHTED_BY_RECRUITMENT".equals(row.method()) && !weighted.isEmpty();
                 var used=useWeights?weighted:valid;
