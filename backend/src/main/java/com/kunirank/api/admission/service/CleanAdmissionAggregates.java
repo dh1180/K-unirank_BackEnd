@@ -1,9 +1,9 @@
 package com.kunirank.api.admission.service;
 
-import com.kunirank.api.admission.policy.AdmissionMetricQuality;
 import com.kunirank.api.admission.policy.AdmissionResultPolicy;
 import com.kunirank.api.admission.policy.UniversityMetricQuality;
 import java.math.*;
+import java.text.Normalizer;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -15,9 +15,50 @@ public class CleanAdmissionAggregates {
     public record Key(long universityId,String phase,String category,String code) {}
     public record Aggregate(Key key,BigDecimal value,int sampleCount) {}
     private record Stored(Key key,String method,BigDecimal value,int count,String university) {}
-    private record Sample(BigDecimal value,Integer weight,String unit) {}
+    private record Sample(BigDecimal value,Integer weight,String unit,String unitName,String collegeName,String selectionName) {}
+
+    private static final List<String> ARTS_PE_MARKERS = List.of(
+            "무용", "음악", "성악", "기악", "관현악", "국악", "작곡", "피아노", "실용음악",
+            "회화", "조소", "조형", "공예", "도자", "판화", "한국화", "서양화", "동양화",
+            "미술", "디자인", "연극", "영화", "연기", "무대", "방송연예", "뮤지컬",
+            "체육", "스포츠", "태권도", "무도", "경호", "골프", "레저", "발레",
+            "만화", "애니메이션", "사진", "뷰티", "미용", "예술대학", "미술대학", "음악대학", "체육대학"
+    );
+
+    private static final List<String> SPECIAL_TRACK_MARKERS = List.of(
+            "특성화고", "농어촌", "기회균형", "기회균등", "고른기회", "사회배려", "사회통합",
+            "기초생활", "차상위", "만학도", "재직자", "평생학습", "서해5도", "장애인",
+            "특수교육대상", "국가보훈", "보훈", "실기", "특기자", "체육특기", "재외국민", "외국인", "북한이탈"
+    );
+
     private final JdbcTemplate jdbc;
     public CleanAdmissionAggregates(JdbcTemplate jdbc) {this.jdbc=jdbc;}
+
+    private static String normalize(String value) {
+        return Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFKC).replaceAll("\\s+", "");
+    }
+
+    public static boolean isExcludedForGeneralRanking(String unitName, String collegeName, String selectionName) {
+        String sel = normalize(selectionName);
+        for (String marker : SPECIAL_TRACK_MARKERS) {
+            if (sel.contains(marker)) {
+                return true;
+            }
+        }
+        String unit = normalize(unitName);
+        String college = normalize(collegeName);
+        String combined = unit + " " + college;
+        for (String marker : ARTS_PE_MARKERS) {
+            if ("미술".equals(marker) && unit.contains("미술사")) {
+                continue;
+            }
+            if (combined.contains(marker)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public List<Aggregate> load(int year,Long universityId,String phase,String category,String code) {
         List<Object> args=new ArrayList<>(List.of(year));
         String where=".admission_year=?";
@@ -37,19 +78,24 @@ public class CleanAdmissionAggregates {
         var protectedChecks=new ArrayList<String>();
         for(String marker:AdmissionResultPolicy.protectedMajorMarkers()) {protectedChecks.add("(ru.name LIKE ? OR ru.college_name LIKE ?)");rawArgs.add("%"+marker+"%");rawArgs.add("%"+marker+"%");}
         String visible=" AND (("+String.join(" OR ",protectedChecks)+") OR NOT (EXISTS (SELECT 1 FROM admission_metrics q50 WHERE q50.result_id=r.result_id AND q50.metric_code='STUDENT_GRADE_50_CUT' AND q50.value=1) AND EXISTS (SELECT 1 FROM admission_metrics q70 WHERE q70.result_id=r.result_id AND q70.metric_code='STUDENT_GRADE_70_CUT' AND q70.value=1)))";
-        jdbc.query("SELECT r.university_id,r.admission_phase,r.selection_category,m.metric_code,m.value,r.recruitment_count,m.unit FROM admission_results r JOIN recruitment_units ru ON ru.recruitment_unit_id=r.recruitment_unit_id JOIN admission_metrics m ON m.result_id=r.result_id WHERE "+rawWhere+visible,
+        jdbc.query("SELECT r.university_id,r.admission_phase,r.selection_category,m.metric_code,m.value,r.recruitment_count,m.unit,ru.name,ru.college_name,r.selection_name FROM admission_results r JOIN recruitment_units ru ON ru.recruitment_unit_id=r.recruitment_unit_id JOIN admission_metrics m ON m.result_id=r.result_id WHERE "+rawWhere+visible,
             rs->{var key=new Key(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getString(4));
-                if(keys.contains(key)) groups.computeIfAbsent(key,k->new ArrayList<>()).add(new Sample(rs.getBigDecimal(5),(Integer)rs.getObject(6),rs.getString(7)));},rawArgs.toArray());
+                if(keys.contains(key)) groups.computeIfAbsent(key,k->new ArrayList<>()).add(
+                    new Sample(rs.getBigDecimal(5),(Integer)rs.getObject(6),rs.getString(7),rs.getString(8),rs.getString(9),rs.getString(10)));},rawArgs.toArray());
         Map<Key,Aggregate> clean=new LinkedHashMap<>();
         for(var row:stored) {
             if(clean.containsKey(row.key())) continue;
             var samples=groups.getOrDefault(row.key(),List.of());
             String metric=row.key().code();
             String unit=metric.contains("PERCENTILE")?"백분위":metric.contains("GRADE")?"등급":"점";
-            boolean contaminated=samples.stream().anyMatch(s->!UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value()));
+            boolean contaminated=samples.stream().anyMatch(s->
+                    !UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
+                    || isExcludedForGeneralRanking(s.unitName(),s.collegeName(),s.selectionName()));
             BigDecimal value=row.value();int count=row.count();
             if(contaminated || !UniversityMetricQuality.include(row.university(),metric,unit,value)) {
-                var valid=samples.stream().filter(s->UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())).toList();
+                var valid=samples.stream().filter(s->
+                        UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
+                        && !isExcludedForGeneralRanking(s.unitName(),s.collegeName(),s.selectionName())).toList();
                 var weighted=valid.stream().filter(s->s.weight()!=null && s.weight()>0).toList();
                 boolean useWeights="WEIGHTED_BY_RECRUITMENT".equals(row.method()) && !weighted.isEmpty();
                 var used=useWeights?weighted:valid;
