@@ -35,4 +35,12 @@ public interface ComparisonVoteRepository extends JpaRepository<ComparisonVote, 
       """)
     long previousForUniversity(@Param("session") UUID session, @Param("board") Long board,
                                @Param("university") Long university);
+
+    @Query("""
+      select v.session.id, v.universityA.id, v.universityB.id, v.selectedUniversity.id
+      from ComparisonVote v
+      where v.board.id = :board and v.skipped = false and v.selectedUniversity is not null
+      order by v.createdAt asc, v.id asc
+      """)
+    List<Object[]> findCompletedVotesForBoard(@Param("board") Long board);
 }

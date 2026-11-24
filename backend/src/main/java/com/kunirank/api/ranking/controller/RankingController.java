@@ -47,7 +47,7 @@ public class RankingController {
 
     @GetMapping({"/{slug}/ranking", "/{slug}/ranking/"})
     public RankingResponse ranking(@PathVariable String slug,
-                                   @RequestParam(defaultValue = "50") int limit) {
+                                   @RequestParam(defaultValue = "500") int limit) {
         return rankingService.ranking(slug, limit);
     }
 }
