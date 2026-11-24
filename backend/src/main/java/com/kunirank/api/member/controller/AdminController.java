@@ -66,7 +66,7 @@ public class AdminController {
               LEFT JOIN LATERAL (
                 SELECT email, nickname FROM kunirank_social_accounts WHERE user_id=u.id ORDER BY created_at LIMIT 1
               ) s ON true
-              ORDER BY r.created_at DESC,r.request_id DESC LIMIT 10
+              ORDER BY r.created_at DESC,r.request_id DESC
               """),
             count("SELECT count(*) FROM kunirank_member_sessions WHERE expires_at>CURRENT_TIMESTAMP"),
             count("SELECT count(DISTINCT user_id) FROM kunirank_social_accounts"),
