@@ -147,23 +147,27 @@ public class RankingDiscoveryService {
         jdbc.query("""
             SELECT r.university_id, u.name, ru.name, ru.college_name, r.selection_name,
                    EXISTS(SELECT 1 FROM admission_metrics m1 WHERE m1.result_id=r.result_id AND m1.metric_code='CSAT_INQUIRY1_PERCENTILE_70_CUT') AS has_i1,
-                   EXISTS(SELECT 1 FROM admission_metrics m2 WHERE m2.result_id=r.result_id AND m2.metric_code='CSAT_INQUIRY2_PERCENTILE_70_CUT') AS has_i2
+                   EXISTS(SELECT 1 FROM admission_metrics m2 WHERE m2.result_id=r.result_id AND m2.metric_code='CSAT_INQUIRY2_PERCENTILE_70_CUT') AS has_i2,
+                   EXISTS(SELECT 1 FROM admission_metrics m3 WHERE m3.result_id=r.result_id AND m3.metric_code='CSAT_INQUIRY1_PERCENTILE_70_CUT' AND m3.value <> floor(m3.value)) AS has_decimal_i1
             FROM admission_results r
             JOIN universities u ON u.university_id=r.university_id
             JOIN recruitment_units ru ON ru.recruitment_unit_id=r.recruitment_unit_id
             WHERE r.admission_year=? AND r.admission_phase='JEONGSI' AND r.selection_category='수능' AND u.is_active AND ru.is_active
             """, rs -> {
                 if(CleanAdmissionAggregates.isExcludedForGeneralRanking(rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5))) return;
-                boolean i1=rs.getBoolean(6), i2=rs.getBoolean(7);
+                boolean i1=rs.getBoolean(6), i2=rs.getBoolean(7), decimalI1=rs.getBoolean(8);
                 if(!i1 && !i2) return;
-                int[] c=counts.computeIfAbsent(rs.getLong(1),k->new int[2]);
+                int[] c=counts.computeIfAbsent(rs.getLong(1),k->new int[3]);
                 c[0]++;
                 if(i1 && i2) c[1]++;
+                if(decimalI1) c[2]++;
             }, year);
         Set<Long> single=new HashSet<>();
         for(var entry:counts.entrySet()) {
-            int total=entry.getValue()[0], both=entry.getValue()[1];
-            if(total>0 && (total-both)*2>total) single.add(entry.getKey());
+            int total=entry.getValue()[0], both=entry.getValue()[1], decimals=entry.getValue()[2];
+            // Single CSAT inquiry percentiles are integers; frequent .5 values indicate a 2-subject inquiry average stored in INQUIRY1.
+            boolean storedAsTwoSubjectAvg = decimals >= 2 || (total > 0 && decimals * 5 >= total);
+            if(total>0 && (total-both)*2>total && !storedAsTwoSubjectAvg) single.add(entry.getKey());
         }
         return single;
     }
