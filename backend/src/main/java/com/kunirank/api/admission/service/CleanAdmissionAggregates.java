@@ -38,8 +38,11 @@ public class CleanAdmissionAggregates {
         return Normalizer.normalize(value == null ? "" : value, Normalizer.Form.NFKC).replaceAll("\\s+", "");
     }
 
-    public static boolean isExcludedForGeneralRanking(String unitName, String collegeName, String selectionName) {
+    public static boolean isExcludedForGeneralRanking(String universityName, String unitName, String collegeName, String selectionName) {
         String sel = normalize(selectionName);
+        if ("수원대학교".equals(universityName) && (sel.contains("일반전형2") || sel.contains("일반전형II"))) {
+            return true;
+        }
         for (String marker : SPECIAL_TRACK_MARKERS) {
             if (sel.contains(marker)) {
                 return true;
@@ -90,12 +93,12 @@ public class CleanAdmissionAggregates {
             String unit=metric.contains("PERCENTILE")?"백분위":metric.contains("GRADE")?"등급":"점";
             boolean contaminated=samples.stream().anyMatch(s->
                     !UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
-                    || isExcludedForGeneralRanking(s.unitName(),s.collegeName(),s.selectionName()));
+                    || isExcludedForGeneralRanking(row.university(),s.unitName(),s.collegeName(),s.selectionName()));
             BigDecimal value=row.value();int count=row.count();
             if(contaminated || !UniversityMetricQuality.include(row.university(),metric,unit,value)) {
                 var valid=samples.stream().filter(s->
                         UniversityMetricQuality.include(row.university(),metric,s.unit(),s.value())
-                        && !isExcludedForGeneralRanking(s.unitName(),s.collegeName(),s.selectionName())).toList();
+                        && !isExcludedForGeneralRanking(row.university(),s.unitName(),s.collegeName(),s.selectionName())).toList();
                 var weighted=valid.stream().filter(s->s.weight()!=null && s.weight()>0).toList();
                 boolean useWeights="WEIGHTED_BY_RECRUITMENT".equals(row.method()) && !weighted.isEmpty();
                 var used=useWeights?weighted:valid;
