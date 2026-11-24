@@ -31,7 +31,7 @@ public class MemberDeploymentFilter extends OncePerRequestFilter {
         boolean read="GET".equals(method) && (path.equals("/api/v1/member/me") || path.equals("/api/v1/member/history")
                 || path.matches("/api/v1/member/favorites/(universities|units)")
                 || path.matches("/api/v1/admin/(overview|members|quality)"));
-        boolean write=("POST".equals(method) && (path.matches("/api/v1/member/(login|logout|register|link-vote-session)") || path.equals("/api/v1/member/ai/usage")))
+        boolean write=("POST".equals(method) && (path.matches("/api/v1/member/(login|logout|register|withdraw|link-vote-session)") || path.equals("/api/v1/member/ai/usage")))
                 || ("POST".equals(method) && path.matches("/api/v1/member/oauth/(kakao|google)/(start|complete)"))
                 || (Set.of("PUT","DELETE").contains(method)
                     && path.matches("/api/v1/member/favorites/(universities|units)/[1-9][0-9]*"));

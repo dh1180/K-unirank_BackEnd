@@ -83,4 +83,27 @@ public class MemberController {
         sessions.logout(session);
         response.addHeader(HttpHeaders.SET_COOKIE, cookie("", Duration.ZERO).toString());
     }
+
+    @PostMapping("/withdraw")
+    public java.util.Map<String, Boolean> withdraw(
+            @CookieValue(name = "kunirank_member", required = false) String session,
+            HttpServletResponse response) {
+        var member = sessions.requireMember(session);
+        if (member.admin()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN,
+                    "관리자 계정은 마이페이지에서 직접 탈퇴할 수 없습니다.");
+        }
+        Boolean withdrawn = jdbc.queryForObject(
+                "SELECT public.kunirank_withdraw_member(?)",
+                Boolean.class,
+                member.id());
+        if (!Boolean.TRUE.equals(withdrawn)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.NOT_FOUND,
+                    "탈퇴 처리할 활성 계정을 찾을 수 없습니다.");
+        }
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie("", Duration.ZERO).toString());
+        return java.util.Map.of("withdrawn", true);
+    }
 }
