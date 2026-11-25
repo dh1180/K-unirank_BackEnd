@@ -137,6 +137,12 @@
         "url": "https://www.kkot.ac.kr:443/download/BOARD_ATTACH?storageNo=23761",
         "year": 2027,
         "phase": "SUSI"
+      },
+      {
+        "title": "가톨릭꽃동네대학교 2026학년도 정시모집요강 PDF",
+        "url": "https://www.kkot.ac.kr:443/download/BOARD_ATTACH?storageNo=23215",
+        "year": 2026,
+        "phase": "JEONGSI"
       }
     ],
     "resultsPageUrl": "http://www.kkot.ac.kr/ipsi/board/list?boardManagementNo=1145&amp;menuLevel=2&amp;menuNo=126"
@@ -770,6 +776,12 @@
     "guidePageUrl": "https://ipsi.gch.ac.kr/front/contents/contents.php?no=1&amp;mid=0001",
     "officialPdfs": [
       {
+        "title": "경북보건대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.gch.ac.kr/front/board/process.php?code=notice&exec=down&no=319&t=1795618172&k=93fc804476161cc91c515c9b478ea3d6",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
         "title": "모집요강 다운로드",
         "url": "https://ipsi.gch.ac.kr/front/common/file_down.php?path=../pdfview/web/2023mo.pdf&name=2023학년도_모집요강.pdf",
         "year": null,
@@ -794,6 +806,18 @@
     "admissionsUrl": "https://ipsi.kbc.ac.kr/ipsi/Main.do;SESSIONID_IPSI=5KcG9IGTKzUvBWCtAT8193sa45BYv8VDUtLE1EDp0EJWXtOLdyo-!-743080501",
     "guidePageUrl": "https://ipsi.kbc.ac.kr/ipsi/CMS/Contents/Contents.do?mCode=MN042",
     "officialPdfs": [
+      {
+        "title": "경북전문대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.kbc.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciwzNzQxNixZ",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "경북전문대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://ipsi.kbc.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciwzNzQxNyxZ",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "홍보브로슈어",
         "url": "https://ipsi.kbc.ac.kr/resources/homepage/ipsi/_Pdf/2026_brochure_8p.pdf",
@@ -1040,7 +1064,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://kmuartcenter.kmu.ac.kr",
     "guidePageUrl": "https://www.kmu.ac.kr/uni/main/page.jsp?mnu_uid=146&amp;cmd=2&amp;parm_bod_uid=220346",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "계명대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -1051,7 +1082,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://ipsi.kmcu.ac.kr/",
     "guidePageUrl": "https://ipsi.kmcu.ac.kr/admission/index.php?pCode=MN5000200",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "계명문화대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.kmcu.ac.kr/admission/index.php?pCode=MN5000200&mode=fd&idx=1781&num=2",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -1193,7 +1231,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.kosin.ac.kr/dream/?ref=1",
     "guidePageUrl": "https://www.kosin.ac.kr/dream/index.php?pCode=MN7000144",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "고신대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://www.kosin.ac.kr/dream/?pCode=MN7000144&mode=fd&idx=35&num=2",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
+        "title": "고신대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.kosin.ac.kr/dream/?pCode=MN7000055&mode=fdn&idx=3019&num=1",
+        "year": 2027,
+        "phase": "JEONGSI"
+      }
+    ],
     "resultsPageUrl": "https://www.kosin.ac.kr/dream/index.php?pCode=MN7000027"
   },
   {
@@ -1584,7 +1635,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://ipsi.kookje.ac.kr/",
     "guidePageUrl": "https://www.kookje.ac.kr/ipsi/index.php?pCode=eradmission",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "국제대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://www.kookje.ac.kr/ipsi/index.php?pCode=eradmission&mode=fd&idx=20&num=2",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -1646,6 +1704,12 @@
     "admissionsUrl": "https://www.kunsan.ac.kr/iphak/index.kunsan",
     "guidePageUrl": "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000001212002000000",
     "officialPdfs": [
+      {
+        "title": "국립군산대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.kunsan.ac.kr/iphak/board/download.kunsan?boardId=BBS_0000041&menuCd=DOM_000001218001000000&paging=ok&startPage=1&dataSid=1386210&command=update&fileSid=193217",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "2026학년도 국립군산대학교 모집요강 PDF",
         "url": "https://www.kunsan.ac.kr/upload_data/board_data/CNT_ATCHDOWN/178709795588027.pdf",
@@ -1733,6 +1797,12 @@
     "guidePageUrl": "https://iphak.kumoh.ac.kr/ipsi/sub0101.do",
     "officialPdfs": [
       {
+        "title": "국립금오공과대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://iphak.kumoh.ac.kr/ipsi/sub020201.do?mode=download&articleNo=575696&attachNo=167675",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
         "title": "2027학년도 공식 모집요강 PDF",
         "url": "https://iphak.kumoh.ac.kr/cms/fileOpen.do?path=%2F_res%2Fipsi%2Fetc%2F2027foreign_mozip.pdf",
         "year": 2027,
@@ -1760,12 +1830,6 @@
         "title": "모집요강 다운로드",
         "url": "https://iphak.kumoh.ac.kr/cms/fileOpen.do?path=%2F_res%2Fipsi%2Fetc%2F2027jungsi_mozip.pdf",
         "year": 2027,
-        "phase": "ALL"
-      },
-      {
-        "title": "2026학년도 공식 모집요강 PDF",
-        "url": "https://iphak.kumoh.ac.kr/cms/fileDownload.do?path=%2F_res%2Fipsi%2Fetc%2F2026pyunip_mozip.pdf",
-        "year": 2026,
         "phase": "ALL"
       }
     ],
@@ -1834,6 +1898,12 @@
     "admissionsUrl": "https://ipsi.gimhae.ac.kr/ipsi",
     "guidePageUrl": "https://ipsi.gimhae.ac.kr/ipsi/content/376?mc=606",
     "officialPdfs": [
+      {
+        "title": "김해대학교 2026학년도 정시모집요강 PDF",
+        "url": "https://ipsi.gimhae.ac.kr/site/resource/gimhae/ipsi/file/admission.pdf",
+        "year": 2026,
+        "phase": "JEONGSI"
+      },
       {
         "title": "공식 모집요강 PDF",
         "url": "https://ipsi.gimhae.ac.kr/site/resource/gimhae/ipsi/file/recruitment02.pdf",
@@ -2236,6 +2306,12 @@
     "guidePageUrl": "http://www.dhu.ac.kr/admission/sub.htm?nav_code=ibs1636520263",
     "officialPdfs": [
       {
+        "title": "대구한의대학교 2026학년도 정시모집요강 PDF",
+        "url": "http://www.dhu.ac.kr/data/bbsData/202611171555076afbfa4b99599.pdf#scrollbar=1&toolbar=1&statusbar=0&navpanes=0&zoom=100",
+        "year": 2026,
+        "phase": "JEONGSI"
+      },
+      {
         "title": "전체화면으로 보기",
         "url": "http://www.dhu.ac.kr/data/bbsData/202606081647486a2673a4a380f.pdf#scrollbar=1&toolbar=1&statusbar=0&navpanes=0&zoom=100",
         "year": 2026,
@@ -2352,7 +2428,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://dcatholic.ac.kr/",
     "guidePageUrl": "https://dcatholic.ac.kr/univ/s2/college.php",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "대전가톨릭대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://dcatholic.ac.kr/popup/2021.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -2756,7 +2839,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.dongseo.ac.kr/",
     "guidePageUrl": "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=1717115112",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "동서대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.dongseo.ac.kr/_Data/PDFData/3d4a3df6c4cada2ad3cd978d94f48e15.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -2774,7 +2864,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.dsu.ac.kr/",
     "guidePageUrl": "https://ipsi.dsu.ac.kr/ipsi/?pCode=notice&CgCode=S&mode=view&idx=11226",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "동신대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.dsu.ac.kr/ipsi/index.php?pCode=notice&CgCode=S&mode=fdn&idx=11226&num=1",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://ipsi.dsu.ac.kr/ipsi/index.php?pCode=MN1000142"
   },
   {
@@ -2792,7 +2889,20 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ent.donga.ac.kr/",
     "guidePageUrl": "https://ent.donga.ac.kr/admission/html/rolling/guide.asp",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "동아대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://ent.donga.ac.kr/upload/BBS0021/20260827163527S5RCTH.PDF",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
+        "title": "동아대학교 2026학년도 정시모집요강 PDF",
+        "url": "https://ent.donga.ac.kr/upload/BBS0021/20261119132604JWAY49.PDF",
+        "year": 2026,
+        "phase": "JEONGSI"
+      }
+    ],
     "resultsPageUrl": null
   },
   {
@@ -2957,6 +3067,12 @@
     "guidePageUrl": "https://ipsi.dit.ac.kr/ipsi/index.php?pCode=susi100",
     "officialPdfs": [
       {
+        "title": "동의과학대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.dit.ac.kr/_Data/SiteFiles/ipsi/newstd_notice_2027.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
         "title": "dit_appguide_2027_1.pdf",
         "url": "https://ipsi.dit.ac.kr/ipsi/_Data/dit_appguide_2027_1.pdf",
         "year": 2027,
@@ -3097,7 +3213,14 @@
     "jeongsiHoldReason": "수능 최우수 2개 영역(과목) 선택 반영",
     "admissionsUrl": "https://enter.mokwon.ac.kr/",
     "guidePageUrl": "https://enter.mokwon.ac.kr/enter/html/sub01/0101.html",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "목원대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://enter.mokwon.ac.kr/_prog/download/?file_id=jxua1ik09j8jbmfvs4fy3wkrs2bizp",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://enter.mokwon.ac.kr/enter/html/sub01/01041101.html"
   },
   {
@@ -3171,7 +3294,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.mokpo.ac.kr/",
     "guidePageUrl": "https://ipsi.mokpo.ac.kr/ipsi/789/subview.do",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "국립목포대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.mokpo.ac.kr/sites/ipsi/atchmnfl/ipsiPdfView/29/temp_1793605370687100.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://ipsi.mokpo.ac.kr/ipsi/791/subview.do"
   },
   {
@@ -3232,7 +3362,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.pcu.ac.kr/enter",
     "guidePageUrl": "https://www.pcu.ac.kr/enter/article/ATCL13b663a5b/81578?mno=&pageIndex=1&searchCondition=&searchKeyword=",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "배재대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://enter.pcu.ac.kr/pdf/enter/2026_major_introduce_1.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://www.pcu.ac.kr/enter/article/ATCL83b8b386a"
   },
   {
@@ -3424,6 +3561,12 @@
     "admissionsUrl": "https://enter.bnue.ac.kr/home/main;jsessionid=599FF01542480C7DC7E829D6BC27EAF2.tomcat2",
     "guidePageUrl": "https://enter.bnue.ac.kr/menu/susi",
     "officialPdfs": [
+      {
+        "title": "부산교육대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://enter.bnue.ac.kr/upload/down/2027_BNUE_jungsi.pdf",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "2027학년도 공식 모집요강 PDF",
         "url": "https://enter.bnue.ac.kr/upload/down/2027_BNUE_susi.pdf",
@@ -3708,6 +3851,12 @@
     "admissionsUrl": "https://www.sangji.ac.kr/go/index.do",
     "guidePageUrl": "https://www.sangji.ac.kr/go/sub01_01.do",
     "officialPdfs": [
+      {
+        "title": "상지대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://www.sangji.ac.kr/thumbnail/pdf/CMS_202608200201260141.pdf;jsessionid=9DB908B0C9369943E02A087D5E7A6DCE",
+        "year": 2026,
+        "phase": "SUSI"
+      },
       {
         "title": "모집요강 다운로드",
         "url": "https://www.sangji.ac.kr/thumbnail/pdf/CMS_202608200201260141.pdf",
@@ -4206,6 +4355,12 @@
     "guidePageUrl": "https://admission.sunlin.ac.kr/anytime",
     "officialPdfs": [
       {
+        "title": "선린대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://admission.sunlin.ac.kr/fixed_time/principle/screen_print.pdf?page%3D1",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
         "title": "2027학년도 공식 모집요강 PDF",
         "url": "https://admission.sunlin.ac.kr/contents/13784/anytime_2027_2.pdf",
         "year": 2027,
@@ -4648,6 +4803,12 @@
     "guidePageUrl": "https://www.suwoncatholic.ac.kr/page/05_enter/enter_01.php",
     "officialPdfs": [
       {
+        "title": "수원가톨릭대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://www.suwoncatholic.ac.kr/page/05_enter/pdf/susi.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
         "title": "새 창에서 보기",
         "url": "https://www.suwoncatholic.ac.kr/page/05_enter/pdf/jungsi.pdf",
         "year": null,
@@ -4727,6 +4888,12 @@
     "guidePageUrl": "https://entr.swwu.ac.kr/viewer/2018/list.do?mno=sub01_01_01",
     "officialPdfs": [
       {
+        "title": "수원여자대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://entr.swwu.ac.kr/viewer/susi/pdf/file_down.do",
+        "year": 2027,
+        "phase": "SUSI"
+      },
+      {
         "title": "문서보기",
         "url": "https://entr.swwu.ac.kr/download/viewer/64b592cc-db3c-407c-bd43-edbaef5dc728.pdf",
         "year": null,
@@ -4801,6 +4968,12 @@
     "admissionsUrl": "https://www.scnu.ac.kr/iphak/main.do",
     "guidePageUrl": "https://www.scnu.ac.kr/iphak/cm/cntnts/cntntsView.do?mi=1633&cntntsId=1449",
     "officialPdfs": [
+      {
+        "title": "국립순천대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.scnu.ac.kr/upload/download/iphak/202605di.pdf",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "모집요강 다운로드",
         "url": "https://www.scnu.ac.kr/upload/download/iphak/2027susi_0617.pdf",
@@ -5045,7 +5218,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://ipsi.silla.ac.kr/",
     "guidePageUrl": "https://ipsi.silla.ac.kr/ipsi/index.php?pCode=1779878804",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "신라대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.silla.ac.kr/ipsi/index.php?pCode=1779878804&mode=fd&idx=377&num=2",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://ipsi.silla.ac.kr/ipsi/index.php?pCode=1779349969"
   },
   {
@@ -5136,6 +5316,12 @@
         "url": "https://www.acts.ac.kr/modules/board/bd_download.asp?idx=27794",
         "year": 2027,
         "phase": "JEONGSI"
+      },
+      {
+        "title": "아신대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://www.acts.ac.kr/admission/file/AdmissionGuide_1.pdf#view=FitH",
+        "year": 2026,
+        "phase": "SUSI"
       },
       {
         "title": "AdmissionGuide_1.pdf",
@@ -5278,6 +5464,12 @@
     "admissionsUrl": "https://iphak.ansan.ac.kr/iphak",
     "guidePageUrl": "https://iphak.ansan.ac.kr/iphak/ipsi_guideline/00",
     "officialPdfs": [
+      {
+        "title": "안산대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://iphak.ansan.ac.kr/site/resource/ansan/iphak/file/2024-wamark.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
       {
         "title": "file_download 모집요강 다운로드",
         "url": "https://iphak.ansan.ac.kr/upload/ansan/iphak/preferences/2027/MOZIP/0727163223752.pdf",
@@ -5671,6 +5863,18 @@
     "guidePageUrl": "https://admission.yewon.ac.kr/main/?menu=292",
     "officialPdfs": [
       {
+        "title": "예원예술대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://admission.yewon.ac.kr/main/filedown.php?menu=301&no=1687",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
+        "title": "예원예술대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://admission.yewon.ac.kr/main/filedown.php?menu=292&no=1629",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
         "title": "20260520174246_53036.pdf",
         "url": "https://admission.yewon.ac.kr/data/upload/20260520174246_53036.pdf",
         "year": 2026,
@@ -5875,6 +6079,12 @@
     "guidePageUrl": "https://www.uc.ac.kr/ipsi/c/022",
     "officialPdfs": [
       {
+        "title": "울산과학대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.uc.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Q29udGVudE1nciw1Njk4MCxZ",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
         "title": "2026학년도 울산과학대학교 모집요강 PDF",
         "url": "https://www.uc.ac.kr/attach/CONTENTS/PDF/ContentMgr/PDFViewer/2026/11/EBqnl17tYg2TVjvE.PDF",
         "year": 2026,
@@ -5911,7 +6121,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://iphak.ulsan.ac.kr/main",
     "guidePageUrl": "https://uwin.ulsan.ac.kr/guwin/enff/eentn/w/BAW001.aspx",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "울산대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://iphak.ulsan.ac.kr/board/download.do?no=761",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://iphak.ulsan.ac.kr/main/46"
   },
   {
@@ -5922,7 +6139,14 @@
     "sourceUrl": null,
     "admissionsUrl": "http://www.wat.ac.kr/ipsi/",
     "guidePageUrl": "http://www.wat.ac.kr/ipsi/early/guide/",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "웅지세무대학교 2027학년도 정시모집요강 PDF",
+        "url": "http://www.wat.ac.kr/dcp/store/down.dcp?id=8164",
+        "year": 2027,
+        "phase": "JEONGSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -6630,6 +6854,12 @@
     "guidePageUrl": "https://fresh.jj.ac.kr/",
     "officialPdfs": [
       {
+        "title": "전주대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://iphak.jj.ac.kr/_attach/jj/file/2026/09/VsrMXmhjyTfgoSFGqSsdDZkunL.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
         "title": "Benefit 3 학생 1인당 장학금 연평균 456만원 지원 전북 도내 4년제 종합대학 중 최고 수준 (2025년 대학알리미 공시 기준)",
         "url": "https://iphak.jj.ac.kr/_res/jj/iphak/etc/Benefit_3.pdf",
         "year": 2025,
@@ -6689,7 +6919,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://enter.jtu.ac.kr/",
     "guidePageUrl": "https://enter.jtu.ac.kr/admission/sub.htm?nav_code=ips1731996050",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "제주관광대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://enter.jtu.ac.kr/bbs/bbs_download.php?mv_data=aWR4PTk0NSZzdGFydFBhZ2U9Jmxpc3RObz0mdGFibGU9Y3Nfc2l0ZW1hcF9kZXNpZ25fZmlsZSZjb2RlPSZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPQ==||&download=files&dir_type=1",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -6861,6 +7098,12 @@
     "admissionsUrl": "https://www.joongbu.ac.kr/ipsi/",
     "guidePageUrl": "https://www.joongbu.ac.kr/menu.es?mid=a60101000000",
     "officialPdfs": [
+      {
+        "title": "중부대학교 2026학년도 정시모집요강 PDF",
+        "url": "https://www.joongbu.ac.kr/boardDownload.es?bid=ATT&list_no=346213&seq=1",
+        "year": 2026,
+        "phase": "JEONGSI"
+      },
       {
         "title": "PDF 다운로드",
         "url": "https://www.joongbu.ac.kr/boardDownload.es?bid=ATT&list_no=338272&seq=1",
@@ -7099,6 +7342,12 @@
         "url": "https://www.changwon.ac.kr/common/nttFileDownload.do?fileKey=43c3e283c5d674ffc20346728fdef7e6",
         "year": 2027,
         "phase": "SUSI"
+      },
+      {
+        "title": "국립창원대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.changwon.ac.kr/common/nttPdfView.do?fileKey=43684cfae0a989b0cc5eba655bfd026f",
+        "year": 2027,
+        "phase": "JEONGSI"
       }
     ],
     "resultsPageUrl": null
@@ -7136,7 +7385,14 @@
     "sourceUrl": null,
     "admissionsUrl": "http://ca.ac.kr/exam/",
     "guidePageUrl": "http://ca.ac.kr/exam/contentsView.do?pageId=exam22",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "청암대학교 2027학년도 수시모집요강 PDF",
+        "url": "http://ca.ac.kr/fileDownload.do?fileSe=BB&fileKey=CA_375%7C229&fileSn=2&boardId=CA_375&seq=4194527",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -8135,7 +8391,14 @@
     "sourceUrl": null,
     "admissionsUrl": "https://www.knuh.ac.kr/admission/",
     "guidePageUrl": "https://www.knuh.ac.kr/mec/ots/brd/view.do?mnuBaseId=MNU0000189&topBaseId=MNU0000188&tplSer=70&atcSer=1&bltTpyCd=PDFTYPCD",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "한국전통문화대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://www.knuh.ac.kr/cmm/FileDownload.do?atchFileId=0000034113&atchSer=1",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -8941,7 +9204,14 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://www.howon.ac.kr/",
     "guidePageUrl": "https://www.howon.ac.kr/web/_admission/?sm=susi",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "호원대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://www.howon.ac.kr/web/_admission/download_board.php?param=SDAzM6HcNDKh3DE3ODAyOTg0NDguaHdwodwxNzgwMjk4OTk1LnBkZqHc&gubun=pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "resultsPageUrl": "https://www.howon.ac.kr/web/_admission/?sm=preyear"
   },
   {
@@ -8973,6 +9243,12 @@
         "phase": "SUSI"
       },
       {
+        "title": "홍익대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://www.hongik.ac.kr/kr/admission/recruitment-regular.do?mode=download&articleNo=155914&attachNo=94256",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
         "title": "2026학년도 수시모집 모집요강 HWP 다운로드 HWP",
         "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=137200&attachNo=82962",
         "year": 2026,
@@ -8987,12 +9263,6 @@
       {
         "title": "EOzBDGJBVnyImEtjKVfnKgpztk.pdf",
         "url": "https://www.hongik.ac.kr/_attach/hongik/file/2026/06/EOzBDGJBVnyImEtjKVfnKgpztk.pdf",
-        "year": 2026,
-        "phase": "ALL"
-      },
-      {
-        "title": "IzJqPafzORNhaWmSplcnsqZyID.pdf",
-        "url": "https://www.hongik.ac.kr/_attach/hongik/file/2026/06/IzJqPafzORNhaWmSplcnsqZyID.pdf",
         "year": 2026,
         "phase": "ALL"
       }
@@ -9819,6 +10089,18 @@
     "guidePageUrl": "https://admission.yewon.ac.kr/main/?menu=292",
     "officialPdfs": [
       {
+        "title": "예원예술대학교 전북희망캠퍼스 2027학년도 정시모집요강 PDF",
+        "url": "https://admission.yewon.ac.kr/main/filedown.php?menu=301&no=1687",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
+      {
+        "title": "예원예술대학교 전북희망캠퍼스 2026학년도 수시모집요강 PDF",
+        "url": "https://admission.yewon.ac.kr/main/filedown.php?menu=292&no=1629",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
         "title": "20260520174246_53036.pdf",
         "url": "https://admission.yewon.ac.kr/data/upload/20260520174246_53036.pdf",
         "year": 2026,
@@ -10209,7 +10491,14 @@
     "admissionsUrl": "https://iphak.yonam.ac.kr/mbshome/mbs/iphak/index.html",
     "guidePageUrl": "https://iphak.yonam.ac.kr/appGuide/applicationGuide.do?siteId=iphak&id=iphak_010100000000&configSeq=6287407",
     "resultsPageUrl": "https://iphak.yonam.ac.kr/user/boardList.do?handle=169476&siteId=iphak&id=iphak_060500000000",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "연암대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://iphak.yonam.ac.kr/appGuide/downLoad.do?siteId=iphak&configSeq=6287407&id=&command=pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
@@ -10227,7 +10516,14 @@
     "admissionsUrl": "https://ipsi.pohang.ac.kr/ipsi/index.htm",
     "guidePageUrl": "https://ipsi.pohang.ac.kr/bbs/bbs_download.php?type=0&download=h&seq=0&mv_data=aWR4PTM2MjczJnN0YXJ0UGFnZT0mbGlzdE5vPSZ0YWJsZT1jc19iYnNfZGF0YSZuYXZfY29kZT1pcHMxNzU2NzE5MTYzJnNpdGVfY29kZT1pcHNpJmNvZGU9eWVhcnJlY3J1aXQmc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0mb3JkZXJfbGlzdD0mbGlzdF9zY2FsZT0=||",
     "resultsPageUrl": "https://ipsi.pohang.ac.kr/ipsi/sub.htm?nav_code=ips1756719234",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "포항대학교 2027학년도 정시모집요강 PDF",
+        "url": "https://ipsi.pohang.ac.kr/bbs/bbs_download.php?type=0&download=h&seq=0&mv_data=aWR4PTM2MjczJnN0YXJ0UGFnZT0mbGlzdE5vPSZ0YWJsZT1jc19iYnNfZGF0YSZuYXZfY29kZT1pcHMxNzU2NzE5MTYzJnNpdGVfY29kZT1pcHNpJmNvZGU9eWVhcnJlY3J1aXQmc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0mb3JkZXJfbGlzdD0mbGlzdF9zY2FsZT0=||",
+        "year": 2027,
+        "phase": "JEONGSI"
+      }
+    ],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
@@ -10339,6 +10635,12 @@
     "guidePageUrl": "https://ipsi.mjc.ac.kr/recruit/list.do?menu_idx=1814",
     "resultsPageUrl": "https://ipsi.mjc.ac.kr/bbs/data/list.do?per_menu_idx=1855&menu_idx=1856&tabCnt=4",
     "officialPdfs": [
+      {
+        "title": "명지전문대학 2027학년도 정시모집요강 PDF",
+        "url": "https://ipsi.mjc.ac.kr/recruit/ipsiFileDown.do?recruit_idx=3&type=2",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "모집요강 저장 [HWP]",
         "url": "https://ipsi.mjc.ac.kr/recruit/ipsiFileDown.do?recruit_idx=12&type=3",
@@ -10582,6 +10884,12 @@
     "resultsPageUrl": "https://www.doowon.ac.kr/kr/703/subview.do",
     "officialPdfs": [
       {
+        "title": "두원공과대학교 2026학년도 수시모집요강 PDF",
+        "url": "https://www.doowon.ac.kr/sites/kr/files/nurseDoowon.pdf",
+        "year": 2026,
+        "phase": "SUSI"
+      },
+      {
         "title": "모집요강 다운로드",
         "url": "https://www.doowon.ac.kr/viewer/kr/4/fileDown1/fileDownload.do",
         "year": null,
@@ -10606,6 +10914,12 @@
     "guidePageUrl": "https://ipsi.bscu.ac.kr/ipsi/2990/subview.do",
     "resultsPageUrl": "https://ipsi.bscu.ac.kr/ipsi/2999/subview.do",
     "officialPdfs": [
+      {
+        "title": "백석문화대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ipsi.bscu.ac.kr/pdfView/ipsi/getDownload.do?pdfSeq=160&type=pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      },
       {
         "title": "새창 2028학년도 입학전형시행계획",
         "url": "https://ipsi.bscu.ac.kr/sites/ipsi/file/2028_guide.pdf",
@@ -10756,7 +11070,14 @@
     "admissionsUrl": "https://adm-u.unist.ac.kr/admission/index.do",
     "guidePageUrl": "https://adm-u.unist.ac.kr/admission/community/rolling-admissions.do?mode=view&articleNo=307471",
     "resultsPageUrl": null,
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "울산과학기술원 2027학년도 정시모집요강 PDF",
+        "url": "https://adm-u.unist.ac.kr/admission/guide/regular-recruitment.do?mode=download&articleNo=105834&attachNo=591639",
+        "year": 2027,
+        "phase": "JEONGSI"
+      }
+    ],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
@@ -10810,7 +11131,14 @@
     "admissionsUrl": "https://ibsi.jhc.ac.kr",
     "guidePageUrl": "https://ibsi.jhc.ac.kr/S06/S006_00.aspx",
     "resultsPageUrl": "https://ibsi.jhc.ac.kr/S04/S004_05_2026.aspx",
-    "officialPdfs": [],
+    "officialPdfs": [
+      {
+        "title": "진주보건대학교 2027학년도 수시모집요강 PDF",
+        "url": "https://ibsi.jhc.ac.kr/S06/images/2027_entrance_totalN.pdf",
+        "year": 2027,
+        "phase": "SUSI"
+      }
+    ],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
@@ -10969,6 +11297,12 @@
     "guidePageUrl": "https://ipsi.inhatc.ac.kr/ipsi/356/subview.do",
     "resultsPageUrl": "https://ipsi.inhatc.ac.kr/ipsi/406/subview.do",
     "officialPdfs": [
+      {
+        "title": "인하공업전문대학 2027학년도 정시모집요강 PDF",
+        "url": "https://ipsi.inhatc.ac.kr/viewer/ipsi/15/fileDown1/fileDownload.do",
+        "year": 2027,
+        "phase": "JEONGSI"
+      },
       {
         "title": "모집요강(출력용)",
         "url": "https://ipsi.inhatc.ac.kr/viewer/ipsi/13/fileDown1/fileDownload.do",
