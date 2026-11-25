@@ -780,12 +780,6 @@
         "url": "https://ipsi.gch.ac.kr/front/board/process.php?code=notice&exec=down&no=319&t=1795618172&k=93fc804476161cc91c515c9b478ea3d6",
         "year": 2027,
         "phase": "SUSI"
-      },
-      {
-        "title": "모집요강 다운로드",
-        "url": "https://ipsi.gch.ac.kr/front/common/file_down.php?path=../pdfview/web/2023mo.pdf&name=2023학년도_모집요강.pdf",
-        "year": null,
-        "phase": null
       }
     ],
     "csatMinimum": "",
@@ -1457,14 +1451,7 @@
     "jeongsiHoldReason": null,
     "admissionsUrl": "https://admission.gwangju.ac.kr/",
     "guidePageUrl": "https://admission.gwangju.ac.kr/?d=early_decision01",
-    "officialPdfs": [
-      {
-        "title": "2027학년도 광주대학교 수시모집요강.pdf",
-        "url": "https://admission.gwangju.ac.kr/index?d=lib&action=download&id=602",
-        "year": 2027,
-        "phase": "SUSI"
-      }
-    ],
+    "officialPdfs": [],
     "resultsPageUrl": "https://admission.gwangju.ac.kr/?d=early_decision03"
   },
   {
@@ -3378,14 +3365,7 @@
     "sourceUrl": null,
     "admissionsUrl": "https://www.mkc.ac.kr/ipsi/",
     "guidePageUrl": "https://www.mkc.ac.kr/ipsi/?kboard_content_redirect=3649",
-    "officialPdfs": [
-      {
-        "title": "2027학년도-문경대학교-신입생-모집요강.pdf 2027학년도-재외국민-및-외국인전형-모집요강.pdf « 2027학년도 입학전형 시행계획 변경 안내",
-        "url": "https://www.mkc.ac.kr/ipsi/?action=kboard_file_download&uid=3649&file=file1&kboard-file-download-nonce=29ba22e369",
-        "year": 2027,
-        "phase": null
-      }
-    ],
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -6287,18 +6267,6 @@
     "guidePageUrl": "https://ipsi.uu.ac.kr/bbs/content.php?co_id=0103",
     "officialPdfs": [
       {
-        "title": "2027학년도 수시모집 입학원서.pdf (227.9K)",
-        "url": "https://ipsi.uu.ac.kr/bbs/download.php?bo_table=notice_2024&wr_id=541&no=1&nonce=ab2dba83a880308b5ee3|1795624379|c96ddf6b39110f0116d9f415a90b9ddc8729d2ae",
-        "year": 2027,
-        "phase": "SUSI"
-      },
-      {
-        "title": "2027학년도 신입생 수시모집 모집요강.pdf (265.7K)",
-        "url": "https://ipsi.uu.ac.kr/bbs/download.php?bo_table=notice_2024&wr_id=541&no=0&nonce=ab2dba83a880308b5ee3|1795624379|c96ddf6b39110f0116d9f415a90b9ddc8729d2ae",
-        "year": 2027,
-        "phase": "SUSI"
-      },
-      {
         "title": "입학전형 일정",
         "url": "https://ipsi.uu.ac.kr/js/pdf/web/viewer.html?file=/pdf/0103.pdf#page=5",
         "year": null,
@@ -6950,12 +6918,6 @@
     "guidePageUrl": "https://fresh.jj.ac.kr/",
     "officialPdfs": [
       {
-        "title": "전주대학교 2026학년도 수시모집요강 PDF",
-        "url": "https://iphak.jj.ac.kr/_attach/jj/file/2026/09/VsrMXmhjyTfgoSFGqSsdDZkunL.pdf",
-        "year": 2026,
-        "phase": "SUSI"
-      },
-      {
         "title": "Benefit 3 학생 1인당 장학금 연평균 456만원 지원 전북 도내 4년제 종합대학 중 최고 수준 (2025년 대학알리미 공시 기준)",
         "url": "https://iphak.jj.ac.kr/_res/jj/iphak/etc/Benefit_3.pdf",
         "year": 2025,
@@ -7481,14 +7443,7 @@
     "sourceUrl": null,
     "admissionsUrl": "https://ipsi.ck.ac.kr/",
     "guidePageUrl": "https://ipsi.ck.ac.kr/bbs/board.php?bo_table=info_2025",
-    "officialPdfs": [
-      {
-        "title": "모집요강 다운로드",
-        "url": "https://ipsi.ck.ac.kr/bbs/download.php?bo_table=info_2025&wr_id=1&no=0",
-        "year": null,
-        "phase": null
-      }
-    ],
+    "officialPdfs": [],
     "csatMinimum": "",
     "susiReflection": "",
     "jeongsiReflection": "",
@@ -9364,12 +9319,6 @@
     "guidePageUrl": "https://www.hongik.ac.kr/kr/admission/recruitment.do",
     "officialPdfs": [
       {
-        "title": "2027학년도 수시모집 모집요강 HWP 다운로드 HWP",
-        "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=152315&attachNo=91151",
-        "year": 2027,
-        "phase": "SUSI"
-      },
-      {
         "title": "2027학년도 수시모집 모집요강 PDF 다운로드 PDF",
         "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=152315&attachNo=94160",
         "year": 2027,
@@ -9380,18 +9329,6 @@
         "url": "https://www.hongik.ac.kr/kr/admission/recruitment-regular.do?mode=download&articleNo=155914&attachNo=94256",
         "year": 2027,
         "phase": "JEONGSI"
-      },
-      {
-        "title": "2026학년도 수시모집 모집요강 HWP 다운로드 HWP",
-        "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=137200&attachNo=82962",
-        "year": 2026,
-        "phase": "SUSI"
-      },
-      {
-        "title": "2026학년도 수시모집 모집요강 PDF 다운로드 PDF",
-        "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=137200&attachNo=82961",
-        "year": 2026,
-        "phase": "SUSI"
       },
       {
         "title": "EOzBDGJBVnyImEtjKVfnKgpztk.pdf",
@@ -9425,12 +9362,6 @@
         "phase": "SUSI"
       },
       {
-        "title": "2027학년도 수시모집 모집요강 HWP 다운로드 HWP",
-        "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=152315&attachNo=91151",
-        "year": 2027,
-        "phase": "SUSI"
-      },
-      {
         "title": "2027학년도 수시모집 모집요강 PDF 다운로드 PDF",
         "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=152315&attachNo=94160",
         "year": 2027,
@@ -9445,12 +9376,6 @@
       {
         "title": "홍익대학교 세종캠퍼스 2026학년도 수시모집요강 PDF",
         "url": "https://cdn013.negagea.net/dgsmidc/omr/seoul/web/univ_info2025/%ED%99%8D%EC%9D%B5%EB%8C%80%ED%95%99%EA%B5%90%28%EC%84%B8%EC%A2%85%29/%ED%99%8D%EC%9D%B5%EB%8C%80%ED%95%99%EA%B5%90%28%EC%84%B8%EC%A2%85%29_2026%ED%95%99%EB%85%84%EB%8F%84_%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
-        "year": 2026,
-        "phase": "SUSI"
-      },
-      {
-        "title": "2026학년도 수시모집 모집요강 HWP 다운로드 HWP",
-        "url": "https://www.hongik.ac.kr/kr/admission/recruitment.do?mode=download&articleNo=137200&attachNo=82962",
         "year": 2026,
         "phase": "SUSI"
       }
@@ -11426,14 +11351,7 @@
     "admissionsUrl": "https://iphak.ktc.ac.kr/",
     "guidePageUrl": "https://iphak.ktc.ac.kr/page/admissions/info",
     "resultsPageUrl": "https://iphak.ktc.ac.kr/page/admissions/resultPreYear",
-    "officialPdfs": [
-      {
-        "title": "한국관광대학교 2026학년도 신입학모집요강 PDF",
-        "url": "https://iphak.ktc.ac.kr/static/resource/main/cctv2023.pdf",
-        "year": 2026,
-        "phase": null
-      }
-    ],
+    "officialPdfs": [],
     "csatMinimum": null,
     "susiReflection": null,
     "jeongsiReflection": null,
