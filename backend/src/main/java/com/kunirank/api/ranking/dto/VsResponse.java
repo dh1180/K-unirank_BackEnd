@@ -1,5 +1,6 @@
 package com.kunirank.api.ranking.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
@@ -24,6 +25,20 @@ public final class VsResponse {
             boolean skipped,
             @NotNull String challenge
     ) {}
-    public record VoteReceipt(@JsonProperty("vote_id") Long voteId,
-                              @JsonProperty("vote_count") long voteCount) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record VoteReceipt(
+            @JsonProperty("vote_id") Long voteId,
+            @JsonProperty("vote_count") long voteCount,
+            @JsonProperty("selected_university_id") Long selectedUniversityId,
+            @JsonProperty("selected_name") String selectedName,
+            @JsonProperty("rating_after") Double ratingAfter,
+            @JsonProperty("rating_delta") Double ratingDelta,
+            @JsonProperty("current_rank") Integer currentRank,
+            @JsonProperty("school_kind") String schoolKind
+    ) {
+        public VoteReceipt(Long voteId, long voteCount) {
+            this(voteId, voteCount, null, null, null, null, null, null);
+        }
+    }
 }

@@ -273,15 +273,32 @@ public class VsService {
         long previous = votes.previous(session.getId(), board.getId(), a.getId(), b.getId());
         long prevA = votes.previousForUniversity(session.getId(), board.getId(), a.getId());
         long prevB = votes.previousForUniversity(session.getId(), board.getId(), b.getId());
+
+        List<University> active = req.skipped() ? List.of() : universities.findByActiveTrueOrderByNameAsc();
+        Map<Long, RankingQueryService.ComputedSchoolState> statesBefore = req.skipped()
+                ? Map.of()
+                : rankingQueryService.computeBoardStates(board, active);
+
         ComparisonVote vote = votes.saveAndFlush(new ComparisonVote(board, session, a, b, selected, req.skipped()));
         session.increment();
         if (!req.skipped()) {
-            List<University> active = universities.findByActiveTrueOrderByNameAsc();
             Map<Long, UniversityPriorService.Prior> priors = priorService.loadPriors(active);
             UniversityPriorService.Prior priorA = priors.getOrDefault(
                     a.getId(), new UniversityPriorService.Prior(UniversityPriorService.SchoolKind.FOUR_YEAR, "4년제", 1500.0, 350.0, false));
             UniversityPriorService.Prior priorB = priors.getOrDefault(
                     b.getId(), new UniversityPriorService.Prior(UniversityPriorService.SchoolKind.FOUR_YEAR, "4년제", 1500.0, 350.0, false));
+
+            RankingQueryService.ComputedSchoolState liveA = statesBefore.get(a.getId());
+            RankingQueryService.ComputedSchoolState liveB = statesBefore.get(b.getId());
+            double curRatingA = liveA != null ? liveA.rating() : priorA.rating();
+            double curRdA = liveA != null ? liveA.rd() : priorA.rd();
+            double curVolA = liveA != null ? liveA.volatility() : 0.06;
+            long curMatchesA = liveA != null ? liveA.matchCount() : 0L;
+
+            double curRatingB = liveB != null ? liveB.rating() : priorB.rating();
+            double curRdB = liveB != null ? liveB.rd() : priorB.rd();
+            double curVolB = liveB != null ? liveB.volatility() : 0.06;
+            long curMatchesB = liveB != null ? liveB.matchCount() : 0L;
 
             University low = a.getId() < b.getId() ? a : b, high = low == a ? b : a;
             UniversityPriorService.Prior lowPrior = low == a ? priorA : priorB;
@@ -300,38 +317,71 @@ public class VsService {
             if (priorA.kind() != priorB.kind()) {
                 weight *= 0.25;
             }
+
+            boolean aWon = selected.getId().equals(a.getId());
+            double newLiveA = curRatingA;
+            double newLiveB = curRatingB;
+
             if (weight > 0) {
-                double effRdA = ratingA.getMatchCount() == 0 && priorA.seeded() ? priorA.rd() : ratingA.getRatingDeviation();
-                double effRdB = ratingB.getMatchCount() == 0 && priorB.seeded() ? priorB.rd() : ratingB.getRatingDeviation();
-                Glicko2.State beforeA = Glicko2.effective(new Glicko2.State(ratingA.getRating(),
-                        effRdA, ratingA.getVolatility()));
-                Glicko2.State beforeB = Glicko2.effective(new Glicko2.State(ratingB.getRating(),
-                        effRdB, ratingB.getVolatility()));
-                boolean aWon = selected.getId().equals(a.getId());
+                Glicko2.State beforeA = Glicko2.effective(new Glicko2.State(curRatingA, curRdA, curVolA));
+                Glicko2.State beforeB = Glicko2.effective(new Glicko2.State(curRatingB, curRdB, curVolB));
                 Glicko2.State afterA = Glicko2.update(beforeA, beforeB, aWon ? 1 : 0);
                 Glicko2.State afterB = Glicko2.update(beforeB, beforeA, aWon ? 0 : 1);
-                double nextA = priorA.seeded()
-                        ? Glicko2.seededCappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight)
-                        : Glicko2.cappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight);
-                double nextB = priorB.seeded()
-                        ? Glicko2.seededCappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight)
-                        : Glicko2.cappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight);
+                newLiveA = priorA.seeded()
+                        ? Glicko2.seededCappedRating(curRatingA, afterA.rating(), curMatchesA, weight)
+                        : Glicko2.cappedRating(curRatingA, afterA.rating(), curMatchesA, weight);
+                newLiveB = priorB.seeded()
+                        ? Glicko2.seededCappedRating(curRatingB, afterB.rating(), curMatchesB, weight)
+                        : Glicko2.cappedRating(curRatingB, afterB.rating(), curMatchesB, weight);
                 ratingA.record(
-                        nextA,
+                        newLiveA,
                         Glicko2.weightedStep(beforeA.rd(), afterA.rd(), weight),
                         Glicko2.weightedStep(beforeA.volatility(), afterA.volatility(), weight),
                         aWon);
                 ratingB.record(
-                        nextB,
+                        newLiveB,
                         Glicko2.weightedStep(beforeB.rd(), afterB.rd(), weight),
                         Glicko2.weightedStep(beforeB.volatility(), afterB.volatility(), weight),
                         !aWon);
             } else {
-                boolean aWon = selected.getId().equals(a.getId());
-                ratingA.record(ratingA.getRating(), ratingA.getRatingDeviation(), ratingA.getVolatility(), aWon);
-                ratingB.record(ratingB.getRating(), ratingB.getRatingDeviation(), ratingB.getVolatility(), !aWon);
+                ratingA.record(curRatingA, curRdA, curVolA, aWon);
+                ratingB.record(curRatingB, curRdB, curVolB, !aWon);
             }
+
+            UniversityPriorService.Prior selPrior = aWon ? priorA : priorB;
+            double selBefore = round2(aWon ? curRatingA : curRatingB);
+            double selAfter = round2(aWon ? newLiveA : newLiveB);
+            double selDelta = round2(selAfter - selBefore);
+
+            int rankInKind = 1;
+            for (RankingQueryService.ComputedSchoolState other : statesBefore.values()) {
+                long oid = other.university().getId();
+                if (oid == selected.getId() || other.prior().kind() != selPrior.kind()) {
+                    continue;
+                }
+                double otherScore = round2(oid == a.getId() ? newLiveA : oid == b.getId() ? newLiveB : other.rating());
+                if (otherScore > selAfter
+                        || (otherScore == selAfter && other.university().getName().compareTo(selected.getName()) < 0)) {
+                    rankInKind++;
+                }
+            }
+
+            return new VsResponse.VoteReceipt(
+                    vote.getId(),
+                    session.getVoteCount(),
+                    selected.getId(),
+                    selected.getName(),
+                    selAfter,
+                    selDelta,
+                    rankInKind,
+                    selPrior.kind().name().toLowerCase(Locale.ROOT));
         }
         return new VsResponse.VoteReceipt(vote.getId(), session.getVoteCount());
+    }
+
+    private static double round2(double value) {
+        return java.math.BigDecimal.valueOf(value)
+                .setScale(2, java.math.RoundingMode.HALF_EVEN)
+                .doubleValue();
     }
 }
