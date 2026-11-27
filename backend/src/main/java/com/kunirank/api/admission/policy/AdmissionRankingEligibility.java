@@ -18,17 +18,19 @@ public final class AdmissionRankingEligibility {
                 String scope = "대구한의대학교".equals(e.university())
                         ? "학생부교과 전형 (한의예과 제외)"
                         : "학생부교과 전형";
+                String ruleSuffix = e.unvCd() != null && !e.unvCd().isBlank() ? e.unvCd() : String.valueOf(e.universityId());
                 list.add(new Rule(
-                        "adiga-susi-" + e.unvCd(),
+                        "adiga-susi-" + ruleSuffix,
                         e.university(),
                         e.year(),
                         "SUSI",
                         scope,
                         e.susiHoldReason(),
-                        e.sourceUrl()
+                        e.sourceUrl() != null ? e.sourceUrl() : (e.resultsPageUrl() != null ? e.resultsPageUrl() : "")
                 ));
             }
             if (e.jeongsiSelectiveHold() && e.jeongsiHoldReason() != null) {
+                String ruleSuffix = e.unvCd() != null && !e.unvCd().isBlank() ? e.unvCd() : String.valueOf(e.universityId());
                 String scope = switch (e.university()) {
                     case "신한대학교", "신한대학교 동두천캠퍼스" -> "수능 일반전형Ⅰ만 (Ⅱ·Ⅲ 제외)";
                     case "세명대학교" -> "수능 전형 중 간호·임상병리·한의예 모집단위 제외";
@@ -37,13 +39,13 @@ public final class AdmissionRankingEligibility {
                     default -> "수능 위주 일반 전형";
                 };
                 list.add(new Rule(
-                        "adiga-jeongsi-" + e.unvCd(),
+                        "adiga-jeongsi-" + ruleSuffix,
                         e.university(),
                         e.year(),
                         "JEONGSI",
                         scope,
                         e.jeongsiHoldReason(),
-                        e.sourceUrl()
+                        e.sourceUrl() != null ? e.sourceUrl() : (e.resultsPageUrl() != null ? e.resultsPageUrl() : "")
                 ));
             }
         }

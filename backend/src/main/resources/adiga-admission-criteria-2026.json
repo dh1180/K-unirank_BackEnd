@@ -8665,11 +8665,11 @@
         "phase": "ALL"
       }
     ],
-    "csatMinimum": "① 국어, 수학, 영어, 탐구(사회/과학 중 1개 과목) 중 2개 영역 합 7등급 이내 · 수능최저학력기준: 없음",
-    "susiReflection": "학생부교과전형 교과성적 반영방법 · 1) 교과성적 반영방법 · 반반영영교교과과 국어, 영어, 수학, 한국사, 사회, 과학 · 반반영영과과목목 ① 공통/일반선택과목: 반영교과의 상위 10개 과목 ② 진로선택과목: 반영교과의 상위 3개 과목",
-    "jeongsiReflection": "",
-    "susiSelectiveHold": false,
-    "susiHoldReason": null,
+    "csatMinimum": "① 국어, 수학, 영어, 탐구(사회/과학 중 1개 과목) 중 2개 영역 합 7등급 이내 · 수능최저학력기준: 학생부교과전형 적용(한동인재 등 미적용)",
+    "susiReflection": "학생부교과전형 교과성적 반영방법: 국어, 영어, 수학, 한국사, 사회, 과학 교과 중 ① 공통/일반선택과목 상위 10개 과목(석차등급) ② 진로선택과목 상위 3개 과목(성취도) 반영",
+    "jeongsiReflection": "수능 일반학생전형: 국어 35% · 수학 35% · 영어 20% · 탐구(사회/과학 중 상위 1과목) 10% 반영 · 한국사 가산점",
+    "susiSelectiveHold": true,
+    "susiHoldReason": "공통·일반선택 상위 10개 과목 및 진로선택 상위 3개 과목 선택 반영",
     "jeongsiSelectiveHold": false,
     "jeongsiHoldReason": null,
     "resultsPageUrl": "https://admissions.handong.edu/inform/year/"
