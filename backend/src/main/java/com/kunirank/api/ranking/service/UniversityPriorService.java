@@ -43,19 +43,19 @@ public class UniversityPriorService {
     private static final double NEUTRAL_TEST_RD = 350.0;
 
     private static final Map<String, Double> SPECIAL_BENCHMARKS = Map.ofEntries(
-            Map.entry("한국과학기술원", 1855.0),
-            Map.entry("포항공과대학교", 1845.0),
-            Map.entry("경찰대학", 1780.0),
-            Map.entry("울산과학기술원", 1765.0),
-            Map.entry("광주과학기술원", 1755.0),
-            Map.entry("대구경북과학기술원", 1750.0),
-            Map.entry("한국에너지공과대학교", 1745.0),
-            Map.entry("한국예술종합학교", 1710.0),
-            Map.entry("육군사관학교", 1705.0),
-            Map.entry("공군사관학교", 1700.0),
-            Map.entry("해군사관학교", 1690.0),
-            Map.entry("국군간호사관학교", 1675.0),
-            Map.entry("한국전통문화대학교", 1560.0)
+            Map.entry("한국과학기술원", 1845.0),
+            Map.entry("포항공과대학교", 1830.0),
+            Map.entry("경찰대학", 1740.0),
+            Map.entry("울산과학기술원", 1715.0),
+            Map.entry("광주과학기술원", 1710.0),
+            Map.entry("대구경북과학기술원", 1705.0),
+            Map.entry("한국에너지공과대학교", 1700.0),
+            Map.entry("한국예술종합학교", 1665.0),
+            Map.entry("육군사관학교", 1650.0),
+            Map.entry("공군사관학교", 1645.0),
+            Map.entry("해군사관학교", 1635.0),
+            Map.entry("국군간호사관학교", 1620.0),
+            Map.entry("한국전통문화대학교", 1550.0)
     );
 
     private static final Set<String> IST_SCHOOLS = Set.of(
@@ -245,6 +245,7 @@ public class UniversityPriorService {
             // FOUR_YEAR general / education / industrial universities
             Double jeongsi = jeongsiMap.get(uid);
             Double susi = susiMap.get(uid);
+            boolean artsOrPeSchool = name.contains("예술") || name.contains("체육");
             if (jeongsi != null) {
                 double jRating = jeongsiPercentileToRating(jeongsi);
                 // Blend 85% Jeongsi + 15% Susi when both exist for stability against single-year noise
@@ -253,7 +254,11 @@ public class UniversityPriorService {
                         : jRating;
                 map.put(uid, new Prior(kind, badge, finalRating, 115.0, true));
             } else if (susi != null) {
-                map.put(uid, new Prior(kind, badge, susiGradeToRating(susi), 130.0, true));
+                double sRating = susiGradeToRating(susi);
+                if (artsOrPeSchool) {
+                    sRating = Math.min(1560.0, sRating);
+                }
+                map.put(uid, new Prior(kind, badge, sRating, 130.0, true));
             } else {
                 map.put(uid, new Prior(kind, badge, 1360.0, 140.0, true));
             }
@@ -282,6 +287,55 @@ public class UniversityPriorService {
             if (agg.value() != null) {
                 result.put(uid, agg.value().doubleValue());
             }
+        }
+
+        // Prevent medical/pharmacy/nursing quotas at comprehensive universities from distorting whole-school priors
+        if ("JEONGSI".equals(phase)) {
+            Map<Long, List<double[]>> nonMedSamples = new HashMap<>();
+            jdbc.query("""
+                    SELECT r.university_id, u.name, ru.name, ru.college_name, r.selection_name,
+                           m.value, m.unit, r.recruitment_count
+                    FROM admission_results r
+                    JOIN universities u ON u.university_id = r.university_id
+                    JOIN admission_sources s ON s.source_id = r.source_id
+                    JOIN recruitment_units ru ON ru.recruitment_unit_id = r.recruitment_unit_id
+                    JOIN admission_metrics m ON m.result_id = r.result_id
+                    WHERE r.admission_year = ? AND r.admission_phase = 'JEONGSI'
+                      AND r.selection_category = '수능'
+                      AND m.metric_code = ?
+                      AND s.source_type IN ('ADIGA', 'UNIVERSITY')
+                      AND u.is_active AND ru.is_active
+                    """, rs -> {
+                long uid = rs.getLong(1);
+                if (!result.containsKey(uid)) return;
+                String uName = rs.getString(2);
+                String unitName = rs.getString(3);
+                String collegeName = rs.getString(4);
+                String selName = rs.getString(5);
+                if (AdmissionRankingReview.isMedicalOrNursingUnit(unitName)
+                        || CleanAdmissionAggregates.isExcludedForGeneralRanking(uName, "JEONGSI", unitName, collegeName, selName)
+                        || !UniversityMetricQuality.include(uName, code, rs.getString(7), rs.getBigDecimal(6))) {
+                    return;
+                }
+                double val = rs.getDouble(6);
+                Integer cnt = (Integer) rs.getObject(8);
+                double w = (cnt != null && cnt > 0) ? cnt : 1.0;
+                nonMedSamples.computeIfAbsent(uid, k -> new java.util.ArrayList<>()).add(new double[]{val, w});
+            }, latestYear, code);
+
+            nonMedSamples.forEach((uid, samples) -> {
+                if (samples.size() >= 5) {
+                    double wSum = 0.0;
+                    double vSum = 0.0;
+                    for (double[] pair : samples) {
+                        vSum += pair[0] * pair[1];
+                        wSum += pair[1];
+                    }
+                    if (wSum > 0) {
+                        result.put(uid, vSum / wSum);
+                    }
+                }
+            });
         }
         return result;
     }
@@ -314,9 +368,13 @@ public class UniversityPriorService {
         }, latestYear);
 
         Map<Long, Double> averages = new HashMap<>();
+        final double priorMeanGrade = 4.6;
+        final double priorWeight = 6.0;
         samples.forEach((uid, list) -> {
-            double avg = list.stream().mapToDouble(Double::doubleValue).average().orElse(5.0);
-            averages.put(uid, avg);
+            double sum = list.stream().mapToDouble(Double::doubleValue).sum();
+            // Empirical Bayes shrinkage so 1~2 major tiny colleges do not outrank comprehensive top colleges
+            double shrunkAvg = (sum + priorWeight * priorMeanGrade) / (list.size() + priorWeight);
+            averages.put(uid, shrunkAvg);
         });
         return averages;
     }
