@@ -30,6 +30,8 @@ public class VsService {
     private final UniversityRatingRepository ratings;
     private final VoteSessionRepository sessions;
     private final ComparisonVoteRepository votes;
+    private final RankingQueryService rankingQueryService;
+    private final UniversityPriorService priorService;
     private final String signingKey;
     private final String allowedOrigin;
     private final boolean secureCookie;
@@ -38,6 +40,8 @@ public class VsService {
     public VsService(RankingBoardRepository boards, UniversityRepository universities,
                      UniversityRatingRepository ratings, VoteSessionRepository sessions,
                      ComparisonVoteRepository votes,
+                     RankingQueryService rankingQueryService,
+                     UniversityPriorService priorService,
                      @Value("${VS_SIGNING_SECRET:}") String signingKey,
                      @Value("${VS_ALLOWED_ORIGIN:}") String allowedOrigin,
                      @Value("${VS_COOKIE_SECURE:true}") boolean secureCookie) {
@@ -46,6 +50,8 @@ public class VsService {
         this.ratings = ratings;
         this.sessions = sessions;
         this.votes = votes;
+        this.rankingQueryService = rankingQueryService;
+        this.priorService = priorService;
         this.signingKey = signingKey.strip();
         this.allowedOrigin = allowedOrigin;
         this.secureCookie = secureCookie;
@@ -122,10 +128,21 @@ public class VsService {
         }
     }
 
-    private record Candidate(University university, double rating, double rd, long matches) {}
+    private record Candidate(
+            University university,
+            UniversityPriorService.Prior prior,
+            double rating,
+            double rd,
+            long matches
+    ) {}
 
     @Transactional
     public VsResponse.Pair next(String slug, String cookie, HttpServletResponse response) {
+        return next(slug, null, cookie, response);
+    }
+
+    @Transactional
+    public VsResponse.Pair next(String slug, String kindFilter, String cookie, HttpServletResponse response) {
         enabled();
         RankingBoard board = board(slug);
         VoteSession session = session(cookie).orElseGet(() -> {
@@ -139,13 +156,24 @@ public class VsService {
         List<University> active = universities.findByActiveTrueOrderByNameAsc();
         if (active.size() < 2) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "대학이 부족합니다.");
 
-        Map<Long, UniversityRating> existing = new HashMap<>();
-        for (UniversityRating r : ratings.findForBoard(board.getId())) existing.put(r.getUniversity().getId(), r);
-        List<Candidate> candidates = active.stream().map(u -> {
-            UniversityRating r = existing.get(u.getId());
-            return new Candidate(u, r == null ? 1500 : r.getRating(),
-                    r == null ? 350 : r.getRatingDeviation(), r == null ? 0 : r.getMatchCount());
+        // Use the exact same live computed rating ladder as RankingQueryService (no split-brain)
+        Map<Long, RankingQueryService.ComputedSchoolState> states =
+                rankingQueryService.computeBoardStates(board, active);
+        List<Candidate> allCandidates = active.stream().map(u -> {
+            RankingQueryService.ComputedSchoolState s = states.get(u.getId());
+            if (s != null) {
+                return new Candidate(u, s.prior(), s.rating(), s.rd(), s.matchCount());
+            }
+            UniversityPriorService.Prior fallback = new UniversityPriorService.Prior(
+                    UniversityPriorService.SchoolKind.FOUR_YEAR, "4년제", 1500.0, 350.0, false);
+            return new Candidate(u, fallback, 1500.0, 350.0, 0L);
         }).toList();
+
+        List<Candidate> filteredPool = allCandidates.stream()
+                .filter(c -> UniversityPriorService.matchesKindFilter(c.prior.kind(), kindFilter))
+                .toList();
+        List<Candidate> candidates = filteredPool.size() >= 2 ? filteredPool : allCandidates;
+
         List<Candidate> ladder = new ArrayList<>(candidates);
         ladder.sort(Comparator.comparingDouble(Candidate::rating).reversed()
                 .thenComparing(c -> c.university.getName()));
@@ -162,45 +190,61 @@ public class VsService {
             age.putIfAbsent(b, i);
             if (i < 60) pairs.add(Math.min(a, b) + ":" + Math.max(a, b));
         }
+
         List<Candidate> sorted = new ArrayList<>(candidates);
-        Map<Long,Double> jitter=new HashMap<>();
-        candidates.forEach(c->jitter.put(c.university.getId(),RANDOM.nextDouble()*28));
+        Map<Long, Double> jitter = new HashMap<>();
+        candidates.forEach(c -> jitter.put(c.university.getId(), RANDOM.nextDouble() * 34.0));
         sorted.sort(Comparator.comparingDouble(c -> {
             int last = age.getOrDefault(c.university.getId(), 100);
             double cooldown = last < 4 ? 10000 : last < 10 ? 900 : 0;
-            return cooldown + Math.min(c.matches, 60) * 7 - Math.min(c.rd, 350) * 0.28
-                    - (c.matches == 0 ? 180 : Math.max(0, 8 - c.matches) * 12)
+            // Balanced sampling across tiers while still prioritizing under-sampled schools
+            return cooldown + Math.min(c.matches, 50) * 5.5 - Math.min(c.rd, 350) * 0.22
+                    - (c.matches == 0 ? 120 : Math.max(0, 10 - c.matches) * 9)
                     + jitter.get(c.university.getId());
         }));
-        Candidate first = sorted.get(RANDOM.nextInt(Math.min(14, sorted.size())));
+        Candidate first = sorted.get(RANDOM.nextInt(Math.min(18, sorted.size())));
         double roll = RANDOM.nextDouble();
         List<Candidate> opponents = new ArrayList<>(candidates);
         opponents.removeIf(c -> c.university.getId().equals(first.university.getId()));
-        Map<Long,Double> opponentJitter=new HashMap<>();
-        opponents.forEach(c->opponentJitter.put(c.university.getId(),RANDOM.nextDouble()*20));
+        Map<Long, Double> opponentJitter = new HashMap<>();
+        opponents.forEach(c -> opponentJitter.put(c.university.getId(), RANDOM.nextDouble() * 18.0));
         opponents.sort(Comparator.comparingDouble(c -> {
             long a = first.university.getId(), b = c.university.getId();
             int last = age.getOrDefault(b, 100);
             double gap = Math.abs(first.rating - c.rating);
             int rankGap = Math.abs(rank.get(a) - rank.get(b));
-            double repeat = pairs.contains(Math.min(a,b) + ":" + Math.max(a,b)) ? 50000 : 0;
+            double repeat = pairs.contains(Math.min(a, b) + ":" + Math.max(a, b)) ? 50000 : 0;
             double cooldown = last < 3 ? 5000 : last < 7 ? 500 : 0;
-            double mode = roll < 0.8 ? gap * .45 + rankGap * 8
-                    + Math.max(0, gap - 110) * 4 + Math.max(0, rankGap - 7) * 90
-                    : roll < .95 ? Math.abs(gap - 110) * .55 + rankGap * 3
-                    + Math.max(0, rankGap - 15) * 65
-                    : gap * .18 + rankGap * 1.5 - Math.min(c.rd,350) * .35
-                    - Math.max(0, 12 - c.matches) * 10;
-            return repeat + cooldown + mode + opponentJitter.get(c.university.getId());
+            // Strongly keep 4-year vs 4-year and college vs college even in "all" mode
+            double crossKindPenalty = first.prior.kind() != c.prior.kind() ? 8000 : 0;
+            // 75% close rival (<=85 pts), 20% adjacent tier challenge (85~165 pts), 5% bounded explore (<=220 pts)
+            double mode = roll < 0.75
+                    ? gap * 0.65 + rankGap * 9.0
+                        + Math.max(0, gap - 85) * 6.0 + Math.max(0, rankGap - 6) * 95.0
+                    : roll < 0.95
+                        ? Math.abs(gap - 115) * 0.75 + rankGap * 3.5
+                            + Math.max(0, gap - 170) * 5.0 + Math.max(0, rankGap - 16) * 70.0
+                        : gap * 0.35 + rankGap * 2.0 + Math.max(0, gap - 220) * 6.0
+                            - Math.min(c.rd, 350) * 0.25 - Math.max(0, 12 - c.matches) * 8.0;
+            return repeat + cooldown + crossKindPenalty + mode + opponentJitter.get(c.university.getId());
         }));
         Candidate second = opponents.get(RANDOM.nextInt(Math.min(5, opponents.size())));
-        List<University> pair = new ArrayList<>(List.of(first.university, second.university));
-        Collections.shuffle(pair, RANDOM);
-        List<VsResponse.School> schools = pair.stream().map(u ->
-                new VsResponse.School(u.getId(), u.getName(), u.getLogoPath(), u.getRegion())
+        List<Candidate> chosenPair = new ArrayList<>(List.of(first, second));
+        Collections.shuffle(chosenPair, RANDOM);
+        List<VsResponse.School> schools = chosenPair.stream().map(c ->
+                new VsResponse.School(
+                        c.university.getId(),
+                        c.university.getName(),
+                        c.university.getLogoPath(),
+                        c.university.getRegion(),
+                        c.prior.kind().name().toLowerCase(Locale.ROOT),
+                        c.prior.categoryBadge())
         ).toList();
-        return new VsResponse.Pair(new VsResponse.Board(board.getSlug(), board.getName()), schools,
-                challenge(session, board, pair.get(0).getId(), pair.get(1).getId()), session.getVoteCount());
+        return new VsResponse.Pair(
+                new VsResponse.Board(board.getSlug(), board.getName()),
+                schools,
+                challenge(session, board, chosenPair.get(0).university.getId(), chosenPair.get(1).university.getId()),
+                session.getVoteCount());
     }
 
     @Transactional
@@ -232,31 +276,53 @@ public class VsService {
         ComparisonVote vote = votes.saveAndFlush(new ComparisonVote(board, session, a, b, selected, req.skipped()));
         session.increment();
         if (!req.skipped()) {
-            // Coordinate with Django's row locks as well as other Spring voters.
-            University low=a.getId()<b.getId()?a:b,high=low==a?b:a;
-            UniversityRating lowRating=ratings.findForVote(board.getId(),low.getId())
-                    .orElseGet(()->ratings.saveAndFlush(new UniversityRating(board,low)));
-            UniversityRating highRating=ratings.findForVote(board.getId(),high.getId())
-                    .orElseGet(()->ratings.saveAndFlush(new UniversityRating(board,high)));
-            UniversityRating ratingA=low==a?lowRating:highRating,ratingB=low==a?highRating:lowRating;
+            List<University> active = universities.findByActiveTrueOrderByNameAsc();
+            Map<Long, UniversityPriorService.Prior> priors = priorService.loadPriors(active);
+            UniversityPriorService.Prior priorA = priors.getOrDefault(
+                    a.getId(), new UniversityPriorService.Prior(UniversityPriorService.SchoolKind.FOUR_YEAR, "4년제", 1500.0, 350.0, false));
+            UniversityPriorService.Prior priorB = priors.getOrDefault(
+                    b.getId(), new UniversityPriorService.Prior(UniversityPriorService.SchoolKind.FOUR_YEAR, "4년제", 1500.0, 350.0, false));
+
+            University low = a.getId() < b.getId() ? a : b, high = low == a ? b : a;
+            UniversityPriorService.Prior lowPrior = low == a ? priorA : priorB;
+            UniversityPriorService.Prior highPrior = low == a ? priorB : priorA;
+
+            UniversityRating lowRating = ratings.findForVote(board.getId(), low.getId())
+                    .orElseGet(() -> ratings.saveAndFlush(new UniversityRating(board, low, lowPrior.rating(), 0, 0, 0)));
+            UniversityRating highRating = ratings.findForVote(board.getId(), high.getId())
+                    .orElseGet(() -> ratings.saveAndFlush(new UniversityRating(board, high, highPrior.rating(), 0, 0, 0)));
+            UniversityRating ratingA = low == a ? lowRating : highRating;
+            UniversityRating ratingB = low == a ? highRating : lowRating;
+
             double weightA = Glicko2.sessionFatigueWeight(previous, prevA);
             double weightB = Glicko2.sessionFatigueWeight(previous, prevB);
             double weight = Math.min(weightA, weightB);
+            if (priorA.kind() != priorB.kind()) {
+                weight *= 0.25;
+            }
             if (weight > 0) {
+                double effRdA = ratingA.getMatchCount() == 0 && priorA.seeded() ? priorA.rd() : ratingA.getRatingDeviation();
+                double effRdB = ratingB.getMatchCount() == 0 && priorB.seeded() ? priorB.rd() : ratingB.getRatingDeviation();
                 Glicko2.State beforeA = Glicko2.effective(new Glicko2.State(ratingA.getRating(),
-                        ratingA.getRatingDeviation(), ratingA.getVolatility()));
+                        effRdA, ratingA.getVolatility()));
                 Glicko2.State beforeB = Glicko2.effective(new Glicko2.State(ratingB.getRating(),
-                        ratingB.getRatingDeviation(), ratingB.getVolatility()));
+                        effRdB, ratingB.getVolatility()));
                 boolean aWon = selected.getId().equals(a.getId());
                 Glicko2.State afterA = Glicko2.update(beforeA, beforeB, aWon ? 1 : 0);
                 Glicko2.State afterB = Glicko2.update(beforeB, beforeA, aWon ? 0 : 1);
+                double nextA = priorA.seeded()
+                        ? Glicko2.seededCappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight)
+                        : Glicko2.cappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight);
+                double nextB = priorB.seeded()
+                        ? Glicko2.seededCappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight)
+                        : Glicko2.cappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight);
                 ratingA.record(
-                        Glicko2.cappedRating(ratingA.getRating(), afterA.rating(), ratingA.getMatchCount(), weight),
+                        nextA,
                         Glicko2.weightedStep(beforeA.rd(), afterA.rd(), weight),
                         Glicko2.weightedStep(beforeA.volatility(), afterA.volatility(), weight),
                         aWon);
                 ratingB.record(
-                        Glicko2.cappedRating(ratingB.getRating(), afterB.rating(), ratingB.getMatchCount(), weight),
+                        nextB,
                         Glicko2.weightedStep(beforeB.rd(), afterB.rd(), weight),
                         Glicko2.weightedStep(beforeB.volatility(), afterB.volatility(), weight),
                         !aWon);

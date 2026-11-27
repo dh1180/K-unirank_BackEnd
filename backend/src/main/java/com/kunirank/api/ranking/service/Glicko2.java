@@ -90,6 +90,17 @@ public final class Glicko2 {
         return before + delta;
     }
 
+    /**
+     * Bounded rating update for admissions-seeded universities so small sample schedule luck
+     * cannot invert established tiers while sustained community preference still converges.
+     */
+    public static double seededCappedRating(double before, double proposed, long matches, double weight) {
+        if (weight <= 0) return before;
+        double cap = matches < 20 ? 14.0 : matches < 50 ? 11.0 : 8.0;
+        double delta = Math.max(-cap * weight, Math.min(cap * weight, (proposed - before) * weight));
+        return before + delta;
+    }
+
     public static double weightedStep(double before, double proposed, double weight) {
         if (weight <= 0) return before;
         double clamped = Math.min(1.0, weight);
