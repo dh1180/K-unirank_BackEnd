@@ -2,6 +2,7 @@ package com.kunirank.api.ranking.service;
 
 import com.kunirank.api.admission.policy.UniversityMetricQuality;
 import com.kunirank.api.admission.service.CleanAdmissionAggregates;
+import com.kunirank.api.deployment.DeploymentDataSource;
 import com.kunirank.api.ranking.discovery.AdmissionRankingReview;
 import com.kunirank.api.university.entity.University;
 import com.kunirank.api.university.repository.UniversityRepository;
@@ -14,6 +15,9 @@ import java.util.Map;
 import java.util.Set;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * Single source of truth for school category classification (4-year / college / cyber)
@@ -72,17 +76,22 @@ public class UniversityPriorService {
     private final CleanAdmissionAggregates aggregates;
     private final AdmissionRankingReview review;
     private final JdbcTemplate jdbc;
+    private final TransactionTemplate queryTx;
     private volatile CachedSnapshot cache;
 
     public UniversityPriorService(
             UniversityRepository universities,
             CleanAdmissionAggregates aggregates,
             AdmissionRankingReview review,
-            JdbcTemplate jdbc) {
+            JdbcTemplate jdbc,
+            PlatformTransactionManager transactionManager) {
         this.universities = universities;
         this.aggregates = aggregates;
         this.review = review;
         this.jdbc = jdbc;
+        this.queryTx = new TransactionTemplate(transactionManager);
+        this.queryTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.queryTx.setReadOnly(true);
     }
 
     public void invalidateCache() {
@@ -182,7 +191,9 @@ public class UniversityPriorService {
                 && current.priors().size() == activeUniversities.size()) {
             return current.priors();
         }
-        CachedSnapshot built = buildSnapshot(activeUniversities, now);
+        CachedSnapshot built = DeploymentDataSource.isNonQueryRole()
+                ? DeploymentDataSource.withQueryRole(() -> queryTx.execute(status -> buildSnapshot(activeUniversities, now)))
+                : buildSnapshot(activeUniversities, now);
         this.cache = built;
         return built.priors();
     }
