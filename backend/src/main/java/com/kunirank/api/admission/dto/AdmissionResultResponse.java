@@ -10,19 +10,9 @@ public record AdmissionResultResponse(
         Long id, int admissionYear, Long universityId, String universityName,
         Long recruitmentUnitId, String recruitmentUnitName,
         String phase, String selectionCategory, String selectionName,
-        String recruitmentGroup,
         String sourceType, String sourceUrl, Integer recruitmentCount,
         BigDecimal competitionRate, List<AdmissionMetricResponse> metrics
 ) {
-    public static String normalizeGroup(String raw) {
-        if (raw == null || raw.isBlank()) return "";
-        String trimmed = raw.strip();
-        if (trimmed.contains("가")) return "가군";
-        if (trimmed.contains("나")) return "나군";
-        if (trimmed.contains("다")) return "다군";
-        return trimmed;
-    }
-
     public static AdmissionResultResponse from(AdmissionResult result, List<AdmissionMetricResponse> metrics) {
         String sourceType = result.getSource().getSourceType();
         String sourceUrl = result.getSource().getSourceUrl();
@@ -59,7 +49,7 @@ public record AdmissionResultResponse(
                 result.getId(), result.getAdmissionYear(), result.getUniversity().getId(),
                 result.getUniversity().getName(), result.getUnit().getId(),
                 result.getUnit().getName(), result.getPhase(), result.getSelectionCategory(),
-                result.getSelectionName(), normalizeGroup(result.getRecruitmentGroup()), sourceType,
+                result.getSelectionName(), sourceType,
                 sourceUrl, quota,
                 comp, metrics
         );

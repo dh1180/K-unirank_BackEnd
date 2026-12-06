@@ -1,11 +1,9 @@
 package com.kunirank.api.admission.controller;
 
 import com.kunirank.api.admission.dto.AdmissionPageResponse;
-import com.kunirank.api.admission.dto.PortfolioBatchItemResponse;
 import com.kunirank.api.admission.service.AdmissionQueryService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import java.util.List;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -54,10 +52,5 @@ public class AdmissionController {
             @RequestParam(defaultValue = "60") @Min(1) @Max(100) int size
     ) {
         return admissions.forUnit(id, year, metricsMode, page, size);
-    }
-
-    @GetMapping("/batch")
-    public List<PortfolioBatchItemResponse> batch(@RequestParam(defaultValue = "") String ids) {
-        return admissions.batch(ids);
     }
 }

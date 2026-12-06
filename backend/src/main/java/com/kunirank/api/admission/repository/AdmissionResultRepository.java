@@ -19,9 +19,6 @@ public interface AdmissionResultRepository extends JpaRepository<AdmissionResult
     @EntityGraph(attributePaths = {"source"})
     java.util.List<AdmissionResult> findAllById(Iterable<Long> ids);
 
-    @EntityGraph(attributePaths = {"university", "unit", "source"})
-    java.util.List<AdmissionResult> findByIdIn(java.util.Collection<Long> ids);
-
     @Override
     @EntityGraph(attributePaths = {"university", "unit", "source"})
     org.springframework.data.domain.Page<AdmissionResult> findAll(

@@ -65,7 +65,6 @@ public class AdmissionResult {
     public String getPhase() { return phase; }
     public String getSelectionCategory() { return selectionCategory; }
     public String getSelectionName() { return selectionName; }
-    public String getRecruitmentGroup() { return recruitmentGroup; }
     public Integer getRecruitmentCount() { return recruitmentCount; }
     public BigDecimal getCompetitionRate() { return competitionRate; }
 }
