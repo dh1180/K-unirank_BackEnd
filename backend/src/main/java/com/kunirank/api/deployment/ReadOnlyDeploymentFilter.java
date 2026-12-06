@@ -30,7 +30,7 @@ public class ReadOnlyDeploymentFilter extends OncePerRequestFilter {
                 || path.matches("/api/v1/universities/[0-9]+/admission-reference/?")
                 || path.matches("/api/v1/universities/[0-9]+/criteria/?")
                 || path.matches("/api/v1/seo/urls/?")
-                || path.matches("/api/v1/admissions/(?:results|compare|universities/[0-9]+|units/[0-9]+)/?")
+                || path.matches("/api/v1/admissions/(?:results|batch|compare|universities/[0-9]+|units/[0-9]+)/?")
                 || path.matches("/api/v1/boards/[^/]+/ranking/?")
                 || path.matches("/api/v1/rankings/(?:catalog|admissions|indicators/[a-z-]+)/?")
                 || path.matches("/api/v1/results/[a-fA-F0-9-]{36}/?")

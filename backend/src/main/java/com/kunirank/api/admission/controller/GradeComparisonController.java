@@ -21,8 +21,11 @@ public class GradeComparisonController {
 
     @GetMapping
     public GradeComparisonResponse compare(
-            @RequestParam @NotNull @DecimalMin("1.0") @DecimalMax("9.0") BigDecimal grade,
+            @RequestParam @NotNull @DecimalMin("0.0") @DecimalMax("100.0") BigDecimal grade,
             @RequestParam(required = false) @Min(1) Integer year,
+            @RequestParam(defaultValue = "susi") String mode,
+            @RequestParam(defaultValue = "university", name = "school_type") String schoolType,
+            @RequestParam(defaultValue = "all") String group,
             @RequestParam(defaultValue = "student") String track,
             @RequestParam(defaultValue = "exclude") String special,
             @RequestParam(defaultValue = "near") String scope,
@@ -33,6 +36,8 @@ public class GradeComparisonController {
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "60") @Min(1) @Max(100) int size
     ) {
-        return comparisons.compare(grade, year, track, special, scope, chartMin, q, region, page, size, university);
+        return comparisons.compare(
+                grade, year, mode, schoolType, group, track, special, scope,
+                chartMin, q, region, page, size, university);
     }
 }
