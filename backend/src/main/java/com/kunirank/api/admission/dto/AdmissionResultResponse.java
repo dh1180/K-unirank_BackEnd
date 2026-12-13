@@ -10,6 +10,7 @@ public record AdmissionResultResponse(
         Long id, int admissionYear, Long universityId, String universityName,
         Long recruitmentUnitId, String recruitmentUnitName,
         String phase, String selectionCategory, String selectionName,
+        String recruitmentGroup,
         String sourceType, String sourceUrl, Integer recruitmentCount,
         BigDecimal competitionRate, List<AdmissionMetricResponse> metrics
 ) {
@@ -49,7 +50,9 @@ public record AdmissionResultResponse(
                 result.getId(), result.getAdmissionYear(), result.getUniversity().getId(),
                 result.getUniversity().getName(), result.getUnit().getId(),
                 result.getUnit().getName(), result.getPhase(), result.getSelectionCategory(),
-                result.getSelectionName(), sourceType,
+                result.getSelectionName(),
+                result.getRecruitmentGroup() == null ? "" : result.getRecruitmentGroup().strip(),
+                sourceType,
                 sourceUrl, quota,
                 comp, metrics
         );
