@@ -29,6 +29,8 @@ class VotingProfileIntegrationTest {
             s.execute("CREATE ROLE voting_test LOGIN PASSWORD 'isolated-role-password'");
             s.execute("GRANT USAGE ON SCHEMA public TO voting_test");
             s.execute("GRANT SELECT ON universities,ranking_boards,university_ratings,vote_sessions,comparison_votes TO voting_test");
+            // The empty fixture uses neutral priors after a count(*) on admission_results.
+            s.execute("GRANT SELECT(result_id) ON admission_results TO voting_test");
             s.execute("GRANT INSERT ON university_ratings,vote_sessions,comparison_votes TO voting_test");
             s.execute("GRANT UPDATE(rating,rating_deviation,volatility,match_count,win_count,loss_count,updated_at) ON university_ratings TO voting_test");
             s.execute("GRANT UPDATE(vote_count,last_seen_at) ON vote_sessions TO voting_test");

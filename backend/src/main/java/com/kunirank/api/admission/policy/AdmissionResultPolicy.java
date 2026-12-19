@@ -78,20 +78,27 @@ public final class AdmissionResultPolicy {
         return (root, query, cb) -> cb.equal(root.get("unit").get("id"), unitId);
     }
 
+    /** Match every word in the same result, before year selection, counting and pagination. */
     public static Specification<AdmissionResult> searchable(String raw) {
+        if (raw == null || raw.isBlank()) return (root, query, cb) -> cb.conjunction();
+        List<String> patterns = java.util.Arrays.stream(raw.toLowerCase(java.util.Locale.ROOT).split("(?U)\\s+"))
+                .filter(word -> !word.isEmpty())
+                .distinct()
+                .map(word -> "%" + word.replace("\\", "\\\\")
+                        .replace("%", "\\%")
+                        .replace("_", "\\_") + "%")
+                .toList();
         return (root, query, cb) -> {
-            if (raw == null || raw.isBlank()) return cb.conjunction();
-            String escaped = raw.strip().toLowerCase(java.util.Locale.ROOT)
-                    .replace("\\", "\\\\")
-                    .replace("%", "\\%")
-                    .replace("_", "\\_");
-            String token = "%" + escaped + "%";
-            return cb.or(
-                    cb.like(cb.lower(root.get("university").get("name")), token, '\\'),
-                    cb.like(cb.lower(root.get("unit").get("name")), token, '\\'),
-                    cb.like(cb.lower(root.get("selectionName")), token, '\\'),
-                    cb.like(cb.lower(root.get("selectionCategory")), token, '\\')
-            );
+            List<Predicate> words = new ArrayList<>(patterns.size());
+            for (String pattern : patterns) {
+                words.add(cb.or(
+                        cb.like(cb.lower(root.get("university").get("name")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("unit").get("name")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("selectionName")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("selectionCategory")), pattern, '\\')
+                ));
+            }
+            return cb.and(words.toArray(Predicate[]::new));
         };
     }
 
