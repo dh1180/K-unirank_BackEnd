@@ -122,6 +122,48 @@ class GradeComparisonApiIntegrationTest {
     }
 
     @Test
+    void filtersBeforePaginationAndChartingAndRestoresSpecialSelectionsOnRequest() throws Exception {
+        add(unit("특수교육과"), adiga, "학생부교과", "일반전형", "3.0", "3.1");
+        add(unit("지역건설공학과"), adiga, "학생부교과", "교과우수자전형", "3.1", "3.3");
+        add(unit("경영학부"), adiga, "학생부교과", "특성과고교졸업자전형", "2.9", "3.0");
+        add(unit("공학부"), universitySource, "학생부교과", "특성화교과전형", "2.5", "2.8");
+        add(unit("간호학과"), adiga, "학생부교과", "특성화 고교(졸업자)", "2.5", "2.8");
+        add(unit("국문학과"), adiga, "학생부교과", "농ㆍ어촌학생", "2.8", "2.9");
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "3.1")
+                        .param("size", "1").param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.special").value("exclude"))
+                .andExpect(jsonPath("$.totalCount").value(2))
+                .andExpect(jsonPath("$.hasNext").value(false))
+                .andExpect(jsonPath("$.items[0].selectionName").value("교과우수자전형"))
+                .andExpect(jsonPath("$.charts[0].sampleCount").value(2))
+                .andExpect(jsonPath("$.charts[0].averageCut").value(3.2));
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "3.1")
+                        .param("special", "all"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.special").value("all"))
+                .andExpect(jsonPath("$.totalCount").value(6))
+                .andExpect(jsonPath("$.charts[0].sampleCount").value(6));
+    }
+
+    @Test
+    void keepsSelfNominationAndFiltersOtherEligibilityRequirementsInHolisticTrack() throws Exception {
+        RecruitmentUnit department = unit("영어영문학과");
+        for (String name : new String[] {"학생부종합(KU자기추천)", "학교장 추천", "지역·균형",
+                "사회적 배려자", "정원 외", "마이스터고", "재직자", "한림케어전형2"}) {
+            add(department, adiga, "학생부종합", name, "3.0", "3.1");
+        }
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "3.1")
+                        .param("track", "holistic").param("special", "exclude"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].selectionName").value("학생부종합(KU자기추천)"));
+    }
+
+    @Test
     void excludesExactDoubleOneButProtectsMedicineAndOneSidedCut() throws Exception {
         add(unit("일반학과"), adiga, "학생부교과", "일반", "1", "1.00");
         add(unit("의예과"), adiga, "학생부교과", "일반", "1", "1");

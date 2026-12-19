@@ -19,14 +19,6 @@ public class GradeComparisonService {
     private static final BigDecimal HALF_RANGE = new BigDecimal("0.50");
     private static final BigDecimal NEAR = new BigDecimal("0.10");
 
-    private static final List<String> RESTRICTED_SELECTION_TERMS = List.of(
-            "농어촌", "농·어촌", "특성화고", "특성화 고", "특성화고교",
-            "기초생활", "기초수급", "차상위", "저소득", "고른기회",
-            "기회균형", "기회균등", "사회통합", "사회배려", "국가보훈",
-            "보훈대상", "특수교육", "장애인", "서해5도", "북한이탈",
-            "재직자", "만학도", "평생학습", "성인학습",
-            "재외국민", "외국인", "다문화", "지역인재"
-    );
     private static final List<String> PROTECTED_MAJOR_TERMS = List.of(
             "의예", "의학과", "의학부", "의학전공", "의학계열", "의과대학",
             "치의예", "치의학", "치과대학",
@@ -92,11 +84,12 @@ public class GradeComparisonService {
 
         // A single result may have both 50% and 70% cut metrics.
         // Source priority must be evaluated BEFORE the near-range filter.
+        Map<String, Boolean> restrictedSelections = new HashMap<>();
         Map<Long, RawResult> rawResults = new LinkedHashMap<>();
         for (AdmissionMetric metric : comparisonMetrics.findComparisonMetrics(selectedYear, category)) {
             AdmissionResult result = metric.getResult();
-            if ("exclude".equals(special) && RESTRICTED_SELECTION_TERMS.stream()
-                    .anyMatch(result.getSelectionName()::contains)) continue;
+            if ("exclude".equals(special) && restrictedSelections.computeIfAbsent(
+                    result.getSelectionName(), GradeComparisonSelection::isRestricted)) continue;
             if (!terms.isEmpty() && terms.stream().noneMatch(term ->
                     result.getUnit().getName().toLowerCase(Locale.ROOT)
                             .contains(term.toLowerCase(Locale.ROOT)))) continue;
