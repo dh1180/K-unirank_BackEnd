@@ -367,7 +367,8 @@ public class UniversityPriorService {
                 JOIN admission_sources s ON s.source_id = r.source_id
                 JOIN admission_metrics m ON m.result_id = r.result_id
                 WHERE r.admission_year = ? AND r.admission_phase = 'SUSI'
-                  AND s.source_type = 'PROCOLLEGE'
+                  AND (s.source_type = 'PROCOLLEGE' OR (s.source_type = 'UNIVERSITY' AND (
+                      u.university_type LIKE '%전문%' OR u.university_type LIKE '%기능%' OR u.university_type LIKE '%전공대학%')))
                   AND m.metric_code = 'COLLEGE_STUDENT_AVERAGE'
                   AND u.is_active
                 """, rs -> {
