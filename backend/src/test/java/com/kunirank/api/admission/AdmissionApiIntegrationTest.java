@@ -300,6 +300,21 @@ class AdmissionApiIntegrationTest {
     }
 
     @Test
+    void rankOnlyRowsCannotPassTheScoreFilter() throws Exception {
+        var rankOnly = add("대기학과", "교과", "일반", null, null);
+        var withGrade = add("성적학과", "교과", "일반", "2.1", "2.8");
+        metrics.save(new AdmissionMetric(rankOnly,"ADMISSION_RESERVE_RANK",BigDecimal.valueOf(51),"번"));
+        metrics.save(new AdmissionMetric(withGrade,"ADMISSION_FINAL_RANK",BigDecimal.valueOf(100),"위"));
+        mvc.perform(get("/api/v1/admissions/results").param("metrics","public"))
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].finalRank").value(100))
+                .andExpect(jsonPath("$.items[0].metrics.length()").value(2));
+        mvc.perform(get("/api/v1/admissions/results").param("q","대기학과").param("metrics","all"))
+                .andExpect(jsonPath("$.items[0].reserveRank").value(51))
+                .andExpect(jsonPath("$.items[0].metrics").isEmpty());
+    }
+
+    @Test
     void rejectsInvalidPageInputs() throws Exception {
         mvc.perform(get("/api/v1/admissions/results").param("size", "101"))
                 .andExpect(status().isBadRequest());

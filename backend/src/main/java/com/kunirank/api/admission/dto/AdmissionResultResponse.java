@@ -1,6 +1,7 @@
 package com.kunirank.api.admission.dto;
 
 import com.kunirank.api.admission.entity.AdmissionResult;
+import com.kunirank.api.admission.policy.AdmissionMetricQuality;
 import com.kunirank.api.admission.policy.AdmissionCriteriaCatalog;
 import com.kunirank.api.admission.policy.OfficialRatioCatalog;
 import java.math.BigDecimal;
@@ -12,8 +13,17 @@ public record AdmissionResultResponse(
         String phase, String selectionCategory, String selectionName,
         String recruitmentGroup,
         String sourceType, String sourceUrl, Integer recruitmentCount,
-        BigDecimal competitionRate, Integer applicantCount, List<AdmissionMetricResponse> metrics
+        BigDecimal competitionRate, Integer applicantCount, Integer finalRank, Integer reserveRank,
+        List<AdmissionMetricResponse> metrics
 ) {
+    private static Integer rank(List<AdmissionMetricResponse> metrics, String code) {
+        return metrics.stream().filter(m -> code.equals(m.code()))
+                .map(AdmissionMetricResponse::value)
+                .filter(v -> v != null && v.signum() >= 0 && v.stripTrailingZeros().scale() <= 0
+                        && v.compareTo(BigDecimal.valueOf(Integer.MAX_VALUE)) <= 0)
+                .map(BigDecimal::intValueExact).findFirst().orElse(null);
+    }
+
     public static AdmissionResultResponse from(AdmissionResult result, List<AdmissionMetricResponse> metrics) {
         String sourceType = result.getSource().getSourceType();
         String sourceUrl = result.getSource().getSourceUrl();
@@ -54,7 +64,10 @@ public record AdmissionResultResponse(
                 result.getRecruitmentGroup() == null ? "" : result.getRecruitmentGroup().strip(),
                 sourceType,
                 sourceUrl, quota,
-                comp, result.getApplicantCount(), metrics
+                comp, result.getApplicantCount(),
+                rank(metrics, AdmissionMetricQuality.FINAL_RANK),
+                rank(metrics, AdmissionMetricQuality.RESERVE_RANK),
+                metrics.stream().filter(m -> !AdmissionMetricQuality.isRank(m.code())).toList()
         );
     }
 }
