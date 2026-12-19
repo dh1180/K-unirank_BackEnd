@@ -58,7 +58,9 @@ public final class AdmissionResultPolicy {
                     cb.equal(root.get("admissionYear"), 2026),
                     root.get("university").get("id").in(36L, 39L),
                     cb.equal(root.get("phase"), "JEONGSI"),
-                    cb.le(cb.coalesce(root.<Integer>get("recruitmentCount"), 0), 0),
+                    cb.or(cb.le(cb.coalesce(root.<Integer>get("recruitmentCount"), 0), 0),
+                        cb.and(cb.equal(root.get("university").get("id"), 39L),
+                                root.get("selectionName").in("기회균형선발전형","농어촌학생전형","특성화고교졸업자전형"))),
                     cb.le(cb.coalesce(root.<BigDecimal>get("competitionRate"), BigDecimal.ZERO), BigDecimal.ZERO)
             );
             Subquery<Long> other = query.subquery(Long.class);

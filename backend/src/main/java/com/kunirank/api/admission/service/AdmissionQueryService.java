@@ -91,7 +91,7 @@ public class AdmissionQueryService {
             byResult = metrics.findByResultIdInOrderByResultIdAscMetricCodeAsc(
                     content.stream().map(AdmissionResult::getId).toList()
             ).stream()
-              .filter(AdmissionMetricQuality::valid)
+              .filter(m -> AdmissionMetricQuality.isRank(m.getMetricCode()) || AdmissionMetricQuality.valid(m))
               .collect(Collectors.groupingBy(
                       metric -> metric.getResult().getId(),
                       Collectors.mapping(AdmissionMetricResponse::from, Collectors.toList())
