@@ -12,7 +12,7 @@ public record AdmissionResultResponse(
         String phase, String selectionCategory, String selectionName,
         String recruitmentGroup,
         String sourceType, String sourceUrl, Integer recruitmentCount,
-        BigDecimal competitionRate, List<AdmissionMetricResponse> metrics
+        BigDecimal competitionRate, Integer applicantCount, List<AdmissionMetricResponse> metrics
 ) {
     public static AdmissionResultResponse from(AdmissionResult result, List<AdmissionMetricResponse> metrics) {
         String sourceType = result.getSource().getSourceType();
@@ -33,13 +33,13 @@ public record AdmissionResultResponse(
         }
         Integer quota = result.getRecruitmentCount();
         BigDecimal comp = result.getCompetitionRate();
-        if (quota == null || comp == null) {
+        if (!"UNIVERSITY".equals(result.getSource().getSourceType()) && (quota == null || comp == null)) {
             var ratio = OfficialRatioCatalog.find(
                     result.getAdmissionYear(),
                     result.getUniversity().getId(),
                     result.getPhase(),
                     result.getUnit().getName(),
-                    result.getSelectionName()
+                    result.getSelectionName(), result.getRecruitmentGroup(), quota, comp
             );
             if (ratio.isPresent()) {
                 if (quota == null) quota = ratio.get().q();
@@ -54,7 +54,7 @@ public record AdmissionResultResponse(
                 result.getRecruitmentGroup() == null ? "" : result.getRecruitmentGroup().strip(),
                 sourceType,
                 sourceUrl, quota,
-                comp, metrics
+                comp, result.getApplicantCount(), metrics
         );
     }
 }

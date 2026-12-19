@@ -43,19 +43,44 @@ public final class OfficialRatioCatalog {
         return s.toLowerCase(Locale.ROOT).replaceAll("[\\s·・,/\\-()_]", "");
     }
 
-    public static Optional<Entry> find(int year, Long universityId, String phase, String unitName, String selectionName) {
+    // A ratio belongs to a specific selection, not just a department. In
+    // particular, joint quotas do not imply per-department competition rates.
+    public static Optional<Entry> find(int year, Long universityId, String phase, String unitName,
+            String selectionName, String group, Integer quota, BigDecimal rate) {
         if (year != 2026 || universityId == null || phase == null || unitName == null) return Optional.empty();
-        List<Entry> candidates = INDEX.get(new Key(universityId, phase, norm(unitName)));
-        if (candidates == null || candidates.isEmpty()) return Optional.empty();
-        if (candidates.size() == 1) return Optional.of(candidates.get(0));
-        String nsel = norm(selectionName);
-        if (!nsel.isEmpty()) {
-            for (Entry e : candidates) {
-                if (!e.sn().isEmpty() && (nsel.equals(e.sn()) || nsel.contains(e.sn()) || e.sn().contains(nsel))) {
-                    return Optional.of(e);
-                }
-            }
+        // Seowon's legacy file contains descriptions in the unit column and
+        // applicant counts in the ratio column. Use the published DB rows only.
+        if (universityId == 179L) return Optional.empty();
+        var candidates = INDEX.getOrDefault(new Key(universityId, phase, norm(unitName)), List.of());
+        return match(candidates, selectionName, group, quota, rate);
+    }
+
+    static Optional<Entry> match(List<Entry> candidates, String name,
+                                 String group, Integer quota, BigDecimal rate) {
+        String selection = norm(name);
+        if (selection.isBlank()) return Optional.empty();
+        String normalizedGroup = norm(group);
+        for (String prefix : List.of("수시1차", "수시2차", "가군", "나군", "다군")) {
+            if (!normalizedGroup.startsWith(prefix)) continue;
+            if (!selection.startsWith(prefix)) selection = prefix + selection;
+            break;
         }
-        return Optional.empty();
+        Entry match = null;
+        for (Entry e : candidates) {
+            String candidate = norm(e.sn()).replaceFirst("^수시([12])(?!차)", "수시$1차");
+            if (!selection.equals(candidate)) continue;
+            if (match != null) return Optional.empty();
+            match = e;
+        }
+        if (match == null || match.c() == null || match.c().signum() < 0) return Optional.empty();
+        if (match.q() == null) {
+            // Some junior colleges publish a per-track rate without a quota.
+            return "SUSI".equals(match.p()) && rate == null && selection.startsWith("수시")
+                    ? Optional.of(match) : Optional.empty();
+        }
+        if (match.q() <= 0) return Optional.empty();
+        if (quota != null && !quota.equals(match.q())) return Optional.empty();
+        if (rate != null && rate.compareTo(match.c()) != 0) return Optional.empty();
+        return Optional.of(match);
     }
 }
