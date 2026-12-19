@@ -52,7 +52,30 @@ public final class AdmissionResultPolicy {
                     cb.equal(m.get("result").get("id"), root.get("id")),
                     AdmissionMetricQuality.predicate(m,cb)
             );
-            return cb.exists(exists);
+            // Match heldScore in the web client before counting and paging. The
+            // unfiltered mode still returns the row so its source remains accessible.
+            Predicate candidate = cb.and(
+                    cb.equal(root.get("admissionYear"), 2026),
+                    root.get("university").get("id").in(36L, 39L),
+                    cb.equal(root.get("phase"), "JEONGSI"),
+                    cb.le(cb.coalesce(root.<Integer>get("recruitmentCount"), 0), 0),
+                    cb.le(cb.coalesce(root.<BigDecimal>get("competitionRate"), BigDecimal.ZERO), BigDecimal.ZERO)
+            );
+            Subquery<Long> other = query.subquery(Long.class);
+            Root<AdmissionMetric> metric = other.from(AdmissionMetric.class);
+            other.select(metric.get("id")).where(
+                    cb.equal(metric.get("result").get("id"), root.get("id")),
+                    cb.notEqual(metric.get("value"), BigDecimal.ONE),
+                    AdmissionMetricQuality.predicate(metric, cb)
+            );
+            // Only check the paired placeholder for the two affected schools.
+            Predicate held = cb.and(
+                    metricExists(root, query, cb, "CSAT_CONVERTED_SCORE_50_CUT", true),
+                    metricExists(root, query, cb, "CSAT_CONVERTED_SCORE_70_CUT", true),
+                    cb.not(cb.exists(other))
+            );
+            return cb.and(cb.exists(exists), cb.isFalse(
+                    cb.<Boolean>selectCase().when(candidate, held).otherwise(false)));
         };
     }
 

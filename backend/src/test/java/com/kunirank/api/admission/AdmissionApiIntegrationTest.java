@@ -31,6 +31,7 @@ class AdmissionApiIntegrationTest {
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine");
 
     @Autowired MockMvc mvc;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
     @Autowired UniversityRepository schools;
     @Autowired RecruitmentUnitRepository units;
     @Autowired AdmissionSourceRepository sources;
@@ -242,6 +243,60 @@ class AdmissionApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalCount").value(1))
                 .andExpect(jsonPath("$.items[0].recruitmentUnitName").value("AI_100%학과"));
+    }
+
+    private AdmissionResult regularPair(University school, AdmissionSource src, String name) {
+        var unit = units.save(new RecruitmentUnit(school, name, "", true));
+        var result = results.save(new AdmissionResult(src, school, unit, 2026, "JEONGSI", "수능", "일반전형"));
+        for (int cut : new int[]{50, 70}) {
+            metrics.save(new AdmissionMetric(result, "CSAT_CONVERTED_SCORE_" + cut + "_CUT", BigDecimal.ONE, "점"));
+        }
+        return result;
+    }
+
+    @Test
+    void heldScoresAreExcludedBeforePaginationOnlyInPublicMode() throws Exception {
+        // Testcontainers database. Exercise both known school IDs and an unaffected one.
+        regularPair(university, source, "일반대학과");
+        for (long schoolId : new long[]{36L, 39L}) {
+            jdbc.update("insert into universities (university_id,name,is_active,created_at,updated_at) " +
+                    "values (?, ?, true, current_timestamp, current_timestamp)", schoolId, "시험대학" + schoolId);
+            var school = schools.findById(schoolId).orElseThrow();
+            var src = sources.save(new AdmissionSource(school, 2026, "ADIGA", "https://example.com/" + schoolId));
+            var held = regularPair(school, src, "가보류학과");
+            metrics.save(new AdmissionMetric(held, "CSAT_PERCENTILE_REFERENCE_MEAN_50_CUT",
+                    BigDecimal.valueOf(65), "백분위"));
+            var mixed = regularPair(school, src, "나공개학과");
+            metrics.save(new AdmissionMetric(mixed, "CSAT_MATH_PERCENTILE_70_CUT",
+                    BigDecimal.valueOf(72), "백분위"));
+            var recruited = regularPair(school, src, "다모집학과");
+            jdbc.update("update admission_results set recruitment_count=1 where result_id=?", recruited.getId());
+            var competed = regularPair(school, src, "라경쟁학과");
+            jdbc.update("update admission_results set competition_rate=1.2 where result_id=?", competed.getId());
+            if (schoolId == 36L) {
+                jdbc.update("update admission_results set competition_rate=0, recruitment_count=0 where result_id=?",
+                        held.getId());
+            }
+            String schoolPath = "/api/v1/admissions/universities/" + schoolId;
+            mvc.perform(get(schoolPath).param("size", "1").param("metrics", "public"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalCount").value(3))
+                    .andExpect(jsonPath("$.totalPages").value(3))
+                    .andExpect(jsonPath("$.items[0].id").value(mixed.getId()));
+            mvc.perform(get(schoolPath).param("metrics", "all"))
+                    .andExpect(jsonPath("$.totalCount").value(4))
+                    .andExpect(jsonPath("$.items[0].id").value(held.getId()));
+            String unitPath = "/api/v1/admissions/units/" + held.getUnit().getId();
+            mvc.perform(get(unitPath)).andExpect(jsonPath("$.totalCount").value(0));
+            mvc.perform(get(unitPath).param("metrics", "all")).andExpect(jsonPath("$.totalCount").value(1));
+        }
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026"))
+                .andExpect(jsonPath("$.totalCount").value(7));
+        mvc.perform(get("/api/v1/admissions/results").param("q","가보류학과"))
+                .andExpect(jsonPath("$.totalCount").value(0));
+        mvc.perform(get("/api/v1/admissions/results").param("metrics","all"))
+                .andExpect(jsonPath("$.totalCount").value(9));
+        org.junit.jupiter.api.Assertions.assertEquals(9, results.count());
     }
 
     @Test
