@@ -41,6 +41,9 @@ public class AdmissionResult {
     @Column(name = "recruitment_count")
     private Integer recruitmentCount;
 
+    @Column(name = "applicant_count")
+    private Integer applicantCount;
+
     @Column(name = "competition_rate", precision = 10, scale = 3)
     private BigDecimal competitionRate;
 
@@ -67,5 +70,6 @@ public class AdmissionResult {
     public String getSelectionName() { return selectionName; }
     public String getRecruitmentGroup() { return recruitmentGroup; }
     public Integer getRecruitmentCount() { return recruitmentCount; }
+    public Integer getApplicantCount() { return applicantCount; }
     public BigDecimal getCompetitionRate() { return competitionRate; }
 }
