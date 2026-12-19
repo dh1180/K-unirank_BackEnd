@@ -131,10 +131,15 @@ public final class AdmissionResultPolicy {
             predicates.add(cb.isTrue(root.get("university").get("active")));
             predicates.add(cb.isTrue(root.get("unit").get("active")));
 
-            if ("four".equals(kind)) {
-                predicates.add(root.get("source").get("sourceType").in("ADIGA", "UNIVERSITY"));
-            } else if ("college".equals(kind)) {
-                predicates.add(cb.equal(root.get("source").get("sourceType"), "PROCOLLEGE"));
+            if ("four".equals(kind) || "college".equals(kind)) {
+                // A direct admissions-office document may belong to either school type.
+                Path<String> source = root.get("source").get("sourceType");
+                Expression<String> type = cb.coalesce(root.get("university").<String>get("universityType"), "");
+                Predicate collegeType = cb.or(cb.like(type, "%전문%"), cb.like(type, "%기능%"), cb.like(type, "%전공대학%"));
+                Predicate direct = cb.equal(source, "UNIVERSITY");
+                predicates.add("college".equals(kind)
+                        ? cb.or(cb.equal(source, "PROCOLLEGE"), cb.and(direct, collegeType))
+                        : cb.or(cb.equal(source, "ADIGA"), cb.and(direct, cb.not(collegeType))));
             }
 
             String effectivePhase = phase;
