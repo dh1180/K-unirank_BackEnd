@@ -88,7 +88,8 @@ class MemberApiIntegrationTest {
                 new org.springframework.core.io.ClassPathResource("db/ai-usage.sql"))
                 .execute(java.util.Objects.requireNonNull(jdbc.getDataSource()));
         var registrationSql = new org.springframework.jdbc.datasource.init.ResourceDatabasePopulator(
-                new org.springframework.core.io.ClassPathResource("db/registration.sql"));
+                new org.springframework.core.io.ClassPathResource("db/registration.sql"),
+                new org.springframework.core.io.ClassPathResource("db/social-login.sql"));
         registrationSql.setSeparator(";;");
         registrationSql.execute(java.util.Objects.requireNonNull(jdbc.getDataSource()));
         jdbc.update("DELETE FROM kunirank_member_sessions");
