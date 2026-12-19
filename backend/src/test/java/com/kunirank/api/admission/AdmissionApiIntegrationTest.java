@@ -209,6 +209,42 @@ class AdmissionApiIntegrationTest {
     }
 
     @Test
+    void multiWordSearchMatchesAllFieldsBeforeCountingAndPaging() throws Exception {
+        add("컴퓨터공학과", "학생부교과", "지역인재", "2.1", "2.3");
+        add("컴퓨터교육과", "학생부교과", "지역인재", "2.2", "2.4");
+        add("컴퓨터학과", "학생부교과", "지역인재", null, null);
+        add("컴퓨터공학과", "학생부종합", "지역인재", "2.1", "2.3");
+        add("컴퓨터공학과", "학생부교과", "일반", "2.1", "2.3");
+        add("간호학과", "학생부교과", "지역인재", "2.1", "2.3");
+
+        mvc.perform(get("/api/v1/admissions/results")
+                        .param("q", "  새빛  컴퓨터\t교과　지역  ").param("size", "1").param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.selectedYear").value(2026))
+                .andExpect(jsonPath("$.totalCount").value(2))
+                .andExpect(jsonPath("$.totalPages").value(2))
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.hasNext").value(false));
+        mvc.perform(get("/api/v1/admissions/universities/{id}", university.getId())
+                        .param("q", "지역 교과 컴퓨터").param("metrics", "all"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(3));
+        mvc.perform(get("/api/v1/admissions/results").param("q", "컴퓨터 간호"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(0));
+    }
+
+    @Test
+    void multiWordSearchKeepsLiteralWildcardsAndCaseInsensitiveMatches() throws Exception {
+        add("AI_100%학과", "학생부교과", "일반", "2.1", "2.3");
+        add("AIx1000학과", "학생부교과", "일반", "2.1", "2.3");
+        mvc.perform(get("/api/v1/admissions/results").param("q", "새빛 ai_ 100%"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].recruitmentUnitName").value("AI_100%학과"));
+    }
+
+    @Test
     void rejectsInvalidPageInputs() throws Exception {
         mvc.perform(get("/api/v1/admissions/results").param("size", "101"))
                 .andExpect(status().isBadRequest());
