@@ -125,7 +125,8 @@ public class GradeComparisonService {
                     raw.cut70 != null ? "70% 컷" : "50% 컷",
                     result.getSource().getSourceType(),
                     "UNIVERSITY".equals(result.getSource().getSourceType()) ? "대학 입학처" : "대입정보포털 어디가",
-                    gap == null ? "공개 입결 조회" : positionLabel(gap), gap == null ? "neutral" : positionTone(gap), gap, gap == null ? null : gap.abs()
+                    gap == null ? "공개 입결 조회" : positionLabel(gap), gap == null ? "neutral" : positionTone(gap), gap, gap == null ? null : gap.abs(),
+                    result.getRecruitmentCount(), result.getCompetitionRate()
             );
             Key key = new Key(row.universityId(), row.recruitmentUnitId(),
                     row.selectionCategory(), result.getSelectionName().strip().toLowerCase(Locale.ROOT));

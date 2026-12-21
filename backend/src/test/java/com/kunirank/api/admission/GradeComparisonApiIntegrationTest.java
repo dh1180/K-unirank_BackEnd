@@ -13,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -85,6 +86,27 @@ class GradeComparisonApiIntegrationTest {
                 .andExpect(jsonPath("$.charts[0].sampleCount").value(2))
                 .andExpect(jsonPath("$.charts[0].averageCut").value(2.70))
                 .andExpect(jsonPath("$.charts[0].referenceBasis").value("70% 컷"));
+    }
+
+    @Test
+    void comparisonUsesCountsFromTheSameResultAsTheDisplayedCut() throws Exception {
+        RecruitmentUnit unit = unit("컴퓨터공학과");
+        add(unit, adiga, "학생부교과", "일반전형", "2.2", "2.7");
+        AdmissionResult official = add(unit, universitySource, "학생부교과", "일반전형", "2.1", "2.6");
+        ReflectionTestUtils.setField(official, "recruitmentCount", 24);
+        ReflectionTestUtils.setField(official, "competitionRate", new BigDecimal("6.750"));
+        results.save(official);
+        add(unit("영어영문학과"), adiga, "학생부교과", "교과", "3.0", null);
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.6"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(2))
+                .andExpect(jsonPath("$.items[0].resultId").value(official.getId().intValue()))
+                .andExpect(jsonPath("$.items[0].referenceCut").value(2.6))
+                .andExpect(jsonPath("$.items[0].recruitmentCount").value(24))
+                .andExpect(jsonPath("$.items[0].competitionRate").value(6.75))
+                .andExpect(jsonPath("$.items[1].recruitmentCount").doesNotExist())
+                .andExpect(jsonPath("$.items[1].competitionRate").doesNotExist());
     }
 
     @Test
