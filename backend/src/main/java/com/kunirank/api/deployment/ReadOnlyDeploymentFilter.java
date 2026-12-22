@@ -25,7 +25,7 @@ public class ReadOnlyDeploymentFilter extends OncePerRequestFilter {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         if (com.kunirank.api.config.DocumentationRoutes.isRead(request.getMethod(),path)) { chain.doFilter(request,response); return; }
         boolean queryRoute = path.matches("/api/v1/universities(?:/[0-9]+)?/?")
-                || path.matches("/api/v1/universities/regions/?")
+                || path.matches("/api/v1/universities/(?:regions|directory)/?")
                 || path.matches("/api/v1/universities/[0-9]+/overview/?")
                 || path.matches("/api/v1/universities/[0-9]+/admission-reference/?")
                 || path.matches("/api/v1/universities/[0-9]+/criteria/?")
