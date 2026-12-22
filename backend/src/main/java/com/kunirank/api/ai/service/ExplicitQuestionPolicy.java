@@ -17,6 +17,21 @@ import org.springframework.web.server.ResponseStatusException;
 public class ExplicitQuestionPolicy {
     private static final String NEGATION = "\\s*(?:학과|학부)?\\s*(?:은|는|을|를)?\\s*(?:말고|제외|빼고|아닌)";
     private static final String SPECIAL = "농어촌|기회균등|기회균형|지역인재|특성화고|특별전형";
+    // A grade may be sent as a correction to a previous lookup. A number in
+    // a date, competition ratio, admissions round or headcount is not a grade.
+    private static final String ADMISSION = "(?:수시(?:모집)?|(?:학생부)?(?:교과|종합)|학종)(?:전형)?(?:으로|로|는|은|:)?";
+    private static final String CORRECTION = "(?:(?:아니)+[,!]?\\s*)?";
+    private static final String ENDING = "(?:으로|로|이면|인데|이야|입니다|이요|은|는|요|일때|정도)?[!?？.]*";
+    private static final Pattern SHORT_GRADE = Pattern.compile(
+            ADMISSION + "\\s*(?!20\\d{2})(\\d+(?:\\.\\d+)?)"
+            + "(?![\\d.]|\\s*(?:차|명|개|위|년|월|일|점|합|과목|단계|순위|대\\s*\\d|:|%|배수|등급제))"
+            + "(?=$|\\s|[,!?？~∼–/-]|등급|" + ENDING + "(?:\\s|$))");
+    private static final Pattern JUST_GRADE = Pattern.compile(
+            CORRECTION + "(?:" + ADMISSION + "\\s*)?(\\d+\\.\\d+)(?:\\s*수시)?" + ENDING);
+    static boolean gradeOnly(String question) {
+        return JUST_GRADE.matcher(question.strip()).matches();
+    }
+
     private final Map<String, String> regions;
     private final Map<String, String> majors;
     private final Map<String, List<String>> groups;
@@ -56,7 +71,17 @@ public class ExplicitQuestionPolicy {
         String normalized = question.replaceAll("([1-9])\\s*점\\s*(\\d{1,2})(?!\\d)", "$1.$2");
         var gradeTerms = new ArrayList<>(captures("(?:내신|평균등급|평균)\\s*(?:평균)?\\s*(?:등급)?\\s*(?:이|은|는|:)?\\s*([1-9](?:\\.\\d{1,2})?)(?![\\d.])", normalized));
         gradeTerms.addAll(captures("(?<![\\d.])([1-9](?:\\.\\d{1,2})?)\\s*등급(?!\\s*제)", normalized));
+        var single = JUST_GRADE.matcher(normalized.strip());
+        if (single.matches()) gradeTerms.add(single.group(1));
+        for (var match : matches(SHORT_GRADE, normalized)) {
+            String tail = normalized.substring(match.end());
+            require(!hasAtStart("\\s*(?:[~∼–/-]|또는|혹은|,)?\\s*[1-9](?:\\.\\d+)?(?![\\d.])(?:등급|\\s|$)", tail),
+                    "비교할 내신 평균등급 하나만 알려주세요.");
+            gradeTerms.add(match.group(1));
+        }
         Set<BigDecimal> grades = new TreeSet<>();
+        require(gradeTerms.stream().allMatch(value -> value.matches("[1-9](?:\\.\\d{1,2})?")),
+                "내신 평균등급은 1.00~9.00 범위에서 소수 둘째 자리까지 입력해 주세요.");
         gradeTerms.forEach(value -> grades.add(new BigDecimal(value)));
         require(!gradeRequired || !grades.isEmpty(), "내신 평균등급을 알려주세요. 예: 내신 3.25등급 서울 간호학과");
         require(grades.size() <= 1, "여러 내신 등급이 입력되었습니다. 비교할 본인의 평균등급 하나만 알려주세요.");
