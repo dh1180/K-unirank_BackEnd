@@ -1,5 +1,7 @@
 package com.kunirank.api.ai;
 import com.kunirank.api.ai.service.AiQuestionService;
+import com.kunirank.api.ai.dto.AiQuestion;
+import static org.junit.jupiter.api.Assertions.*;
 import com.kunirank.api.admission.entity.*;
 import com.kunirank.api.admission.repository.*;
 import com.kunirank.api.university.entity.University;
@@ -52,6 +54,28 @@ class AiEvidenceIntegrationTest {
         org.junit.jupiter.api.Assertions.assertEquals("lookup",reply.mode());
     }
 
+    @Test
+    void correctedSusiGradeFiltersActualRowsAfterGroupLookup() {
+        school=schools.save(new University("강원대학교","강원",true));
+        universitySource=sources.save(new AdmissionSource(school,2026,"UNIVERSITY","https://admission.kangwon.ac.kr/"));
+        add(unit("의예과"),universitySource,"학생부교과","일반교과전형","1.00","1.00");
+        add(unit("기계공학과"),universitySource,"학생부교과","일반교과전형","2.80","3.10");
+        add(unit("경영학과"),universitySource,"학생부교과","일반교과전형","3.40","3.51");
+        var first=ai.ask(new AiQuestion.Request("지거국 2026 입결",5));
+        assertEquals("lookup",first.mode());
+        assertEquals(3,first.admissions().items().size());
+        assertEquals("의예과",first.admissions().items().get(0).recruitmentUnitName());
+        var corrected=ai.ask(new AiQuestion.Request("아니아니 수시 3.0",5,first.context()));
+        assertEquals("comparison",corrected.mode());
+        assertEquals(first.context().university(),corrected.context().university());
+        assertEquals(2026,corrected.context().year());
+        assertEquals(0,new BigDecimal("3.0").compareTo(corrected.admissions().grade()));
+        assertEquals("near",corrected.admissions().scope());
+        assertEquals(1,corrected.admissions().items().size());
+        assertEquals("기계공학과",corrected.admissions().items().get(0).recruitmentUnitName());
+        assertFalse(corrected.summary().contains("등급 없이"));
+        assertEquals("comparison",ai.ask(new AiQuestion.Request("내 등급과 비교해줘",5,corrected.context())).mode());
+    }
     @Test
     void schoolComparisonKeepsEachSchoolsRowsAndDoesNotSubstituteRequestedYear() {
         school=schools.save(new University("한국항공대학교","경기",true));

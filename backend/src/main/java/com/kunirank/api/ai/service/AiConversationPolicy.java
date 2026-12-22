@@ -29,7 +29,10 @@ public class AiConversationPolicy {
         if(q.matches("(?s).*최신.*")) year=null;
         String track=q.matches("(?s).*(교과|종합|학종).*" ) || context==null ? explicit.track() : context.track();
         String special=q.matches("(?s).*(특별전형|농어촌|지역인재|기회균|특성화고).*" ) || context==null ? explicit.special() : context.special();
-        String scope=q.matches("(?s).*(전체.*등급|등급.*전체).*" ) || context==null ? explicit.scope() : context.scope();
+        // A grade-free lookup uses "all" even if the user never requested it.
+        // On the first graded turn, use the new question's range instead.
+        String scope = context == null || context.grade() == null || "all".equals(explicit.scope())
+                ? explicit.scope() : context.scope();
         String region=explicit.region()!=null ? explicit.region() : context==null ? null : context.region();
         String major=explicit.major()!=null ? explicit.major() : context==null ? null : context.major();
         String university=explicit.university()!=null ? explicit.university() : context==null ? null : context.university();

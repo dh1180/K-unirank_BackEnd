@@ -23,6 +23,38 @@ class AiConversationPolicyTest {
         next=ask("전체 지역 전체 학과 등급 없이 조회",AiConversationPolicy.context(next));
         assertNull(next.region()); assertNull(next.major()); assertNull(next.grade());
     }
+    @Test void gradeCorrectionSwitchesFromLookupToNearAndPreservesTheGroup() {
+        var first=ask("지거국 2026 입결", null);
+        assertNull(first.grade());
+        assertEquals("all", first.scope());
+        assertEquals(9, first.university().split(",").length);
+        var context=AiConversationPolicy.context(first);
+        for(String q:new String[]{"아니아니 수시 3.0", "수시3.0", "교과 3점0", "3.0", "수시 3.0이면?", "3.0 수시"}) {
+            var next=ask(q,context);
+            assertEquals(new BigDecimal("3.0"),next.grade(),q);
+            assertEquals("near",next.scope(),q);
+            assertEquals(first.university(),next.university(),q);
+            assertEquals(first.year(),next.year(),q);
+        }
+        assertEquals("all",ask("수시 3.0 전체 등급",context).scope());
+        var changed=ask("학종 3.25",context);
+        assertEquals("holistic",changed.track());
+        assertEquals(new BigDecimal("3.25"),changed.grade());
+        var reset=ask("등급 없이",AiConversationPolicy.context(changed));
+        assertNull(reset.grade());
+        assertEquals("all",reset.scope());
+    }
+
+    @Test void shorthandDoesNotTreatCountsRoundsDatesOrRatiosAsGrades() {
+        var context=AiConversationPolicy.context(ask("지거국 입결",null));
+        for(String q:new String[]{"수시 1차", "수시 2차", "수시 3명", "수시 3개", "수시 2026학년도",
+                "수시 3.0:1", "수시 3.0 대 1", "수시 경쟁률 3.0", "수시 3합", "수시 3단계"})
+            assertNull(ask(q,context).grade(),q);
+        for(String q:new String[]{"수시 3.0~3.5","수시 3.0 또는 4.0","수시 3.0 4.0","수시 3.123",
+                "수시 0.5","수시 9.5","수시 10.0","수시 5등급제","정시 3.0"})
+            assertEquals(422,assertThrows(ResponseStatusException.class,()->ask(q,context),q).getStatusCode().value(),q);
+    }
+
     @Test void resetDoesNotLeakPreviousUniversityOrGrade() {
         var first=ask("항공대 내신 2.8 컴공",null);
         var next=ask("새로 검색 가천대 간호학과 입결",AiConversationPolicy.context(first));

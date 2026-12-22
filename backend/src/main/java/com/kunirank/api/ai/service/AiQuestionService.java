@@ -39,12 +39,14 @@ public class AiQuestionService {
             AiQuestion.Filters filters=conversation.resolve(request);
             boolean document=conversation.documents(request.question());
             // Known aliases and follow-ups are deterministic. The model only assists an unfamiliar first-turn major.
-            if (!document && request.context()==null && filters.grade()!=null && filters.major()==null && filters.university()==null)
+            if (!document && request.context()==null && filters.grade()!=null && filters.major()==null && filters.university()==null
+                    && !ExplicitQuestionPolicy.gradeOnly(request.question()))
                 filters=parser.extract(request.question(),filters.limit());
             if(document) return guides.answer(filters,request.question());
             var admissions=lookup(filters,filters.university());
             boolean comparing=filters.university()!=null && filters.university().contains(",")
-                    && request.question().matches("(?is).*(비교|차이|vs|어디가).*" );
+                    && request.question().matches("(?is).*(비교|차이|vs|어디가).*")
+                    && !request.question().matches("(?s).*내\\s*(?:등급|점수|내신)(?:과|와|이랑|으로)\\s*비교.*");
             var schools=new ArrayList<AiQuestion.School>();
             var explanations=new ArrayList<AiQuestion.Evidence>();
             if(comparing) {
