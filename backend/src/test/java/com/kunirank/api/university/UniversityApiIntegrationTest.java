@@ -107,6 +107,28 @@ class UniversityApiIntegrationTest {
     }
 
     @Test
+    void directoryMatchesOnlyActiveMajorsAndKeepsUnfilteredUnitCounts() throws Exception {
+        var alpha = repository.findByActiveTrueOrderByNameAsc().getFirst();
+        unitRepository.saveAll(List.of(
+                new RecruitmentUnit(alpha, "간호학과", "보건대학", true),
+                new RecruitmentUnit(alpha, "경영학과", "상경대학", true),
+                new RecruitmentUnit(alpha, "폐지학과", "구대학", false)));
+        mockMvc.perform(get("/api/v1/universities/directory").param("major", "간호"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].name").value("Alpha University"))
+                .andExpect(jsonPath("$[0].majorMatch").value(true))
+                .andExpect(jsonPath("$[0].unitCount").value(2))
+                .andExpect(jsonPath("$[1].majorMatch").value(false))
+                .andExpect(jsonPath("$[1].unitCount").value(0));
+        for (String text : List.of("폐지학과", "%", "_", "")) {
+            mockMvc.perform(get("/api/v1/universities/directory").param("major", text))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].majorMatch").value(false));
+        }
+    }
+
+    @Test
     void detailReturnsActiveUniversityAndOnlyActiveUnits() throws Exception {
         var alpha = repository.findAll().stream()
                 .filter(university -> university.getName().equals("Alpha University"))
