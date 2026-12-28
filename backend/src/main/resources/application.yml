@@ -17,6 +17,10 @@ spring:
 server:
   port: ${PORT:8080}
   forward-headers-strategy: framework
+  tomcat:
+    threads:
+      max: 32
+      min-spare: 4
 
 management:
   endpoints:
