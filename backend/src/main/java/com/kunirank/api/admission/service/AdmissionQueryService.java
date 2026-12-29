@@ -21,15 +21,18 @@ public class AdmissionQueryService {
     private final AdmissionMetricRepository metrics;
     private final RecruitmentUnitRepository units;
     private final UniversityRepository universities;
+    private final PublishedAdmissions2026 published;
 
     public AdmissionQueryService(AdmissionResultRepository results,
                                  AdmissionMetricRepository metrics,
                                  RecruitmentUnitRepository units,
-                                 UniversityRepository universities) {
+                                 UniversityRepository universities,
+                                 PublishedAdmissions2026 published) {
         this.results = results;
         this.metrics = metrics;
         this.units = units;
         this.universities = universities;
+        this.published = published;
     }
 
     @Transactional(readOnly = true)
@@ -45,7 +48,10 @@ public class AdmissionQueryService {
             // Match Django's default: newest visible admission year.
             selected = results.latestYear(base).orElse(null);
         }
-        return page(base, selected, page, size);
+        var extra = published.additions(year != null || selected != null && selected > 2026 ? selected : null,
+                null, null, q, kind, phase, track, metricsMode);
+        if (!extra.isEmpty()) selected = 2026;
+        return PublishedAdmissions2026.append(page(base, selected, page, size), extra);
     }
 
     @Transactional(readOnly = true)
@@ -62,20 +68,32 @@ public class AdmissionQueryService {
         if (!"all".equalsIgnoreCase(metricsMode)) {
             base = base.and(AdmissionResultPolicy.hasPublicMetric());
         }
-        return page(base, year, page, size);
+        var extra = published.additions(year, universityId, null, q, null, phase, track, metricsMode);
+        return PublishedAdmissions2026.append(page(base, year, page, size), extra);
     }
 
     @Transactional(readOnly = true)
     public AdmissionPageResponse forUnit(long unitId, Integer year, String metricsMode,
                                          int page, int size) {
-        units.findByIdAndActiveTrueAndUniversityActiveTrue(unitId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "모집단위를 찾을 수 없습니다."));
+        var unit = units.findByIdAndActiveTrueAndUniversityActiveTrue(unitId);
+        if (unit.isEmpty() && PublishedAdmissions2026.virtualUnit(unitId)) {
+            var all = published.additions(2026, 30L, unitId, null, null, null, null, "all");
+            if (!all.isEmpty()) {
+                var extra = all.stream().filter(r -> year == null || r.admissionYear() == year)
+                        .filter(r -> "all".equalsIgnoreCase(metricsMode) || !r.metrics().isEmpty()).toList();
+                return PublishedAdmissions2026.append(
+                        new AdmissionPageResponse(year, List.of(), page, size, 0, 0, false), extra);
+            }
+        }
+        var school = unit.orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "모집단위를 찾을 수 없습니다.")).getUniversity().getId();
         Specification<AdmissionResult> base = Specification.where(AdmissionResultPolicy.visible())
                 .and(AdmissionResultPolicy.inUnit(unitId));
         if (!"all".equalsIgnoreCase(metricsMode)) {
             base = base.and(AdmissionResultPolicy.hasPublicMetric());
         }
-        return page(base, year, page, size);
+        var extra = published.additions(year, school, unitId, null, null, null, null, metricsMode);
+        return PublishedAdmissions2026.append(page(base, year, page, size), extra);
     }
 
     private AdmissionPageResponse page(Specification<AdmissionResult> base, Integer year,
@@ -101,6 +119,7 @@ public class AdmissionQueryService {
         List<AdmissionResultResponse> items = content.stream()
                 .map(r -> AdmissionResultResponse.from(r,
                         grouped.getOrDefault(r.getId(), List.of())))
+                .map(published::correct)
                 .toList();
         return new AdmissionPageResponse(year, items, page, size, selected.getTotalElements(),
                 selected.getTotalPages(), selected.hasNext());

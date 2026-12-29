@@ -14,7 +14,9 @@ public record AdmissionResultResponse(
         String recruitmentGroup,
         String sourceType, String sourceUrl, Integer recruitmentCount,
         BigDecimal competitionRate, Integer applicantCount, Integer finalRank, Integer reserveRank,
-        List<AdmissionMetricResponse> metrics
+        List<AdmissionMetricResponse> metrics,
+        BigDecimal csatCompetitionRate, BigDecimal schoolCompetitionRate,
+        String supplementalSourceUrl, boolean sharedQuota
 ) {
     private static Integer rank(List<AdmissionMetricResponse> metrics, String code) {
         return metrics.stream().filter(m -> code.equals(m.code()))
@@ -67,7 +69,8 @@ public record AdmissionResultResponse(
                 comp, result.getApplicantCount(),
                 rank(metrics, AdmissionMetricQuality.FINAL_RANK),
                 rank(metrics, AdmissionMetricQuality.RESERVE_RANK),
-                metrics.stream().filter(m -> !AdmissionMetricQuality.isRank(m.code())).toList()
+                metrics.stream().filter(m -> !AdmissionMetricQuality.isRank(m.code())).toList(),
+                null, null, null, false
         );
     }
 }
