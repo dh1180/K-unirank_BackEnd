@@ -10,7 +10,7 @@ jobs:
   review:
     if: github.repository == 'dh1180/K-unirank_BackEnd'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
