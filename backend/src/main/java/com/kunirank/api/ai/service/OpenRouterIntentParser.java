@@ -19,7 +19,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class OpenRouterIntentParser {
-    private static final String APPROVED_PAID_MODEL = "openai/gpt-6.1-sol";
+    // Keep the previous ID for explicit rollback. Each request uses only the configured model.
+    private static final Set<String> APPROVED_PAID_MODELS = Set.of("openai/gpt-6.2-sol", "openai/gpt-6.1-sol");
     private static final URI ENDPOINT = URI.create("https://openrouter.ai/api/v1/chat/completions");
     private static final Set<String> FIELDS = Set.of("grade", "year", "track", "special", "scope", "region", "major");
     private final ObjectMapper json;
@@ -66,7 +67,8 @@ public class OpenRouterIntentParser {
     }
 
     public AiQuestion.Filters extract(String question, int limit) {
-        if (!(model.equals("openrouter/free") || model.endsWith(":free") || model.equals(APPROVED_PAID_MODEL)))
+        boolean paidSol = APPROVED_PAID_MODELS.contains(model);
+        if (!(model.equals("openrouter/free") || model.endsWith(":free") || paidSol))
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "허용되지 않은 AI 모델입니다.");
         if (key.isBlank()) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "LLM API가 설정되지 않았습니다. 정형 검색 기능을 이용해 주세요.");
@@ -75,7 +77,7 @@ public class OpenRouterIntentParser {
         try {
             ObjectNode body = template.deepCopy();
             body.put("model", model);
-            if (model.equals(APPROVED_PAID_MODEL)) {
+            if (paidSol) {
                 // Sol does not accept temperature and requires reasoning. Bound the total output,
                 // including reasoning, and never route to a more expensive model/provider tier.
                 body.remove("temperature");
