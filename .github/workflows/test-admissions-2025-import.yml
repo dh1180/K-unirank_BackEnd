@@ -1,0 +1,116 @@
+name: Validate 2025 admission import
+on:
+  push:
+    branches: [feat/pg25-validated-import]
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: sample_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sample_test"
+          --health-interval 3s --health-timeout 5s --health-retries 15
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: sample_test
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      SCHEMA: backend/src/test/resources/production-schema-fixture.sql
+      INPUT: source/backend/src/main/resources/admissions/2025
+      GENERATOR: scripts/import_admissions_2025.py
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 48407e56cd606a79850fd0a7228674b21dd67e82
+          path: source
+          persist-credentials: false
+          sparse-checkout: backend/src/main/resources/admissions/2025
+      - name: Test CLI and validate every TSV before starting the import
+        run: |
+          set -euo pipefail
+          python3 scripts/test_import_admissions_2025.py
+          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 26089 \
+            --expected-schools 303 --expected-metrics 91949 > "$RUNNER_TEMP/rehearse.sql"
+      - name: Check synthetic campus mappings, rollback, identity sequences and replay rejection
+        run: |
+          set -euo pipefail
+          fixture=scripts/fixtures/admissions-2025
+          db() { psql -X -v ON_ERROR_STOP=1 "$@"; }
+          db -f "$SCHEMA" -f "$fixture/seed.sql"
+          snapshot() { db -Atc "SELECT sequencename, last_value FROM pg_sequences WHERE schemaname='public' ORDER BY 1"; }
+          before="$(snapshot)"
+          python3 "$GENERATOR" --input-dir "$fixture" | db
+          test "$before" = "$(snapshot)"
+          test "$(db -Atc 'SELECT count(*) FROM admission_results')" = 0
+          test "$(db -Atc 'SELECT count(*) FROM recruitment_units')" = 2
+          mkdir "$RUNNER_TEMP/ambiguous"
+          head -n 2 "$fixture/sample.tsv" | sed 's/서부캠퍼스//' > "$RUNNER_TEMP/ambiguous/ambiguous.tsv"
+          if python3 "$GENERATOR" --input-dir "$RUNNER_TEMP/ambiguous" | db 2> "$RUNNER_TEMP/campus.err"; then
+            echo "Accepted ambiguous campus" >&2
+            exit 1
+          fi
+          grep -F 'Ambiguous, inactive or unknown campus/unit' "$RUNNER_TEMP/campus.err"
+          python3 "$GENERATOR" --input-dir "$fixture" --commit | db
+          test "$(db -Atc 'SELECT count(*) FROM admission_results')" = 4
+          test "$(db -Atc 'SELECT count(*) FROM admission_metrics')" = 5
+          test "$(db -Atc 'SELECT count(*) FROM admission_sources')" = 3
+          test "$(db -Atc 'SELECT count(*) FROM recruitment_units')" = 4
+          test "$(db -Atc "SELECT campus_name FROM admission_results JOIN recruitment_units USING (recruitment_unit_id) JOIN university_campuses USING (campus_id) WHERE recruitment_count=10")" = 서부캠퍼스
+          if python3 "$GENERATOR" --input-dir "$fixture" --commit | db 2> "$RUNNER_TEMP/replay.err"; then
+            echo "Accepted duplicate import" >&2
+            exit 1
+          fi
+          grep -F '2025 data already exists' "$RUNNER_TEMP/replay.err"
+          test "$(db -Atc 'SELECT count(*) FROM admission_results')" = 4
+      - name: Rehearse all rows in a separate empty database with a synthetic catalog
+        env:
+          PGDATABASE: archive_test
+        run: |
+          set -euo pipefail
+          db() { psql -X -v ON_ERROR_STOP=1 "$@"; }
+          createdb --maintenance-db=postgres archive_test
+          db -f "$SCHEMA"
+          python3 - <<'PY' | db
+          import os
+          from pathlib import Path
+          from scripts.import_admissions_2025 import copy_field
+          catalog = set()
+          for path in Path(os.environ["INPUT"]).glob("*.tsv"):
+              for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+                  uid, school, unit, campus = line.split("\t", 4)[:4]
+                  catalog.add((uid, school, campus))
+          print("CREATE TEMP TABLE catalog_25(uid bigint, school text, campus text);")
+          print("COPY catalog_25 FROM STDIN;")
+          for row in sorted(catalog):
+              print("\t".join(map(copy_field, row)))
+          print(r"\.")
+          print("""
+          INSERT INTO public.universities(university_id,name,is_active,created_at,updated_at)
+          SELECT DISTINCT uid,school,true,now(),now() FROM catalog_25;
+          INSERT INTO public.university_campuses(university_id,source,external_code,campus_name)
+          SELECT uid,'TEST',row_number() OVER ()::text,campus FROM catalog_25 WHERE campus <> '';
+          """)
+          PY
+          db -f "$RUNNER_TEMP/rehearse.sql"
+          test "$(db -Atc 'SELECT count(*) FROM admission_results')" = 0
+          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 26089 \
+            --expected-schools 303 --expected-metrics 91949 --commit | db
+          test "$(db -Atc 'SELECT count(DISTINCT university_id) FROM admission_results WHERE admission_year=2025')" = 303
+          test "$(db -Atc 'SELECT count(*) FROM admission_results WHERE admission_year=2025')" = 26089
+          test "$(db -Atc 'SELECT count(*) FROM admission_metrics')" = 91949
