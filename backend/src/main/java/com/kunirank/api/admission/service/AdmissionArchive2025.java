@@ -165,8 +165,13 @@ final class AdmissionArchive2025 {
         if(items.size()<base.size() && base.page()<pages) {
             params.add(base.size()-items.size());
             params.add(Math.max(0L,(long)base.page()*base.size()-base.totalCount()));
-            items.addAll(archive.query("select * from results"+where+
-                    " order by school,phase,category,selection,dept,rid limit ? offset ?",this::read,params.toArray()));
+            var rows = archive.query("select * from results"+where+
+                    " order by school,phase,category,selection,dept,rid limit ? offset ?",this::read,params.toArray());
+            var ids = inventory(rows.stream().map(AdmissionResultResponse::universityId).collect(Collectors.toSet()));
+            for (var r:rows) {
+                var id=ids.get(new Dept(r.universityId(),clean(r.recruitmentUnitName())));
+                items.add(id!=null && id>0 ? r.withUnitId(id) : r);
+            }
         }
         return new AdmissionPageResponse(base.selectedYear(),items,base.page(),base.size(),total,pages,base.page()+1<pages);
     }
@@ -174,10 +179,15 @@ final class AdmissionArchive2025 {
     private record Key(Long school,String university,String unit,String phase,String category,String name,String group) {
         static Key of(AdmissionResultResponse r) {
             String cat=clean(r.selectionCategory());
+            if (cat.equals("학생부교과전형")) cat="학생부교과";
+            if (cat.equals("학생부종합전형")) cat="학생부종합";
             String name=clean(r.selectionName());
             if (!cat.isBlank() && name.startsWith(cat+"(") && name.endsWith(")"))
                 name=name.substring(cat.length()+1,name.length()-1);
-            return new Key(r.universityId(),r.universityName(),clean(r.recruitmentUnitName()),r.phase(),cat,name,clean(r.recruitmentGroup()));
+            if (name.equals("지역균형전형")) name="지역균형";
+            String group=clean(r.recruitmentGroup());
+            if ("SUSI".equals(r.phase()) && "수시".equals(group)) group="";
+            return new Key(r.universityId(),r.universityName(),clean(r.recruitmentUnitName()),r.phase(),cat,name,group);
         }
     }
 

@@ -23,13 +23,18 @@ final class PreviousAdmission {
                        String category, String name, String group) {
         static Key of(AdmissionResult row, int year) {
             String category = compact(row.getSelectionCategory());
+            if (category.equals("학생부교과전형")) category="학생부교과";
+            if (category.equals("학생부종합전형")) category="학생부종합";
             String name = compact(row.getSelectionName());
             // Some tables repeat the exact category as a heading around the track.
             if (!category.isEmpty() && name.startsWith(category + "(") && name.endsWith(")")) {
                 name = name.substring(category.length() + 1, name.length() - 1);
             }
+            if (name.equals("지역균형전형")) name="지역균형";
+            String group=compact(row.getRecruitmentGroup());
+            if ("SUSI".equals(row.getPhase()) && "수시".equals(group)) group="";
             return new Key(year, row.getUniversity().getId(), row.getUnit().getId(), row.getPhase(),
-                    category, name, compact(row.getRecruitmentGroup()));
+                    category, name, group);
         }
     }
 

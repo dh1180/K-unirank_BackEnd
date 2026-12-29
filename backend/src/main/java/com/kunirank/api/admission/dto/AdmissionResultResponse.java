@@ -18,6 +18,13 @@ public record AdmissionResultResponse(
         BigDecimal csatCompetitionRate, BigDecimal schoolCompetitionRate,
         String supplementalSourceUrl, boolean sharedQuota
 ) {
+    public AdmissionResultResponse withUnitId(long unitId) {
+        return new AdmissionResultResponse(id,admissionYear,universityId,universityName,unitId,recruitmentUnitName,
+                phase,selectionCategory,selectionName,recruitmentGroup,sourceType,sourceUrl,recruitmentCount,
+                competitionRate,applicantCount,finalRank,reserveRank,metrics,csatCompetitionRate,schoolCompetitionRate,
+                supplementalSourceUrl,sharedQuota);
+    }
+
     public AdmissionResultResponse withMetrics(List<AdmissionMetricResponse> values) {
         return new AdmissionResultResponse(id, admissionYear, universityId, universityName,
                 recruitmentUnitId, recruitmentUnitName, phase, selectionCategory, selectionName,

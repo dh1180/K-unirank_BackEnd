@@ -421,7 +421,8 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.82));
         mvc.perform(get("/api/v1/admissions/units/{id}",fresh.getUnit().getId()).param("year","2025"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalCount").value(3));
+                .andExpect(jsonPath("$.totalCount").value(3))
+                .andExpect(jsonPath("$.items[0].recruitmentUnitId").value(fresh.getUnit().getId()));
         mvc.perform(get("/api/v1/admissions/universities/285").param("year","2025")
                         .param("q","경영학부(경영학)").param("track","student"))
                 .andExpect(status().isOk())
@@ -431,7 +432,8 @@ class AdmissionApiIntegrationTest {
                         .param("kind","college").param("q","가톨릭상지대 유아교육과 일반전형 수시1차"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
                 .andExpect(jsonPath("$.items[0].metrics[0].value").value(5.7))
-                .andExpect(jsonPath("$.items[0].metrics[1].value").value(8.18))
+                .andExpect(jsonPath("$.items[0].metrics[1].code").value("COLLEGE_STUDENT_MINIMUM"))
+                .andExpect(jsonPath("$.items[0].metrics[1].value").value(8.1))
                 .andReturn();
         long id = new com.fasterxml.jackson.databind.ObjectMapper()
                 .readTree(response.getResponse().getContentAsByteArray()).at("/items/0/recruitmentUnitId").asLong();
