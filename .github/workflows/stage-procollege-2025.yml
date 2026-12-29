@@ -1,0 +1,51 @@
+name: Stage checked 2025 public college scores for review
+on:
+  push:
+    branches: ['feat/procollege-2025-source']
+    paths: ['.github/workflows/stage-procollege-2025.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  review:
+    if: github.repository == 'dh1180/K-unirank_BackEnd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: procollege-2025-review
+          run-id: 52587768357
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/reviewed
+      - name: Export only the validated public numeric rows to this review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os, math, re
+          r = Path(os.environ['RUNNER_TEMP'])/'reviewed'
+          rows = json.loads((r/'rows.json').read_text())
+          s = json.loads((r/'summary.json').read_text())
+          assert len(rows) == s['rows'] == 7978 and s['pages']==128 and s['sourceRows']==12769
+          assert len({x['universityId'] for x in rows})==120 and sum(len(x['metrics']) for x in rows)==15787
+          cat={c["universityId"]:c["university"] for c in json.loads(Path('backend/src/main/resources/adiga-admission-criteria-2026.json').read_text())}
+          out = Path('scripts/data/2025/procollege')
+          out.mkdir(parents=True, exist_ok=True)
+          for row in rows:
+              assert row['university']==cat[row['universityId']] and row['admissionYear']==2025
+              assert row['sourceType']=='PROCOLLEGE' and row['sourceUrl'].startswith('https://www.procollege.kr/web/entrance/webEntrancePreResult.do?sel_1=2025&')
+              assert row['phase'] in ('수시','정시') and row['metrics']
+              for k,v in row['metrics'].items():
+                  assert re.fullmatch('COLLEGE_(CSAT|STUDENT)_(AVERAGE|MINIMUM)',k)
+                  unit=row['metricUnits'][k]
+                  assert (unit=='등급' and 1<=v<=9) or (unit=='백분위' and 0<v<=100)
+          for i in range(0,len(rows),500):
+              (out/f'{i//500:02d}.json').write_text(json.dumps(rows[i:i+500],ensure_ascii=False,separators=(',',':'))+'\n')
+          (out/'summary.json').write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git add -- scripts/data/2025/procollege/*.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'data: 전문대 120개교 공개 지표 15787개 검증본 분리'
+          git push origin HEAD:refs/heads/feat/procollege-2025-source
