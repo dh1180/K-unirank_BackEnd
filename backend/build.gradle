@@ -30,6 +30,7 @@ dependencies {
     implementation 'com.github.ben-manes.caffeine:caffeine'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.0'
     runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
@@ -40,4 +41,25 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// Build the independent historical archive without opening any production connection.
+sourceSets {
+    archive { java.srcDir 'src/archive/java' }
+}
+configurations.archiveImplementation.extendsFrom configurations.implementation
+configurations.archiveRuntimeOnly.extendsFrom configurations.runtimeOnly
+def historicalDb = layout.buildDirectory.dir('generated/archive2025')
+tasks.register('buildAdmissionsArchive', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    classpath = sourceSets.archive.runtimeClasspath
+    mainClass = 'BuildArchive'
+    inputs.dir('src/main/resources/admissions/2025')
+    outputs.file(historicalDb.map { it.file('scores25.mv.db') })
+    args file('src/main/resources/admissions/2025'), historicalDb.get().asFile
+}
+tasks.named('processResources') {
+    dependsOn 'buildAdmissionsArchive'
+    exclude 'admissions/2025/*.tsv'
+    from(historicalDb) { include 'scores25.mv.db' }
 }

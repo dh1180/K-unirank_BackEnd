@@ -23,17 +23,22 @@ final class PreviousAdmission {
                        String category, String name, String group) {
         static Key of(AdmissionResult row, int year) {
             String category = compact(row.getSelectionCategory());
+            if (category.equals("학생부교과전형")) category="학생부교과";
+            if (category.equals("학생부종합전형")) category="학생부종합";
             String name = compact(row.getSelectionName());
             // Some tables repeat the exact category as a heading around the track.
             if (!category.isEmpty() && name.startsWith(category + "(") && name.endsWith(")")) {
                 name = name.substring(category.length() + 1, name.length() - 1);
             }
+            if (name.equals("지역균형전형")) name="지역균형";
+            String group=compact(row.getRecruitmentGroup());
+            if ("SUSI".equals(row.getPhase()) && "수시".equals(group)) group="";
             return new Key(year, row.getUniversity().getId(), row.getUnit().getId(), row.getPhase(),
-                    category, name, compact(row.getRecruitmentGroup()));
+                    category, name, group);
         }
     }
 
-    static Map<Long, Long> pairs(AdmissionResultRepository repository, List<AdmissionResult> page) {
+    static Map<Long, Long> pairs(AdmissionResultRepository repository, List<AdmissionResult> page, Set<Long> uniqueCurrent) {
         Set<Long> units = new HashSet<>();
         Set<Integer> years = new HashSet<>();
         for (var row : page) {
@@ -61,8 +66,9 @@ final class PreviousAdmission {
                     || key.category().isEmpty() || key.group().isEmpty())) continue;
             var current = groups.getOrDefault(key, List.of());
             var prior = groups.getOrDefault(Key.of(row, year - 1), List.of());
-            if (current.size() == 1 && prior.size() == 1 && current.getFirst().getId().equals(row.getId())) {
-                pairs.put(row.getId(), prior.getFirst().getId());
+            if (current.size() == 1 && current.getFirst().getId().equals(row.getId())) {
+                uniqueCurrent.add(row.getId());
+                if (prior.size()==1) pairs.put(row.getId(), prior.getFirst().getId());
             }
         }
         return pairs;

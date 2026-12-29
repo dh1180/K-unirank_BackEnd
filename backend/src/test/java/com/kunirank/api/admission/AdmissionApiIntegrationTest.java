@@ -403,4 +403,58 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.items[0].metrics.length()").value(2))
                 .andExpect(jsonPath("$.items[0].metrics[*].previousValue").isEmpty());
     }
+
+    @Test void servesTheReadOnlyArchiveAndStopsWhenThePrimaryYearExists() throws Exception {
+        sources.deleteAll();
+        schools.deleteAll();
+        jdbc.update("""
+            insert into universities (university_id,name,is_active,created_at,updated_at)
+            values (41,'경희대학교',true,now(),now()),(7,'가톨릭상지대학교',true,now(),now()),
+                   (285,'중앙대학교',true,now(),now())
+            """);
+        university=schools.findById(41L).orElseThrow();
+        source=sources.save(new AdmissionSource(university,2026,"ADIGA","https://example.com/2026"));
+        var fresh=add("경영학과","학생부교과","지역균형전형","1.75","1.85");
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026").param("q","경희 경영학과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(1.78))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.82));
+        mvc.perform(get("/api/v1/admissions/units/{id}",fresh.getUnit().getId()).param("year","2025"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(3))
+                .andExpect(jsonPath("$.items[0].recruitmentUnitId").value(fresh.getUnit().getId()));
+        mvc.perform(get("/api/v1/admissions/universities/285").param("year","2025")
+                        .param("q","경영학부(경영학전공)").param("track","student"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].recruitmentCount").value(46))
+                .andExpect(jsonPath("$.items[0].metrics[3].value").value(1.80));
+        add("경영회계계열","학생부교과","지역균형전형","1.84","1.89");
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026").param("q","경희 경영회계계열"))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").doesNotExist());
+        var cau=schools.findById(285L).orElseThrow();
+        var cauSource=sources.save(new AdmissionSource(cau,2026,"UNIVERSITY","https://admission.cau.ac.kr/"));
+        var business=units.save(new RecruitmentUnit(cau,"경영학부(경영학전공)","",true));
+        var result=results.save(new AdmissionResult(cauSource,cau,business,2026,"SUSI","학생부교과","지역균형전형"));
+        metrics.save(new AdmissionMetric(result,"STUDENT_GRADE_50_CUT",new BigDecimal("1.74"),"등급"));
+        metrics.save(new AdmissionMetric(result,"STUDENT_GRADE_70_CUT",new BigDecimal("1.75"),"등급"));
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026").param("q","중앙 경영학부"))
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(1.71))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.80));
+        var response=mvc.perform(get("/api/v1/admissions/results").param("year","2025")
+                        .param("kind","college").param("q","가톨릭상지대 유아교육과 일반전형 수시1차"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].metrics[0].value").value(5.7))
+                .andExpect(jsonPath("$.items[0].metrics[1].code").value("COLLEGE_STUDENT_MINIMUM"))
+                .andExpect(jsonPath("$.items[0].metrics[1].value").value(8.1))
+                .andReturn();
+        long id = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(response.getResponse().getContentAsByteArray()).at("/items/0/recruitmentUnitId").asLong();
+        mvc.perform(get("/api/v1/admissions/units/{id}",id).param("year","2025"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].universityId").value(7));
+        var old=sources.save(new AdmissionSource(university,2025,"ADIGA","https://example.com/2025"));
+        historical(old,fresh.getUnit(),"지역균형전형","1.84");
+        mvc.perform(get("/api/v1/admissions/results").param("year","2025"))
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].metrics[0].value").value(1.84));
+    }
 }
