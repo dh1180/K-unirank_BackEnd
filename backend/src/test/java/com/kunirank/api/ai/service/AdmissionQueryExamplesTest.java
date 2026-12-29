@@ -4,13 +4,41 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kunirank.api.ai.dto.AiQuestion;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /** Synthetic regression examples, including controls. No provider or DB access. */
 class AdmissionQueryExamplesTest {
     private final ObjectMapper json = new ObjectMapper();
     private final AiConversationPolicy conversation = new AiConversationPolicy(new ExplicitQuestionPolicy(json), json);
+
+    @Test
+    void everyCatalogNameIsDistinctFromARegionMajorAndAdmissionsTrack() throws Exception {
+        var schools = new java.util.TreeSet<String>();
+        try (var input = getClass().getResourceAsStream("/ai/question-catalog.json")) {
+            for (var entry : json.readTree(input).path("aliases")) {
+                for (var school : entry) schools.add(school.asText());
+            }
+        }
+        for (String name : schools) {
+            var single = conversation.resolve(new AiQuestion.Request(name + " 입결", 5));
+            assertEquals(name, single.university(), name);
+            assertNull(single.region(), name);
+            assertNull(single.major(), name);
+            assertNull(single.grade(), name);
+            assertNull(single.year(), name);
+            assertEquals("student", single.track(), name);
+            var combined = conversation.resolve(new AiQuestion.Request(name + " 컴공 2026학년도 학종 입결", 5));
+            assertEquals(name, combined.university(), name);
+            assertNull(combined.region(), name);
+            assertEquals("컴퓨터,소프트웨어,컴퓨팅", combined.major(), name);
+            assertEquals("holistic", combined.track(), name);
+            assertEquals(2026, combined.year(), name);
+            assertNull(combined.grade(), name);
+        }
+    }
 
     // question | grade | year | track | region | department keywords | university
     @TestFactory

@@ -46,7 +46,7 @@ public class AiConversationPolicy {
         if (CLEAR_GRADE.matcher(compact).find()) grade=null;
         Integer year=explicit.year()!=null ? explicit.year() : context==null ? null : context.year();
         if (explicit.year()==null && LATEST.matcher(compact).find()) year=null;
-        String track=compact.matches(".*(교과|종합|학종).*" ) || context==null ? explicit.track() : context.track();
+        String track = context == null || policy.mentionsTrack(parse) ? explicit.track() : context.track();
         String special=compact.matches(".*(특별전형|농어촌|지역인재|기회균|특성화고|일반전형만).*" ) || context==null ? explicit.special() : context.special();
         // A grade-free lookup uses "all" even if the user never requested it.
         // On the first graded turn, use the new question's range instead.

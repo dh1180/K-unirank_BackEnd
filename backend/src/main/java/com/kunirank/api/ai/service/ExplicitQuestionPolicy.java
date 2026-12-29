@@ -103,17 +103,18 @@ public class ExplicitQuestionPolicy {
         }
         require(years.size() <= 1, "비교할 입결 학년도를 하나만 지정해 주세요.");
         Integer year = years.isEmpty() ? null : years.iterator().next();
+        var schools = universities(question);
+        String masked = schools.masked();
         Set<String> tracks = new LinkedHashSet<>();
         boolean negativeTrack = false;
         String compactQuestion = compact(question);
-        for (var match : matches(TRACK, compactQuestion)) {
-            if (negated(compactQuestion, match.end())) negativeTrack = true;
+        // "종합" in 한국예술종합학교 is part of a name, not a request for 학생부종합.
+        for (var match : matches(TRACK, masked)) {
+            if (negated(masked, match.end())) negativeTrack = true;
             else tracks.add(Set.of("학생부종합", "학종", "종합").contains(match.group()) ? "holistic" : "student");
         }
         require(!negativeTrack || !tracks.isEmpty(), "비교할 전형을 직접 지정해 주세요. 예: 학생부종합");
         require(tracks.size() <= 1, "학생부교과와 학생부종합 중 비교할 전형 하나를 선택해 주세요.");
-        var schools = universities(question);
-        String masked = schools.masked();
         require(!has("국립(?:대(?:학(?:교)?)?)?\\s*만", masked)
                         && !has("사립.*제외|전문대|수능최저|면접.*(?:없|제외)|여대.*제외|등록금|기숙사|취업률", masked),
                 "이 검색은 지역·대학·학과·내신·교과/종합 조건을 비교합니다. 대학 유형·최저·면접·등록금 조건은 대학 정보와 모집요강에서 확인해 주세요.");
@@ -203,6 +204,11 @@ public class ExplicitQuestionPolicy {
     }
 
     private record RegionSelection(Set<String> positive, Set<String> excluded) {}
+
+    boolean mentionsTrack(String question) {
+        String masked = universityPattern.matcher(compact(normalize(question))).replaceAll(" ");
+        return TRACK.matcher(masked).find();
+    }
 
     private RegionSelection readRegions(String masked) {
         Set<String> positive = new HashSet<>(), excluded = new HashSet<>();
