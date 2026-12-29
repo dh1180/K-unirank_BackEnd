@@ -18,6 +18,14 @@ public record AdmissionResultResponse(
         BigDecimal csatCompetitionRate, BigDecimal schoolCompetitionRate,
         String supplementalSourceUrl, boolean sharedQuota
 ) {
+    public AdmissionResultResponse withMetrics(List<AdmissionMetricResponse> values) {
+        return new AdmissionResultResponse(id, admissionYear, universityId, universityName,
+                recruitmentUnitId, recruitmentUnitName, phase, selectionCategory, selectionName,
+                recruitmentGroup, sourceType, sourceUrl, recruitmentCount, competitionRate,
+                applicantCount, finalRank, reserveRank, values, csatCompetitionRate, schoolCompetitionRate,
+                supplementalSourceUrl, sharedQuota);
+    }
+
     private static Integer rank(List<AdmissionMetricResponse> metrics, String code) {
         return metrics.stream().filter(m -> code.equals(m.code()))
                 .map(AdmissionMetricResponse::value)

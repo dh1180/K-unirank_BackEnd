@@ -33,7 +33,7 @@ final class PreviousAdmission {
         }
     }
 
-    static Map<Long, Long> pairs(AdmissionResultRepository repository, List<AdmissionResult> page) {
+    static Map<Long, Long> pairs(AdmissionResultRepository repository, List<AdmissionResult> page, Set<Long> uniqueCurrent) {
         Set<Long> units = new HashSet<>();
         Set<Integer> years = new HashSet<>();
         for (var row : page) {
@@ -61,8 +61,9 @@ final class PreviousAdmission {
                     || key.category().isEmpty() || key.group().isEmpty())) continue;
             var current = groups.getOrDefault(key, List.of());
             var prior = groups.getOrDefault(Key.of(row, year - 1), List.of());
-            if (current.size() == 1 && prior.size() == 1 && current.getFirst().getId().equals(row.getId())) {
-                pairs.put(row.getId(), prior.getFirst().getId());
+            if (current.size() == 1 && current.getFirst().getId().equals(row.getId())) {
+                uniqueCurrent.add(row.getId());
+                if (prior.size()==1) pairs.put(row.getId(), prior.getFirst().getId());
             }
         }
         return pairs;

@@ -22,17 +22,19 @@ public class AdmissionQueryService {
     private final RecruitmentUnitRepository units;
     private final UniversityRepository universities;
     private final PublishedAdmissions2026 published;
+    private final AdmissionArchive2025 archive;
 
     public AdmissionQueryService(AdmissionResultRepository results,
                                  AdmissionMetricRepository metrics,
                                  RecruitmentUnitRepository units,
                                  UniversityRepository universities,
-                                 PublishedAdmissions2026 published) {
+                                 PublishedAdmissions2026 published, AdmissionArchive2025 archive) {
         this.results = results;
         this.metrics = metrics;
         this.units = units;
         this.universities = universities;
         this.published = published;
+        this.archive = archive;
     }
 
     @Transactional(readOnly = true)
@@ -51,7 +53,9 @@ public class AdmissionQueryService {
         var extra = published.additions(year != null || selected != null && selected > 2026 ? selected : null,
                 null, null, q, kind, phase, track, metricsMode);
         if (!extra.isEmpty()) selected = 2026;
-        return PublishedAdmissions2026.append(page(base, selected, page, size), extra);
+        var result = PublishedAdmissions2026.append(page(base, selected, page, size), extra);
+        return selected != null && selected == 2025
+                ? archive.append(result,null,null,null,q,kind,phase,track) : result;
     }
 
     @Transactional(readOnly = true)
@@ -69,12 +73,21 @@ public class AdmissionQueryService {
             base = base.and(AdmissionResultPolicy.hasPublicMetric());
         }
         var extra = published.additions(year, universityId, null, q, null, phase, track, metricsMode);
-        return PublishedAdmissions2026.append(page(base, year, page, size), extra);
+        return archive.append(PublishedAdmissions2026.append(page(base, year, page, size), extra),
+                universityId,null,null,q,null,phase,track);
     }
 
     @Transactional(readOnly = true)
     public AdmissionPageResponse forUnit(long unitId, Integer year, String metricsMode,
                                          int page, int size) {
+        if (AdmissionArchive2025.virtual(unitId)) {
+            var empty = new AdmissionPageResponse(year, List.of(),page,size,0,0,false);
+            var historical = archive.append(empty,null,unitId,null,null,null,null,null);
+            if (historical.totalCount()==0 && (year==null || year==2025)) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,"모집단위를 찾을 수 없습니다.");
+            }
+            return historical;
+        }
         var unit = units.findByIdAndActiveTrueAndUniversityActiveTrue(unitId);
         if (unit.isEmpty() && PublishedAdmissions2026.virtualUnit(unitId)) {
             var all = published.additions(2026, 30L, unitId, null, null, null, null, "all");
@@ -93,7 +106,8 @@ public class AdmissionQueryService {
             base = base.and(AdmissionResultPolicy.hasPublicMetric());
         }
         var extra = published.additions(year, school, unitId, null, null, null, null, metricsMode);
-        return PublishedAdmissions2026.append(page(base, year, page, size), extra);
+        return archive.append(PublishedAdmissions2026.append(page(base, year, page, size), extra),
+                school,unitId,unit.orElseThrow(),null,null,null,null);
     }
 
     private AdmissionPageResponse page(Specification<AdmissionResult> base, Integer year,
@@ -104,7 +118,8 @@ public class AdmissionQueryService {
                         "selectionName", "unit.name", "id")
         ));
         List<AdmissionResult> content = selected.getContent();
-        Map<Long, Long> prior = PreviousAdmission.pairs(results, content);
+        Set<Long> uniqueCurrent = new HashSet<>();
+        Map<Long, Long> prior = PreviousAdmission.pairs(results, content, uniqueCurrent);
         Map<Long, List<AdmissionMetricResponse>> byResult = Collections.emptyMap();
         if (!content.isEmpty()) {
             Set<Long> ids = content.stream().map(AdmissionResult::getId).collect(Collectors.toSet());
@@ -123,7 +138,7 @@ public class AdmissionQueryService {
                                 grouped.getOrDefault(prior.getOrDefault(r.getId(), -1L), List.of()))))
                 .map(published::correct)
                 .toList();
-        return new AdmissionPageResponse(year, items, page, size, selected.getTotalElements(),
+        return new AdmissionPageResponse(year, archive.compare(items, uniqueCurrent), page, size, selected.getTotalElements(),
                 selected.getTotalPages(), selected.hasNext());
     }
 }
