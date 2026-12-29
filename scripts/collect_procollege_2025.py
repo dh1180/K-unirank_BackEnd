@@ -60,9 +60,7 @@ def parse_page(content, page):
     for index, line in enumerate(re.findall(r"<tr\b[^>]*>(.*?)</tr>", body, re.S), 1):
         cells = [clean(t) for t in re.findall(r"<td\b[^>]*>(.*?)</td>", line, re.S)]
         code = re.search(r"fn_goLink\(2,\s*'(\d+)'", line)
-        if len(cells) != 15 or not code:
-            raise ValueError(f"{page}-{index}: 원문 열 수 또는 대학코드 확인 불가")
-        rows.append((page, index, code[1], cells))
+        rows.append((page, index, code[1] if code else "", cells))
     if not 1 <= len(rows) <= 100 or (page < total and len(rows) != 100):
         raise ValueError(f"{page}: 결과 행 누락")
     return total, rows
@@ -74,10 +72,18 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url):
-    with urllib.request.build_opener(NoRedirect()).open(url, timeout=35) as response:
-        if response.status != 200:
-            raise ValueError(f"HTTP {response.status}: {url}")
-        return response.read()
+    for attempt in range(3):
+        try:
+            with urllib.request.build_opener(NoRedirect()).open(url, timeout=35) as response:
+                if response.status != 200:
+                    raise ValueError(f"HTTP {response.status}: {url}")
+                return response.read()
+        except urllib.error.HTTPError:
+            raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (1 + attempt))
 
 
 def crawl(folder, offline):
@@ -150,6 +156,8 @@ def number(s):
 
 def extract(record, catalogue, locations):
     page, index, code, cells = record
+    if len(cells) != 15 or not code:
+        return None, ["원문 열 수 또는 대학코드 확인 불가"]
     region, name, phase, dept, count, day, category, detail, csat, student, rate, ca, sa, cm, sm = cells
     reasons = []
     if not all((region, name, dept, detail)) or phase not in PHASES or day not in ("주간", "야간"):
@@ -224,7 +232,8 @@ def main():
     raw, sources = crawl(args.out / "raw", args.offline)
     places = collections.defaultdict(set)
     for _, _, code, cells in raw:
-        places[cells[1]].add((code, cells[0]))
+        if code and len(cells) == 15:
+            places[cells[1]].add((code, cells[0]))
     review, groups = [], collections.defaultdict(list)
     for record in raw:
         page, index, code, cells = record
