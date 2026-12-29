@@ -40,8 +40,12 @@ public class AiQuestionService {
             if (conversation.documents(request.question())) return guides.answer(filters,request.question());
             if (conversation.needsMajorParsing(request, filters))
                 filters=parser.extract(request.question(),filters.limit());
+            boolean continueComparison=request.context()!=null && Boolean.TRUE.equals(request.context().comparing())
+                    && !AiConversationPolicy.resets(request.question())
+                    && request.context().university()!=null && request.context().university().equals(filters.university());
             boolean comparing=filters.university()!=null && filters.university().contains(",")
-                    && request.question().matches("(?is).*(비교|차이|vs|어디가).*")
+                    && (continueComparison || request.question().matches("(?is).*(비교|차이|vs|어디가).*"))
+                    && !request.question().matches("(?s).*(합쳐서|비교\\s*(?:말고|없이)|통합해서).*")
                     && !request.question().matches("(?s).*내\\s*(?:등급|점수|내신)(?:과|와|이랑|으로)\\s*비교.*");
             String[] names = comparing ? filters.university().split(",") : new String[0];
             if (names.length > 4)
@@ -66,7 +70,7 @@ public class AiQuestionService {
                     : "입력한 조건과 공개 컷의 등급 차이로 정렬했습니다. 각 결과에서 선정 근거와 공식 출처를 확인할 수 있습니다.";
             return new AiQuestion.Response(filters,admissions,
                     "입결 숫자·모집단위는 Spring Boot 조회 결과만 사용하며 합격을 보장하지 않습니다.",
-                    comparing?"schools":filters.grade()==null?"lookup":"comparison",summary,AiConversationPolicy.context(resolved),
+                    comparing?"schools":filters.grade()==null?"lookup":"comparison",summary,AiConversationPolicy.context(resolved,request,comparing),
                     List.copyOf(explanations),List.copyOf(schools),List.of());
         } catch (ResponseStatusException ex) {
             throw ex;
@@ -104,7 +108,7 @@ public class AiQuestionService {
             String special = root.path("special").asText();
             String scope = root.path("scope").asText();
             if (!Set.of("student", "holistic").contains(track)
-                    || !Set.of("exclude", "all").contains(special)
+                    || !Set.of("exclude", "all", "balanced", "balanceOnly").contains(special)
                     || !Set.of("near", "all").contains(scope)) throw new IllegalArgumentException();
             String region = root.path("region").isNull() ? null : root.path("region").asText();
             String major = root.path("major").isNull() ? null : root.path("major").asText();

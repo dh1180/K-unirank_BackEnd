@@ -10,6 +10,26 @@ class AiConversationPolicyTest {
     final ObjectMapper json=new ObjectMapper();
     final AiConversationPolicy policy=new AiConversationPolicy(new ExplicitQuestionPolicy(json),json);
     AiQuestion.Filters ask(String q,AiQuestion.Context context) {return policy.resolve(new AiQuestion.Request(q,5,context));}
+    @Test void regionalBalanceAppliesToNamedStudentSearchesAndHonorsExplicitScope() {
+        var request=new AiQuestion.Request("경희대와 중앙대 경영학과 교과 입결 비교",5);
+        var filters=policy.resolve(request);
+        var context=AiConversationPolicy.context(filters,request,true);
+        assertEquals("balanced",filters.special());
+        assertNull(context.special());
+        assertEquals("경영학과",filters.major());
+        assertEquals("경영",ask("경영으로",context).major());
+        assertEquals("exclude",ask("경영학과 교과 입결",null).special());
+        assertEquals("exclude",ask("전체 대학",context).special());
+        assertEquals("exclude",ask("학종으로",context).special());
+        assertEquals("exclude",ask("지역균형 전형 빼고",context).special());
+        assertEquals("exclude",ask("특별전형 제외",context).special());
+        assertEquals("balanceOnly",ask("지역균형만",context).special());
+        assertEquals("balanced",ask("지역균형 포함",context).special());
+        var strict=new AiQuestion.Request("일반전형만",5,context);
+        var restricted=AiConversationPolicy.context(policy.resolve(strict),strict,true);
+        assertEquals("exclude",ask("2025년은?",restricted).special());
+        assertEquals("balanced",ask("새 질문 경희대 교과 입결",restricted).special());
+    }
     @Test void gradeIsOptionalAndNotInvented() {
         var f=ask("항공대 컴공 입결 알려줘",null);
         assertNull(f.grade()); assertEquals("all",f.scope()); assertEquals("한국항공대학교",f.university());

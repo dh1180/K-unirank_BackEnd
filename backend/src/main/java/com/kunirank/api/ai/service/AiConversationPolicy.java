@@ -18,6 +18,8 @@ public class AiConversationPolicy {
     private static final Pattern CLEAR_REGION = clearCommand("지역");
     private static final Pattern CLEAR_MAJOR = clearCommand("학과|전공");
     private static final Pattern CLEAR_UNIVERSITY = clearCommand("대학교|대학|학교");
+    private static final Pattern BUSINESS_DEPARTMENT = Pattern.compile(
+            "(?:^|[\\s,·/(]|대|대학교|교과|학종|종합|수시|의)경영학(?:과|전공)");
     private static final Pattern NEAR = Pattern.compile(
             "(?:가까운|비슷한|근처)(?:등급|내신|입결)|(?:내신|등급)(?:에|과|이랑)?(?:가까운|비슷한|근처)");
     private static final Pattern REPLACEMENT = Pattern.compile(
@@ -47,7 +49,6 @@ public class AiConversationPolicy {
         Integer year=explicit.year()!=null ? explicit.year() : context==null ? null : context.year();
         if (explicit.year()==null && LATEST.matcher(compact).find()) year=null;
         String track = context == null || policy.mentionsTrack(parse) ? explicit.track() : context.track();
-        String special=compact.matches(".*(특별전형|농어촌|지역인재|기회균|특성화고|일반전형만).*" ) || context==null ? explicit.special() : context.special();
         // A grade-free lookup uses "all" even if the user never requested it.
         // On the first graded turn, use the new question's range instead.
         String scope = context == null || context.grade() == null || "all".equals(explicit.scope())
@@ -58,8 +59,15 @@ public class AiConversationPolicy {
         String university=explicit.university()!=null ? explicit.university() : context==null ? null : context.university();
         if (explicit.major()==null && CLEAR_MAJOR.matcher(compact).find()) major=null;
         if (explicit.university()==null && CLEAR_UNIVERSITY.matcher(compact).find()) university=null;
+        // Keep an exact department request through follow-ups. A bare 경영 remains a broad search.
+        if ("경영".equals(explicit.major()) && BUSINESS_DEPARTMENT.matcher(parse).find())
+            major = "경영학과";
+        String special = specialPreference(request);
+        if (special == null)
+            special = university != null && !university.isBlank() && !"holistic".equals(track)
+                    ? "balanced" : "exclude";
         if(grade==null) scope="all";
-        var filters=new AiQuestion.Filters(grade,year,track==null?"student":track,special==null?"exclude":special,
+        var filters=new AiQuestion.Filters(grade,year,track==null?"student":track,special,
                 scope==null?"near":scope,region,major,university,explicit.notes(),request.limit()==null?5:request.limit());
         // Reuse the parser boundary for every field, including client-supplied context.
         var validated=json.valueToTree(filters);
@@ -116,5 +124,21 @@ public class AiConversationPolicy {
     }
     public static AiQuestion.Context context(AiQuestion.Filters f) {
         return new AiQuestion.Context(f.grade(),f.year(),f.track(),f.special(),f.scope(),f.region(),f.major(),f.university());
+    }
+
+    private static String specialPreference(AiQuestion.Request request) {
+        String preference = ExplicitQuestionPolicy.requestedSpecial(request.question());
+        if (preference != null || request.context() == null || resets(request.question())) return preference;
+        return request.context().special();
+    }
+
+    static boolean resets(String question) {
+        return RESET.matcher(question.replaceAll("\\s+", "")).find();
+    }
+
+    static AiQuestion.Context context(AiQuestion.Filters f, AiQuestion.Request request, boolean comparing) {
+        // Store explicit choices only so changing schools or tracks can recompute defaults.
+        return new AiQuestion.Context(f.grade(),f.year(),f.track(),specialPreference(request),
+                f.scope(),f.region(),f.major(),f.university(),comparing);
     }
 }

@@ -33,6 +33,9 @@ public class GradeComparisonService {
     );
     private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
     private static final Set<String> MEDICINE = Set.of("의예", "의예과", "의학과", "의학부");
+    // An explicit department is narrower than the keyword 경영 (산업경영공학과, 글로벌금융전공, etc.).
+    private static final Pattern BUSINESS = Pattern.compile(
+            "(?:경영학(?:과|부|전공)|경영학부\\(경영학(?:전공)?\\)|경영회계계열)(?:\\((?:서울|주간|야간)\\))?");
 
     private final ComparisonMetricRepository comparisonMetrics;
 
@@ -55,7 +58,10 @@ public class GradeComparisonService {
         BigDecimal grade = inputGrade == null ? null : inputGrade.setScale(2, RoundingMode.HALF_EVEN);
         String track = "holistic".equalsIgnoreCase(rawTrack) ? "holistic" : "student";
         String category = "student".equals(track) ? "학생부교과" : "학생부종합";
-        String special = "all".equals(rawSpecial) ? "all" : "exclude";
+        String special = switch (rawSpecial == null ? "" : rawSpecial) {
+            case "balanced", "balanceOnly", "all" -> rawSpecial;
+            default -> "exclude";
+        };
         String scope = grade == null || "all".equals(rawScope) ? "all" : "near";
         int chartMin = requestedChartMin != null && Set.of(1, 2, 3, 5).contains(requestedChartMin)
                 ? requestedChartMin : 2;
@@ -79,7 +85,7 @@ public class GradeComparisonService {
 
         // A single result may have both 50% and 70% cut metrics.
         // Source priority must be evaluated BEFORE the near-range filter.
-        Map<String, Boolean> restrictedSelections = new HashMap<>();
+        Map<String, Boolean> includedSelections = new HashMap<>();
         Map<Long, Boolean> regionMatches = new HashMap<>();
         Map<String, Boolean> majorMatches = new HashMap<>();
         Map<Long, RawResult> rawResults = new LinkedHashMap<>();
@@ -87,8 +93,8 @@ public class GradeComparisonService {
         for (AdmissionMetric metric : comparisonMetrics.findComparisonMetrics(selectedYear, category,
                 universities.isEmpty(), universities.isEmpty() ? List.of("") : universities)) {
             AdmissionResult result = metric.getResult();
-            if ("exclude".equals(special) && restrictedSelections.computeIfAbsent(
-                    result.getSelectionName(), GradeComparisonSelection::isRestricted)) continue;
+            if (!includedSelections.computeIfAbsent(result.getSelectionName(),
+                    name -> GradeComparisonSelection.includes(name, special))) continue;
             if (!regions.isEmpty() && !regionMatches.computeIfAbsent(result.getUniversity().getId(),
                     id -> regions.contains(regionOf(result.getUniversity())))) continue;
             if (!terms.isEmpty() && !majorMatches.computeIfAbsent(result.getUnit().getName(),
@@ -193,6 +199,10 @@ public class GradeComparisonService {
     private static boolean matchesMajor(String name, List<String> terms) {
         String unit = compactMajor(name);
         for (String term : terms) {
+            if ("경영학과".equals(term)) {
+                if (BUSINESS.matcher(unit).matches()) return true;
+                continue;
+            }
             // 의예/의학과 also occur inside 수의예, 치의학과, 한의학과 and 스포츠의학과.
             for (int pos = unit.indexOf(term); pos >= 0; pos = unit.indexOf(term, pos + 1)) {
                 if (!MEDICINE.contains(term) || pos == 0 || !Character.isLetter(unit.charAt(pos - 1))
