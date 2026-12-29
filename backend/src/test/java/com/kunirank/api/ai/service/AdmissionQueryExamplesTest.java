@@ -45,7 +45,7 @@ class AdmissionQueryExamplesTest {
     Stream<DynamicTest> extractExactConditions() {
         return """
                 내신 3.2 수도권 컴공 교과 찾아줘|3.2||student|서울,경기,인천|컴퓨터,소프트웨어,컴퓨팅|
-                수시 2.8 부산대 경영학과|2.8||student||경영|부산대학교
+                수시 2.8 부산대 경영학과|2.8||student||경영학과|부산대학교
                 2026 서울 간호학과 학종||2026|holistic|서울|간호|
                 울산대 기계공학과 입결|||student||기계|울산대학교
                 내신 3.0 경상대 간호 교과|3.0||student||간호|경상국립대학교
@@ -69,7 +69,8 @@ class AdmissionQueryExamplesTest {
                 내신 2.1 간호학과와 국어국문학과|2.1||student||간호,국어국문학|
                 연대 컴공 학종|||holistic||컴퓨터,소프트웨어,컴퓨팅|연세대학교
                 고대 경영 입결|||student||경영|고려대학교
-                연대랑 고대 경영학과 비교|||student||경영|연세대학교,고려대학교
+                연대랑 고대 경영학과 비교|||student||경영학과|연세대학교,고려대학교
+                경희대와 중앙대 경영학과 교과 입결 비교|||student||경영학과|경희대학교,중앙대학교
                 부산 울산 경남 기계 학종|||holistic|부산,울산,경남|기계|
                 부울경 기계공학과 교과|||student|부산,울산,경남|기계|
                 충청권 간호학과 수시|||student|대전,세종,충북,충남|간호|

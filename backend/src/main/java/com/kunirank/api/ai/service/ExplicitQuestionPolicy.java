@@ -120,7 +120,7 @@ public class ExplicitQuestionPolicy {
                 "이 검색은 지역·대학·학과·내신·교과/종합 조건을 비교합니다. 대학 유형·최저·면접·등록금 조건은 대학 정보와 모집요강에서 확인해 주세요.");
         require(!has("(?:" + SPECIAL + ")\\s*(?:전형)?\\s*만", masked),
                 "특별전형만 지정하는 검색은 입결 찾기를 이용해 주세요. 일반 전형과 함께 보려면 '특별전형 포함'이라고 입력해 주세요.");
-        String special = has("(?:" + SPECIAL + ").{0,8}포함", masked) ? "all" : "exclude";
+        String special = Objects.requireNonNullElse(requestedSpecial(question), "exclude");
         var regionsInQuestion = readRegions(masked);
         var positive = regionsInQuestion.positive();
         var excluded = regionsInQuestion.excluded();
@@ -174,6 +174,19 @@ public class ExplicitQuestionPolicy {
         return new Explicit(grade, year, tracks.stream().findFirst().orElse("student"), special,
                 has("전체\\s*(?:등급|입결)|등급\\s*범위\\s*전체", question) ? "all" : "near", region,
                 majorTerms.isEmpty() ? null : String.join(",", majorTerms), schools.names(), notes.stream().distinct().toList());
+    }
+
+    // Null means the user left the range unspecified. Keep it distinct from an explicit exclusion.
+    static String requestedSpecial(String question) {
+        String q = compact(normalize(question));
+        if (has("일반(?:전형)?만|지역균형(?:전형)?(?:은|을)?(?:제외|빼|말고|없이|미포함|포함하지)", q))
+            return "exclude";
+        if (has("지역균형(?:전형)?(?:도|까지|포함|과일반)|일반(?:전형)?(?:과|이랑|및)지역균형", q))
+            return "balanced";
+        if (q.contains("지역균형")) return "balanceOnly";
+        if (!has(SPECIAL, q)) return null;
+        if (has("(?:" + SPECIAL + ").{0,6}(?:제외|빼고|말고|미포함|포함하지)", q)) return "exclude";
+        return has("(?:" + SPECIAL + ").{0,8}포함", q) ? "all" : "exclude";
     }
 
     public AiQuestion.Filters resolve(Explicit explicit, JsonNode model, String question, int limit) {

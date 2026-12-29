@@ -36,11 +36,18 @@ final class GradeComparisonSelection {
             "종교", "코람데오인재", "특수창의융합인재"
     );
 
-    static boolean isRestricted(String selectionName) {
-        String normalized = Normalizer.normalize(selectionName, Normalizer.Form.NFKC);
-        String name = SEPARATORS.matcher(normalized).replaceAll("");
+    // An exact label is intentional. A mixed eligibility track such as 지역균형(농어촌)
+    // must never get in just because part of its name matches.
+    private static final Pattern BALANCE = Pattern.compile(
+            "(?:학생부교과(?:전형)?)?지역균형(?:전형)?(?:학교장추천(?:전형)?)?");
+
+    static boolean includes(String selectionName, String special) {
+        if ("all".equals(special)) return true;
+        String name = SEPARATORS.matcher(Normalizer.normalize(selectionName, Normalizer.Form.NFKC)).replaceAll("");
+        if ("balanceOnly".equals(special)) return BALANCE.matcher(name).matches();
+        if ("balanced".equals(special) && BALANCE.matcher(name).matches()) return true;
         // Self-nomination does not require a third-party recommendation.
-        return name.replace("자기추천", "").contains("추천")
-                || RESTRICTED.stream().anyMatch(name::contains);
+        return !name.replace("자기추천", "").contains("추천")
+                && RESTRICTED.stream().noneMatch(name::contains);
     }
 }

@@ -18,9 +18,15 @@ public final class AiQuestion {
     public record Context(@DecimalMin("1") @DecimalMax("9") @Digits(integer=1, fraction=2) BigDecimal grade,
             @Min(2000) @Max(2100) Integer year,
             @Pattern(regexp="student|holistic") String track,
-            @Pattern(regexp="exclude|all") String special,
+            @Pattern(regexp="exclude|all|balanced|balanceOnly") String special,
             @Pattern(regexp="near|all") String scope,
-            @Size(max=60) String region, @Size(max=100) String major, @Size(max=160) String university) {}
+            @Size(max=60) String region, @Size(max=100) String major, @Size(max=160) String university,
+            Boolean comparing) {
+        public Context(BigDecimal grade, Integer year, String track, String special, String scope,
+                       String region, String major, String university) {
+            this(grade, year, track, special, scope, region, major, university, null);
+        }
+    }
 
     public record Filters(BigDecimal grade, Integer year, String track, String special,
                           String scope, String region, String major, String university, List<String> notes, int limit) {}

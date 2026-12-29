@@ -21,7 +21,7 @@ class AiQuestionServiceTest {
                 .ask(new AiQuestion.Request("내신 2.5 항공대 컴공 교과 찾아줘",null));
         assertEquals("한국항공대학교",response.context().university());
         verifyNoInteractions(parser);
-        verify(comparisons).compare(new BigDecimal("2.5"),null,"student","exclude","near",2,
+        verify(comparisons).compare(new BigDecimal("2.5"),null,"student","balanced","near",2,
                 "컴퓨터,소프트웨어,컴퓨팅",null,0,5,"한국항공대학교");
         assertTrue(response.evidencePolicy().contains("Spring Boot 조회 결과"));
     }
