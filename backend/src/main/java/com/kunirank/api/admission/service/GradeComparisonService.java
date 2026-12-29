@@ -8,6 +8,7 @@ import com.kunirank.api.university.entity.University;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,15 +31,8 @@ public class GradeComparisonService {
             "서울", "경기", "인천", "부산", "대구", "광주", "대전", "울산", "세종",
             "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"
     );
-    private static final Map<String, List<String>> REGION_TOKENS = Map.ofEntries(
-            Map.entry("광주", List.of("광주", "전남광주")),
-            Map.entry("충북", List.of("충청북", "충북")),
-            Map.entry("충남", List.of("충청남", "충남")),
-            Map.entry("전북", List.of("전북", "전라북")),
-            Map.entry("전남", List.of("전남", "전라남")),
-            Map.entry("경북", List.of("경상북", "경북")),
-            Map.entry("경남", List.of("경상남", "경남"))
-    );
+    private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
+    private static final Set<String> MEDICINE = Set.of("의예", "의예과", "의학과", "의학부");
 
     private final ComparisonMetricRepository comparisonMetrics;
 
@@ -69,10 +63,11 @@ public class GradeComparisonService {
         if (!VALID_REGIONS.containsAll(regions))
             throw new org.springframework.web.server.ResponseStatusException(
                     org.springframework.http.HttpStatus.BAD_REQUEST, "지역 조건을 확인해 주세요.");
-        List<String> universities = csv(rawUniversity, 10, 160);
+        List<String> universities = csv(rawUniversity, 10, 160).stream()
+                .map(name -> name.replace(" ", "").toLowerCase(Locale.ROOT)).distinct().toList();
         List<String> terms = rawQuery == null ? List.of()
                 : Arrays.stream(rawQuery.strip().split(","))
-                    .map(String::strip).filter(t -> !t.isEmpty()).limit(5).toList();
+                    .map(GradeComparisonService::compactMajor).filter(t -> !t.isEmpty()).limit(5).toList();
 
         List<Integer> years = comparisonMetrics.availableYears();
         Integer selectedYear = requestedYear != null && years.contains(requestedYear)
@@ -85,17 +80,19 @@ public class GradeComparisonService {
         // A single result may have both 50% and 70% cut metrics.
         // Source priority must be evaluated BEFORE the near-range filter.
         Map<String, Boolean> restrictedSelections = new HashMap<>();
+        Map<Long, Boolean> regionMatches = new HashMap<>();
+        Map<String, Boolean> majorMatches = new HashMap<>();
         Map<Long, RawResult> rawResults = new LinkedHashMap<>();
-        for (AdmissionMetric metric : comparisonMetrics.findComparisonMetrics(selectedYear, category)) {
+        // Restrict the fetch by school before materializing entities. Never bind an empty IN list.
+        for (AdmissionMetric metric : comparisonMetrics.findComparisonMetrics(selectedYear, category,
+                universities.isEmpty(), universities.isEmpty() ? List.of("") : universities)) {
             AdmissionResult result = metric.getResult();
             if ("exclude".equals(special) && restrictedSelections.computeIfAbsent(
                     result.getSelectionName(), GradeComparisonSelection::isRestricted)) continue;
-            if (!terms.isEmpty() && terms.stream().noneMatch(term ->
-                    result.getUnit().getName().toLowerCase(Locale.ROOT)
-                            .contains(term.toLowerCase(Locale.ROOT)))) continue;
-            if (!regions.isEmpty() && regions.stream().noneMatch(r -> matchesRegion(result.getUniversity(), r))) continue;
-            if (!universities.isEmpty() && universities.stream().noneMatch(name ->
-                    result.getUniversity().getName().replace(" ", "").equalsIgnoreCase(name.replace(" ", "")))) continue;
+            if (!regions.isEmpty() && !regionMatches.computeIfAbsent(result.getUniversity().getId(),
+                    id -> regions.contains(regionOf(result.getUniversity())))) continue;
+            if (!terms.isEmpty() && !majorMatches.computeIfAbsent(result.getUnit().getName(),
+                    name -> matchesMajor(name, terms))) continue;
 
             RawResult row = rawResults.computeIfAbsent(result.getId(), id -> new RawResult(result));
             if ("STUDENT_GRADE_70_CUT".equals(metric.getMetricCode())) {
@@ -189,11 +186,47 @@ public class GradeComparisonService {
         return values;
     }
 
-    private static boolean matchesRegion(University university, String region) {
-        String actual = String.valueOf(university.getRegion()) + " " +
-                String.valueOf(university.getAddress());
-        return REGION_TOKENS.getOrDefault(region, List.of(region)).stream()
-                .anyMatch(actual::contains);
+    private static String compactMajor(String text) {
+        return SPACES.matcher(text).replaceAll("").toLowerCase(Locale.ROOT);
+    }
+
+    private static boolean matchesMajor(String name, List<String> terms) {
+        String unit = compactMajor(name);
+        for (String term : terms) {
+            // 의예/의학과 also occur inside 수의예, 치의학과, 한의학과 and 스포츠의학과.
+            for (int pos = unit.indexOf(term); pos >= 0; pos = unit.indexOf(term, pos + 1)) {
+                if (!MEDICINE.contains(term) || pos == 0 || !Character.isLetter(unit.charAt(pos - 1))
+                        || unit.startsWith("의과대학", pos - 4)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static String regionOf(University university) {
+        String region = province(Objects.toString(university.getRegion(), "").strip());
+        if (!region.isEmpty()) return region;
+        // A street name or a lower-level city (경기도 광주시) is not the province.
+        String address = Objects.toString(university.getAddress(), "").strip()
+                .replaceFirst("^[\\[(]?\\d{5}[\\])]?\\s*", "");
+        if (address.startsWith("전남광주")) {
+            String[] parts = address.split("\\s+");
+            if (parts.length < 2) return "";
+            if (parts[1].endsWith("시") || parts[1].endsWith("군")) return "전남";
+            if (parts[1].endsWith("구")) return "광주";
+            return "";
+        }
+        return province(address);
+    }
+
+    private static String province(String text) {
+        if (text.startsWith("전남광주")) return "";
+        if (text.startsWith("충청북")) return "충북";
+        if (text.startsWith("충청남")) return "충남";
+        if (text.startsWith("전라북")) return "전북";
+        if (text.startsWith("전라남")) return "전남";
+        if (text.startsWith("경상북")) return "경북";
+        if (text.startsWith("경상남")) return "경남";
+        return VALID_REGIONS.stream().filter(text::startsWith).findFirst().orElse("");
     }
 
     private static boolean protectedMajor(AdmissionResult r) {

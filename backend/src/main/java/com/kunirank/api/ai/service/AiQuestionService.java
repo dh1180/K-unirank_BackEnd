@@ -37,21 +37,19 @@ public class AiQuestionService {
         }
         try {
             AiQuestion.Filters filters=conversation.resolve(request);
-            boolean document=conversation.documents(request.question());
-            // Known aliases and follow-ups are deterministic. The model only assists an unfamiliar first-turn major.
-            if (!document && request.context()==null && filters.grade()!=null && filters.major()==null && filters.university()==null
-                    && !ExplicitQuestionPolicy.gradeOnly(request.question()))
+            if (conversation.documents(request.question())) return guides.answer(filters,request.question());
+            if (conversation.needsMajorParsing(request, filters))
                 filters=parser.extract(request.question(),filters.limit());
-            if(document) return guides.answer(filters,request.question());
-            var admissions=lookup(filters,filters.university());
             boolean comparing=filters.university()!=null && filters.university().contains(",")
                     && request.question().matches("(?is).*(비교|차이|vs|어디가).*")
                     && !request.question().matches("(?s).*내\\s*(?:등급|점수|내신)(?:과|와|이랑|으로)\\s*비교.*");
+            String[] names = comparing ? filters.university().split(",") : new String[0];
+            if (names.length > 4)
+                throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,"대학 비교는 한 번에 4개까지 가능합니다. 비교할 대학을 지정해 주세요.");
+            var admissions=lookup(filters,filters.university());
             var schools=new ArrayList<AiQuestion.School>();
             var explanations=new ArrayList<AiQuestion.Evidence>();
             if(comparing) {
-                String[] names=filters.university().split(",");
-                if(names.length>4) throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,"대학 비교는 한 번에 4개까지 가능합니다. 비교할 대학을 지정해 주세요.");
                 // Keep a single admission year across schools; no silent per-school year substitutions.
                 var aligned=new AiQuestion.Filters(filters.grade(),admissions.selectedYear(),filters.track(),filters.special(),
                         filters.scope(),filters.region(),filters.major(),filters.university(),filters.notes(),filters.limit());
