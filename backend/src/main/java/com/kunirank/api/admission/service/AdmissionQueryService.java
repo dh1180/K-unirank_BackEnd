@@ -104,11 +104,12 @@ public class AdmissionQueryService {
                         "selectionName", "unit.name", "id")
         ));
         List<AdmissionResult> content = selected.getContent();
+        Map<Long, Long> prior = PreviousAdmission.pairs(results, content);
         Map<Long, List<AdmissionMetricResponse>> byResult = Collections.emptyMap();
         if (!content.isEmpty()) {
-            byResult = metrics.findByResultIdInOrderByResultIdAscMetricCodeAsc(
-                    content.stream().map(AdmissionResult::getId).toList()
-            ).stream()
+            Set<Long> ids = content.stream().map(AdmissionResult::getId).collect(Collectors.toSet());
+            ids.addAll(prior.values());
+            byResult = metrics.findByResultIdInOrderByResultIdAscMetricCodeAsc(List.copyOf(ids)).stream()
               .filter(m -> AdmissionMetricQuality.isRank(m.getMetricCode()) || AdmissionMetricQuality.valid(m))
               .collect(Collectors.groupingBy(
                       metric -> metric.getResult().getId(),
@@ -118,7 +119,8 @@ public class AdmissionQueryService {
         Map<Long, List<AdmissionMetricResponse>> grouped = byResult;
         List<AdmissionResultResponse> items = content.stream()
                 .map(r -> AdmissionResultResponse.from(r,
-                        grouped.getOrDefault(r.getId(), List.of())))
+                        PreviousAdmission.compare(grouped.getOrDefault(r.getId(), List.of()),
+                                grouped.getOrDefault(prior.getOrDefault(r.getId(), -1L), List.of()))))
                 .map(published::correct)
                 .toList();
         return new AdmissionPageResponse(year, items, page, size, selected.getTotalElements(),
