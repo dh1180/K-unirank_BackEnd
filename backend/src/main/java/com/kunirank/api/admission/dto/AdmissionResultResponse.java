@@ -27,7 +27,7 @@ public record AdmissionResultResponse(
     public static AdmissionResultResponse from(AdmissionResult result, List<AdmissionMetricResponse> metrics) {
         String sourceType = result.getSource().getSourceType();
         String sourceUrl = result.getSource().getSourceUrl();
-        if (!"UNIVERSITY".equals(sourceType)) {
+        if (result.getAdmissionYear() == 2026 && !"UNIVERSITY".equals(sourceType)) {
             var official = AdmissionCriteriaCatalog.findByUniversityId(result.getUniversity().getId())
                     .or(() -> AdmissionCriteriaCatalog.findByUniversityName(result.getUniversity().getName()));
             if (official.isPresent()) {
@@ -43,7 +43,7 @@ public record AdmissionResultResponse(
         }
         Integer quota = result.getRecruitmentCount();
         BigDecimal comp = result.getCompetitionRate();
-        if (!"UNIVERSITY".equals(result.getSource().getSourceType()) && (quota == null || comp == null)) {
+        if (result.getAdmissionYear() == 2026 && !"UNIVERSITY".equals(result.getSource().getSourceType()) && (quota == null || comp == null)) {
             var ratio = OfficialRatioCatalog.find(
                     result.getAdmissionYear(),
                     result.getUniversity().getId(),

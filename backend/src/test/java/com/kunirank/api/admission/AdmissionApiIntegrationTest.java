@@ -329,4 +329,61 @@ class AdmissionApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalCount").value(0));
     }
+
+    private AdmissionResult historical(AdmissionSource previous, RecruitmentUnit unit, String name, String value) {
+        var old = results.save(new AdmissionResult(previous, university, unit, 2025, "SUSI", "학생부교과", name));
+        metrics.save(new AdmissionMetric(old, "STUDENT_GRADE_70_CUT", new BigDecimal(value), "등급"));
+        return old;
+    }
+
+    @Test void comparesOnlyTheSameUnitTrackYearGroupAndMetric() throws Exception {
+        var current = add("경영학과", "학생부교과", "지역균형전형", "1.71", "1.80");
+        var previous = sources.save(new AdmissionSource(university, 2025, "ADIGA", "https://example.com/2025"));
+        var old = historical(previous, current.getUnit(), "학생부교과(지역 균형전형)", "1.82");
+        historical(previous, current.getUnit(), "농어촌학생", "3.25");
+        historical(previous, units.save(new RecruitmentUnit(university, "경영학과", "다른 캠퍼스", true)),
+                "지역균형전형", "3.40");
+        var differentGroup = historical(previous, current.getUnit(), "지역균형전형", "2.50");
+        jdbc.update("update admission_results set recruitment_group='야간' where result_id=?", differentGroup.getId());
+
+        for (String url : java.util.List.of("/api/v1/admissions/results",
+                "/api/v1/admissions/universities/" + university.getId(),
+                "/api/v1/admissions/units/" + current.getUnit().getId())) {
+            mvc.perform(get(url).param("year", "2026").param("size", "1"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalCount").value(1))
+                    .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist())
+                    .andExpect(jsonPath("$.items[0].metrics[1].value").value(1.80))
+                    .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.82));
+        }
+        mvc.perform(get("/api/v1/admissions/results").param("year", "2025").param("q", "지역 균형전형 학생부교과("))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].id").value(old.getId()))
+                .andExpect(jsonPath("$.items[0].sourceUrl").value("https://example.com/2025"))
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist());
+        historical(previous, current.getUnit(), "지역균형전형", "1.92");
+        mvc.perform(get("/api/v1/admissions/results").param("size", "1"))
+                .andExpect(jsonPath("$.selectedYear").value(2026))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").doesNotExist());
+    }
+
+    @Test void doesNotMixScalesOrCompareQuarantinedGrades() throws Exception {
+        var current = add("경영학부", "학생부교과", "일반", "2.50", "2.75");
+        var previous = sources.save(new AdmissionSource(university, 2025, "ADIGA", "https://example.com/2025"));
+        var old = historical(previous, current.getUnit(), "일반", "1.00");
+        metrics.save(new AdmissionMetric(old, "STUDENT_GRADE_50_CUT", BigDecimal.ONE, "등급"));
+        mvc.perform(get("/api/v1/admissions/results").param("year", "2026"))
+                .andExpect(jsonPath("$.items[0].metrics[*].previousValue").isEmpty());
+
+        var another = add("미디어학부", "학생부교과", "일반", null, null);
+        var older = historical(previous, another.getUnit(), "일반", "3.15");
+        metrics.save(new AdmissionMetric(another, "COLLEGE_CSAT_MEAN", new BigDecimal("75"), "백분위"));
+        metrics.save(new AdmissionMetric(older, "COLLEGE_CSAT_MEAN", new BigDecimal("3"), "등급"));
+        for (var row : java.util.List.of(another, older)) {
+            metrics.save(new AdmissionMetric(row, "CSAT_CONVERTED_SCORE_70_CUT", new BigDecimal("621"), "점"));
+        }
+        mvc.perform(get("/api/v1/admissions/results").param("year", "2026").param("q", "미디어"))
+                .andExpect(jsonPath("$.items[0].metrics.length()").value(2))
+                .andExpect(jsonPath("$.items[0].metrics[*].previousValue").isEmpty());
+    }
 }
