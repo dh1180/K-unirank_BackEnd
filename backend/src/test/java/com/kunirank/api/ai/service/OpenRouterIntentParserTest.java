@@ -7,6 +7,8 @@ import java.nio.ByteBuffer;
 import java.time.*;
 import java.util.concurrent.Flow;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.web.server.ResponseStatusException;
 import static org.junit.jupiter.api.Assertions.*;
@@ -59,12 +61,13 @@ class OpenRouterIntentParserTest {
         assertEquals("내신 3.2 수도권 컴공 교과 찾아줘", body.path("messages").get(body.path("messages").size() - 1).path("content").asText());
     }
 
-    @Test
-    void approvedSolUsesBoundedPricesLowReasoningAndNoUnsupportedTemperature() throws Exception {
+    @ParameterizedTest
+    @ValueSource(strings = {"openai/gpt-6.2-sol", "openai/gpt-6.1-sol"})
+    void approvedSolUsesBoundedPricesLowReasoningAndNoUnsupportedTemperature(String model) throws Exception {
         reply("""
                 {"grade":3,"year":null,"track":"student","special":"exclude","scope":"near","region":null,"major":"언어재활"}
                 """);
-        var parsed=parser("test", "openai/gpt-6.1-sol", 40).extract("내신 3.0 언어재활 관련 전공 찾아줘",5);
+        var parsed=parser("test", model, 40).extract("내신 3.0 언어재활 관련 전공 찾아줘",5);
         assertEquals("언어재활",parsed.major());
         var request=ArgumentCaptor.forClass(HttpRequest.class);
         verify(http,times(1)).send(request.capture(),org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<String>>any());
@@ -76,7 +79,7 @@ class OpenRouterIntentParserTest {
             public void onComplete() {}
         });
         var body=json.readTree(bytes.toByteArray());
-        assertEquals("openai/gpt-6.1-sol",body.path("model").asText());
+        assertEquals(model,body.path("model").asText());
         assertEquals(2,body.at("/provider/max_price/prompt").asInt());
         assertEquals(10,body.at("/provider/max_price/completion").asInt());
         assertEquals("low",body.at("/reasoning/effort").asText());
@@ -90,7 +93,7 @@ class OpenRouterIntentParserTest {
     @Test
     void failedPaidRequestConsumesBudgetAndNeverRetriesOrSwitchesModels() throws Exception {
         when(http.send(any(),org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<String>>any())).thenThrow(new IOException("offline"));
-        var paid=parser("test","openai/gpt-6.1-sol",1);
+        var paid=parser("test","openai/gpt-6.2-sol",1);
         assertEquals(503,assertThrows(ResponseStatusException.class,()->paid.extract("내신 3.0 언어재활 관련 전공 찾아줘",5)).getStatusCode().value());
         assertEquals(429,assertThrows(ResponseStatusException.class,()->paid.extract("내신 3.0 언어재활 관련 전공 찾아줘",5)).getStatusCode().value());
         verify(http,times(1)).send(any(),org.mockito.ArgumentMatchers.<HttpResponse.BodyHandler<String>>any());
@@ -102,6 +105,8 @@ class OpenRouterIntentParserTest {
                 () -> parser("", "openrouter/free", 40).extract("내신 3.0 컴공 찾아줘", 5)).getStatusCode().value());
         assertEquals(503, assertThrows(ResponseStatusException.class,
                 () -> parser("test", "paid/model", 40).extract("내신 3.0 컴공 찾아줘", 5)).getStatusCode().value());
+        assertEquals(503, assertThrows(ResponseStatusException.class,
+                () -> parser("test", "~openai/gpt-sol-latest", 40).extract("내신 3.0 컴공 찾아줘", 5)).getStatusCode().value());
         assertEquals(422, assertThrows(ResponseStatusException.class,
                 () -> parser("test", "openrouter/free", 40).extract("정시 백분위 88 컴공 찾아줘", 5)).getStatusCode().value());
         verifyNoInteractions(http);
