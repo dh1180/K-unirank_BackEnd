@@ -330,6 +330,23 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.totalCount").value(0));
     }
 
+    @Test
+    void publishedRowsReachSearchSchoolAndUnitWithIdenticalFilters() throws Exception {
+        jdbc.update("insert into universities (university_id,name,is_active,created_at,updated_at) " +
+                "values (30, '경북과학대학교', true, current_timestamp, current_timestamp)");
+        mvc.perform(get("/api/v1/admissions/results").param("q","경북과학대 간호학과").param("kind","college"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.selectedYear").value(2026))
+                .andExpect(jsonPath("$.totalCount").value(7));
+        mvc.perform(get("/api/v1/admissions/universities/30").param("year","2026").param("metrics","all")
+                        .param("size","20").param("page","2"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(53))
+                .andExpect(jsonPath("$.items.length()").value(13)).andExpect(jsonPath("$.hasNext").value(false));
+        mvc.perform(get("/api/v1/admissions/units/2026003001").param("year","2026"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(7));
+        mvc.perform(get("/api/v1/admissions/units/2026003001").param("year","2025"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(0));
+    }
+
     private AdmissionResult historical(AdmissionSource previous, RecruitmentUnit unit, String name, String value) {
         var old = results.save(new AdmissionResult(previous, university, unit, 2025, "SUSI", "학생부교과", name));
         metrics.save(new AdmissionMetric(old, "STUDENT_GRADE_70_CUT", new BigDecimal(value), "등급"));
