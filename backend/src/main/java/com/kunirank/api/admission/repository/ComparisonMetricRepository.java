@@ -20,6 +20,7 @@ public interface ComparisonMetricRepository extends Repository<AdmissionMetric, 
        join fetch r.source s
        where r.admissionYear = :year and r.phase = 'SUSI'
          and r.selectionCategory = :category
+         and (:allUniversities = true or lower(replace(u.name, ' ', '')) in :universityNames)
          and s.sourceType in ('ADIGA', 'UNIVERSITY')
          and u.active = true and unit.active = true
          and m.metricCode in ('STUDENT_GRADE_50_CUT', 'STUDENT_GRADE_70_CUT')
@@ -27,7 +28,9 @@ public interface ComparisonMetricRepository extends Repository<AdmissionMetric, 
        order by r.id asc, m.metricCode asc
        """)
     List<AdmissionMetric> findComparisonMetrics(@Param("year") int year,
-                                                @Param("category") String category);
+                                                @Param("category") String category,
+                                                @Param("allUniversities") boolean allUniversities,
+                                                @Param("universityNames") List<String> universityNames);
 
     @Query("""
        select distinct r.admissionYear from AdmissionMetric m

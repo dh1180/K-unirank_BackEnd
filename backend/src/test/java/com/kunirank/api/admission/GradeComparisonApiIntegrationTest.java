@@ -240,6 +240,67 @@ class GradeComparisonApiIntegrationTest {
     }
 
     @Test
+    void exactUniversityFetchKeepsBothSourcesAndNormalizesSpacingBeforePagination() throws Exception {
+        RecruitmentUnit unit = unit("인공 지능학과");
+        add(unit, adiga, "학생부교과", "일반", "2.2", "2.7");
+        add(unit, universitySource, "학생부교과", "일반", "2.5", "2.8");
+        school = schools.save(new University("새빛대학교 제2캠퍼스", "경기", true));
+        var other = sources.save(new AdmissionSource(school, 2026, "UNIVERSITY", "https://example.org/other"));
+        add(unit("인공지능학과"), other, "학생부교과", "일반", "2.2", "2.7");
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.7")
+                        .param("q", "인공지능").param("university", "새빛 대학교"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].sourceType").value("UNIVERSITY"))
+                .andExpect(jsonPath("$.items[0].referenceCut").value(2.8));
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.7")
+                        .param("q", "인공 지능").param("university", "새빛대학교,새빛대학교제2캠퍼스"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(2));
+    }
+
+    @Test
+    void provinceDoesNotMatchAnotherCityOrStreetAndHandlesCombinedRegion() throws Exception {
+        ReflectionTestUtils.setField(school, "region", "경기도");
+        ReflectionTestUtils.setField(school, "address", "경기도 광주시 서울로 1");
+        schools.save(school);
+        add(unit("국어교육과"), adiga, "학생부교과", "일반", "2.0", "2.3");
+        school = schools.save(new University("빛고을대학교", "전남광주특별광역시", true));
+        ReflectionTestUtils.setField(school, "address", "[12345] 전남광주특별광역시 북구 대학로 1");
+        schools.save(school);
+        var city = sources.save(new AdmissionSource(school, 2026, "UNIVERSITY", "https://example.org/city"));
+        add(unit("국어교육과"), city, "학생부교과", "일반", "2.0", "2.3");
+        school = schools.save(new University("남도대학교", "전남광주특별광역시", true));
+        ReflectionTestUtils.setField(school, "address", "전남광주특별광역시 나주시 대학로 1");
+        schools.save(school);
+        var county = sources.save(new AdmissionSource(school, 2026, "UNIVERSITY", "https://example.org/county"));
+        add(unit("국어교육과"), county, "학생부교과", "일반", "2.0", "2.3");
+
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.3").param("region", "광주"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].universityName").value("빛고을대학교"));
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.3").param("region", "전남"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].universityName").value("남도대학교"));
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "2.3").param("region", "서울"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(0));
+    }
+
+    @Test
+    void medicineDoesNotIncludeOtherProfessionsOrSportsMedicine() throws Exception {
+        for (String name : new String[] {"의예과", "의과대학 의학과", "의학부", "수의예과", "치의예과",
+                "한의예과", "한의학과", "스포츠의학과"}) {
+            add(unit(name), adiga, "학생부교과", "일반", "1.2", "1.4");
+        }
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "1.4").param("q", "의예,의학과,의학부"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(3));
+        mvc.perform(get("/api/v1/admissions/compare").param("grade", "1.4").param("q", "수의예,수의학"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].recruitmentUnitName").value("수의예과"));
+    }
+
+    @Test
     void validatesGradeAndPagination() throws Exception {
         mvc.perform(get("/api/v1/admissions/compare").param("grade", "9.2"))
                 .andExpect(status().isBadRequest());

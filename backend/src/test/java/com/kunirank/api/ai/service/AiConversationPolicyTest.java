@@ -60,9 +60,80 @@ class AiConversationPolicyTest {
         var next=ask("새로 검색 가천대 간호학과 입결",AiConversationPolicy.context(first));
         assertNull(next.grade()); assertEquals("가천대학교",next.university()); assertFalse(next.major().contains("컴퓨터"));
     }
+
+    @Test void relativeExclusionsOnlyNarrowThePreviousRegion() {
+        var context = AiConversationPolicy.context(ask("내신 2.8 수도권 간호학과 학종",null));
+        var narrowed = ask("서울 빼고", context);
+        assertEquals("경기,인천", narrowed.region());
+        assertEquals(context.major(), narrowed.major());
+        assertEquals("holistic", narrowed.track());
+        var one = ask("경기도 제외", AiConversationPolicy.context(narrowed));
+        assertEquals("인천", one.region());
+        assertEquals(422, assertThrows(ResponseStatusException.class,
+                () -> ask("인천 제외", AiConversationPolicy.context(one))).getStatusCode().value());
+        assertEquals("부산", ask("서울 말고 부산", context).region());
+        assertNull(ask("지역 상관없이", context).region());
+    }
+
+    @Test void nationwideExclusionsAreNeverDiscarded() {
+        var context = AiConversationPolicy.context(ask("서울 컴공 입결",null));
+        for (String q : new String[]{"전국 서울 제외", "전체 지역 서울 빼고", "모든지역 서울 제외"}) {
+            var selected = ask(q,context);
+            assertNotNull(selected.region(),q);
+            assertEquals(16,selected.region().split(",").length,q);
+            assertFalse(selected.region().contains("서울"),q);
+        }
+        assertEquals(16,ask("전국 서울 제외 간호학과 입결", null).region().split(",").length);
+        assertNull(ask("전국",context).region());
+    }
+
+    @Test void explicitCorrectionsReplaceOneKnownConditionAtATime() {
+        var context = AiConversationPolicy.context(ask("2025 가천대 내신 2.8 컴공 학종",null));
+        var next = ask("가천대 말고 항공대로",context);
+        assertEquals("한국항공대학교", next.university());
+        assertEquals(context.major(),next.major());
+        assertEquals("holistic", next.track());
+        assertEquals(2026,ask("2025 말고 2026",context).year());
+        assertNull(ask("2025 말고 최신으로",context).year());
+        assertEquals(new BigDecimal("3.1"),ask("2.8이 아니라 3.1",context).grade());
+        assertThrows(ResponseStatusException.class, () -> ask("가천대 말고",context));
+        assertThrows(ResponseStatusException.class, () -> ask("항공대 말고 서울대",context));
+        assertThrows(ResponseStatusException.class, () -> ask("항공대 대신 서울대",context));
+        assertThrows(ResponseStatusException.class, () -> ask("가천대 말고 간호학과",context));
+        assertThrows(ResponseStatusException.class, () -> ask("2025 말고 2026 2027",context));
+    }
+
+    @Test void shortCommandsResetOnlyTheRequestedFilter() {
+        var context = AiConversationPolicy.context(ask("내신 3.1 항공대 컴공 2026 학종 특별전형 포함 전체등급",null));
+        assertEquals("all",context.scope());
+        assertEquals("near",ask("내 등급 근처만",context).scope());
+        assertEquals("all",ask("교과로",context).scope());
+        assertEquals("exclude",ask("일반전형만",context).special());
+        assertNull(ask("등급없이",context).grade());
+        assertNull(ask("전체학과",context).major());
+        assertNull(ask("대학 상관없이",context).university());
+        assertNull(ask("최신으로",context).year());
+        assertEquals(2025,ask("2025 최신 자료",context).year());
+        var fresh = ask("새로검색 간호학과",context);
+        assertNull(fresh.university());
+        assertNull(fresh.grade());
+        assertNull(fresh.year());
+        assertEquals("student",fresh.track());
+        assertEquals("간호",fresh.major());
+    }
     @Test void gradeAmbiguityAndUnsupportedConditionsStillFailClosed() {
         for(String q:new String[]{"항공대 내신 2.8 3.5등급", "항공대 5등급제 2등급", "항공대 정시 백분위 95", "국립대만 내신 2.8"})
             assertThrows(ResponseStatusException.class,()->ask(q,null),q);
+    }
+    @Test void compactQueriesDoNotConfuseDepartmentsRegionsOrCutPercentages() {
+        assertEquals("국어국문학",ask("서울대국어국문학과",null).major());
+        assertEquals("기계",ask("컴퓨터공학과 말고 기계공학과 보여줘",null).major());
+        assertEquals("연세대학교,고려대학교",ask("연대랑고대 경영 비교",null).university());
+        assertEquals("서울",ask("서울 대학교 중에서 간호학과",null).region());
+        assertEquals("서울,대전",ask("서울 대전 간호",null).region());
+        assertEquals(new BigDecimal("3.2"),ask("수시 3.2 2026 70%컷 컴공",null).grade());
+        assertNull(ask("수시 26년도 간호 70%컷",null).grade());
+        assertThrows(ResponseStatusException.class, () -> ask("５등급제 내신 ２．２ 서울 간호학과",null));
     }
     @Test void forgedContextIsRejectedBeforeDatabaseAccess() {
         var context=new AiQuestion.Context(new BigDecimal("10"),2026,"student","exclude","near","서울",null,null);
