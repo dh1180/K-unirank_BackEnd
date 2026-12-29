@@ -1,0 +1,5 @@
+uid	school	unit	campus	phase	track	name	group	quota	ratio	applicants	type	url	locator	metrics	units
+990001	검증가상대학교	경영 학과	서부캠퍼스	SUSI	학생부교과	지역균형		10	3.5	35	ADIGA	https://www.adiga.kr/fixture/2025	2025학년도 테스트 1쪽	{"STUDENT_GRADE_70_CUT":2.33,"CONVERTED_SCORE_70_CUT":923.5}	{"STUDENT_GRADE_70_CUT":"등급","CONVERTED_SCORE_70_CUT":"점"}
+990001	검증가상대학교	경영학과	동부캠퍼스	SUSI	학생부교과	지역균형		8			ADIGA	https://www.adiga.kr/fixture/2025	2025학년도 테스트 1쪽	{"STUDENT_GRADE_70_CUT":2.05}	{"STUDENT_GRADE_70_CUT":"등급"}
+990001	검증가상대학교	간호학과		JEONGSI	수능		가군				UNIVERSITY	https://sample.ac.kr/fixture/2025	평가자료 2쪽	{"CSAT_PERCENTILE_MEAN_70_CUT":95.3}	{"CSAT_PERCENTILE_MEAN_70_CUT":"백분위"}
+990002	검증가상전문대학	안전학과		SUSI	학생부교과						PROCOLLEGE	https://www.procollege.kr/fixture/2025	전문대 가상 수시	{"COLLEGE_STUDENT_AVERAGE":3.4}	{"COLLEGE_STUDENT_AVERAGE":"등급"}
