@@ -1,0 +1,28 @@
+name: Deploy to Gabia Cloud
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-gabia-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger remote deploy (api) on Gabia VM
+        env:
+          GABIA_SSH_KEY: ${{ secrets.GABIA_SSH_KEY }}
+          GABIA_HOST: ${{ secrets.GABIA_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$GABIA_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new -o BatchMode=yes "ubuntu@${GABIA_HOST}" api
