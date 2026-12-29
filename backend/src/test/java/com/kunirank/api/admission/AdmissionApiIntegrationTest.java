@@ -424,10 +424,22 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.totalCount").value(3))
                 .andExpect(jsonPath("$.items[0].recruitmentUnitId").value(fresh.getUnit().getId()));
         mvc.perform(get("/api/v1/admissions/universities/285").param("year","2025")
-                        .param("q","경영학부(경영학)").param("track","student"))
+                        .param("q","경영학부(경영학전공)").param("track","student"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].recruitmentCount").value(46))
                 .andExpect(jsonPath("$.items[0].metrics[3].value").value(1.80));
+        add("경영회계계열","학생부교과","지역균형전형","1.84","1.89");
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026").param("q","경희 경영회계계열"))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").doesNotExist());
+        var cau=schools.findById(285L).orElseThrow();
+        var cauSource=sources.save(new AdmissionSource(cau,2026,"UNIVERSITY","https://admission.cau.ac.kr/"));
+        var business=units.save(new RecruitmentUnit(cau,"경영학부(경영학전공)","",true));
+        var result=results.save(new AdmissionResult(cauSource,cau,business,2026,"SUSI","학생부교과","지역균형전형"));
+        metrics.save(new AdmissionMetric(result,"STUDENT_GRADE_50_CUT",new BigDecimal("1.74"),"등급"));
+        metrics.save(new AdmissionMetric(result,"STUDENT_GRADE_70_CUT",new BigDecimal("1.75"),"등급"));
+        mvc.perform(get("/api/v1/admissions/results").param("year","2026").param("q","중앙 경영학부"))
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(1.71))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.80));
         var response=mvc.perform(get("/api/v1/admissions/results").param("year","2025")
                         .param("kind","college").param("q","가톨릭상지대 유아교육과 일반전형 수시1차"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalCount").value(1))
