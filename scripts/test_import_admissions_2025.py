@@ -65,6 +65,18 @@ class ImportTests(unittest.TestCase):
                     self.assertIn("b.tsv:2", result.stderr)
                     self.assertEqual(result.stdout, "")
 
+    def test_jeonju_official_host_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.tsv"
+            for host, valid in (("portal.jnue.kr", True), ("portal.jnue.kr.invalid", False),
+                                ("other.jnue.kr", False), ("portal.jnue.kr@other.kr", False)):
+                with self.subTest(host=host):
+                    path.write_text(SAMPLE.replace("sample.ac.kr", host), encoding="utf-8")
+                    result = run(tmp)
+                    self.assertEqual(result.returncode == 0, valid, result.stderr)
+                    if not valid:
+                        self.assertEqual(result.stdout, "")
+
     def test_copy_text_escapes_backslashes_and_preserves_blank_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
             sample = SAMPLE.replace("안전학과", r"테스트'\N\.")
