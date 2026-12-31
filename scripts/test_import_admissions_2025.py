@@ -65,11 +65,13 @@ class ImportTests(unittest.TestCase):
                     self.assertIn("b.tsv:2", result.stderr)
                     self.assertEqual(result.stdout, "")
 
-    def test_jeonju_official_host_only(self):
+    def test_university_host_exceptions_are_exact(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "sample.tsv"
             for host, valid in (("portal.jnue.kr", True), ("portal.jnue.kr.invalid", False),
-                                ("other.jnue.kr", False), ("portal.jnue.kr@other.kr", False)):
+                                ("other.jnue.kr", False), ("portal.jnue.kr@other.kr", False),
+                                ("admissions.handong.edu", True), ("admissions.handong.edu.invalid", False),
+                                ("other.handong.edu", False), ("admissions.handong.edu@other.edu", False)):
                 with self.subTest(host=host):
                     path.write_text(SAMPLE.replace("sample.ac.kr", host), encoding="utf-8")
                     result = run(tmp)

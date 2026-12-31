@@ -1,0 +1,4 @@
+uid	school	unit	campus	phase	track	name	group	quota	ratio	applicants	type	url	locator	metrics	units
+253	유원대학교	간호학과		JEONGSI	수능		가군	26	3.3		ADIGA	https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000154	2025학년도 정시 con_42 표2 8행 / 최종등록자 / 100점 환산과 동일한 백분위 1회 수록	{"CSAT_PERCENTILE_MEAN_70_CUT":63.5}	{"CSAT_PERCENTILE_MEAN_70_CUT":"백분위"}
+253	유원대학교	치위생학과		JEONGSI	수능		가군	19	2		ADIGA	https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000154	2025학년도 정시 con_42 표2 9행 / 최종등록자 / 100점 환산과 동일한 백분위 1회 수록	{"CSAT_PERCENTILE_MEAN_70_CUT":65}	{"CSAT_PERCENTILE_MEAN_70_CUT":"백분위"}
+253	유원대학교	물리치료학과		JEONGSI	수능		가군	4	5		ADIGA	https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000154	2025학년도 정시 con_42 표2 10행 / 최종등록자 / 100점 환산과 동일한 백분위 1회 수록	{"CSAT_PERCENTILE_MEAN_70_CUT":72.8}	{"CSAT_PERCENTILE_MEAN_70_CUT":"백분위"}
