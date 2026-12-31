@@ -71,7 +71,9 @@ class ImportTests(unittest.TestCase):
             for host, valid in (("portal.jnue.kr", True), ("portal.jnue.kr.invalid", False),
                                 ("other.jnue.kr", False), ("portal.jnue.kr@other.kr", False),
                                 ("admissions.handong.edu", True), ("admissions.handong.edu.invalid", False),
-                                ("other.handong.edu", False), ("admissions.handong.edu@other.edu", False)):
+                                ("other.handong.edu", False), ("admissions.handong.edu@other.edu", False),
+                                ("ipsi.dongguk.edu", True), ("ipsi.dongguk.edu.invalid", False),
+                                ("other.dongguk.edu", False), ("ipsi.dongguk.edu@other.edu", False)):
                 with self.subTest(host=host):
                     path.write_text(SAMPLE.replace("sample.ac.kr", host), encoding="utf-8")
                     result = run(tmp)
