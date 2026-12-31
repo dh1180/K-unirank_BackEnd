@@ -69,7 +69,7 @@ def source(kind, url):
     require(url.startswith("https://") and link.scheme == "https" and link.netloc.lower() == host and host
             and not re.search(r"[\s\\]", url), "expected an HTTPS source without credentials")
     if kind == "UNIVERSITY":
-        require(host in ("portal.jnue.kr", "admissions.handong.edu") or re.fullmatch(r"(?:[a-z0-9-]+\.)+ac\.kr", host),
+        require(host in ("portal.jnue.kr", "admissions.handong.edu", "ipsi.dongguk.edu") or re.fullmatch(r"(?:[a-z0-9-]+\.)+ac\.kr", host),
                 f"unrecognized university host {host!r}")
     else:
         require(PORTALS.get(kind) == host, f"invalid source type or domain {kind!r} {host!r}")

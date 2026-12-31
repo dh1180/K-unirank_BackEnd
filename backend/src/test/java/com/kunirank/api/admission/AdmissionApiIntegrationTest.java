@@ -421,7 +421,7 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(1.82));
         mvc.perform(get("/api/v1/admissions/units/{id}",fresh.getUnit().getId()).param("year","2025"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalCount").value(3))
+                .andExpect(jsonPath("$.totalCount").value(10)) // 경희대 경영학과 2025학년도 수시 6개, 정시 4개 전형
                 .andExpect(jsonPath("$.items[0].recruitmentUnitId").value(fresh.getUnit().getId()));
         mvc.perform(get("/api/v1/admissions/universities/285").param("year","2025")
                         .param("q","경영학부(경영학전공)").param("track","student"))
