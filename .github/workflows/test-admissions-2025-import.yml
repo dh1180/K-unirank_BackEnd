@@ -43,8 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/test_import_admissions_2025.py
-          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 31160 \
-            --expected-schools 327 --expected-metrics 111353 > "$RUNNER_TEMP/rehearse.sql"
+          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 31288 \
+            --expected-schools 327 --expected-metrics 111547 > "$RUNNER_TEMP/rehearse.sql"
       - name: Check synthetic campus mappings, rollback, identity sequences and replay rejection
         run: |
           set -euo pipefail
@@ -107,8 +107,8 @@ jobs:
           PY
           db -f "$RUNNER_TEMP/rehearse.sql"
           test "$(db -Atc 'SELECT count(*) FROM admission_results')" = 0
-          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 31160 \
-            --expected-schools 327 --expected-metrics 111353 --commit | db
+          python3 "$GENERATOR" --input-dir "$INPUT" --expected-rows 31288 \
+            --expected-schools 327 --expected-metrics 111547 --commit | db
           test "$(db -Atc 'SELECT count(DISTINCT university_id) FROM admission_results WHERE admission_year=2025')" = 327
-          test "$(db -Atc 'SELECT count(*) FROM admission_results WHERE admission_year=2025')" = 31160
-          test "$(db -Atc 'SELECT count(*) FROM admission_metrics')" = 111353
+          test "$(db -Atc 'SELECT count(*) FROM admission_results WHERE admission_year=2025')" = 31288
+          test "$(db -Atc 'SELECT count(*) FROM admission_metrics')" = 111547
