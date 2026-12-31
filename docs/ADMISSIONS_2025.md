@@ -1,14 +1,39 @@
 # 2025학년도 입시 결과
 
-2026년 12월 31일 기준 수시 24,576행, 정시 7,198행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
+2026년 12월 31일 기준 수시 25,314행, 정시 7,577행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
 
 | 구분 | 대학 ID | 입결 | 지표 |
 | --- | ---: | ---: | ---: |
-| 4년제·교대 등 | 201 | 21,618 | 93,422 |
-| 전문대 | 126 | 10,156 | 20,341 |
-| 전체 | 327 | 31,774 | 113,763 |
+| 4년제·교대 등 | 202 | 22,508 | 96,741 |
+| 전문대 | 126 | 10,383 | 20,883 |
+| 전체 | 328 | 32,891 | 117,624 |
 
 ## 12월 31일 수집 현황
+
+### 네 번째 수집
+
+30개 대학 ID에 수시 738행, 정시 379행과 지표 3,861개를 추가했다. 예원예술대 경기드림캠퍼스(ID 238)는 이번에 처음 수록했다. 기존 31,774행 뒤에 `supplement-20261231-d-NNN.tsv` 20개를 붙였다. 다음 수집분은 이 묶음 뒤에 정렬한다. 아래 숫자는 이번 추가분이다.
+
+| 구분 | 입결 | 대학별 추가 건수 |
+| --- | ---: | --- |
+| 수시 학생부종합·교과 등 | 732 | 호서대 126, 국립부경대 97, 국립공주대 84, 청주대 69, 순천향대 61, 제주대 43, 국립목포대 42, 서강대 40, 울산대 31, 중원대 25, 대전대 22, 조선대 21, 삼육대 19, 수원대 19, 인천대 17, 국립목포해양대 16 |
+| 수시 실기 일반 | 6 | 예원예술대 6 |
+| 정시 일반대 | 152 | 고려대 53, 충남대 45, 한국체대 21, 청주대 11, 건국대 글로컬 8, 한신대 7, 국립목포해양대 4, 김천대 3 |
+| 정시 전문대 | 227 | 대림대 53, 재능대 39, 연성대 34, 경인여대 32, 장안대 31, 수원과학대 29, 세경대 9 |
+
+#### 원문 대조와 제외 기준
+
+- 어디가 2026 공시의 2025학년도 결과표는 각 절의 표와 머리글을 포함한 행을 1부터 셌다. 모집 상한, 통합 모집인원, 전형 공통 경쟁률을 학과별 수치로 옮기지 않았다. 50%와 70% 컷 순서가 역전된 등급은 제외하고 독립적으로 확인되는 환산점수만 수록했다.
+- [예원예술대 수시 일반전형](https://admission.yewon.ac.kr/data/upload/20251103131334_35460.pdf#page=1)은 [2025 캠퍼스 변경 안내](https://admission.yewon.ac.kr/main/?menu=298&mode=view&no=49&pno=2)와 대조했다. 학생부 평균은 최초합격자 기준이어서 최종합격자 최저등급만 수록했다. 전북희망캠퍼스 두 학과에는 공개 학생부 점수가 없다. 정원외 통합 성적은 배분하지 않았다.
+- [울산대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000158) 학생부종합은 Ⅱ-2 소제목과 2025학년도 전형별 주요사항을 대조해 잠재역량 15행, 지역인재 16행의 50% 컷만 수록했다. 지역교과는 열 제목과 점수 척도가 서로 맞지 않아 보류했다. [인천대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2025&unvCd=0002660) 환산점수는 가산점이 포함돼 350점을 넘을 수 있다.
+- [한신대 정시요강 19쪽](https://ent.hs.ac.kr/upload_data/mojib/RF%280%29_250731135417.pdf#page=19)과 [입시결과](https://ent.hs.ac.kr/_common/new_download_file.asp?menu=boardfile&file_no=819)를 대조해 학제 개편 전 계열 기준으로 중복을 제거했다. [한국체대 2025 정시요강](https://www.knsu.ac.kr/cms/etcResourceDown.do?key=%24cms%24NIOQygqgTADFCsArArgOwOYGcCWA6ADgCYBmQA&site=%24cms%24JYBwzsQ#page=17) 및 [전년도 결과 59~61쪽](https://ipsi.knsu.ac.kr/cms/etcResourceDown.do?key=%24cms%24NIOQygqgTADFBsArArgOwOYGcCWA6ADgCYBmQA&site=%24cms%24JYBwzsQ#page=59)에서 전형을 구분했다. [청주대](https://ipsi.cju.ac.kr/DATA/download/ipsi/cts792_file_241101.pdf) 생활체육학과는 수능 만점이 달라 등급만 수록했다.
+- [전문대학포털 정시 자료집](https://www.procollege.kr/web/board/26108.do?idx=87533&mode=view)의 11. 전년도 입시결과에서 수도권 PDF 129·195·237·274·292·306쪽, 중부권 116쪽을 대조했다. 경인여대·대림대·연성대의 수능 단위가 맞지 않는 열과 최저·평균 역전값, 0 표기는 제외했다.
+
+#### 보류와 다음 순회
+
+- 미공개 및 자료 없음. 웅지세무대 정시는 수도권 자료집 259쪽에 미공개로 명시됐고 [수시 입학처](https://www.wat.ac.kr/ipsi/early/result/)에서는 2025 결과를 찾지 못했다. 부산예술대·원광보건대·전남도립대는 해당 권역 정시 자료집에서 찾지 못했다. 자료가 없다는 이유만으로 폐교나 미선발로 분류하지 않았다.
+- 재확인. 예원예술대 정시는 [당시 지원현황](https://admission.yewon.ac.kr/data/upload/20250103183856_79142.pdf)과 [결과표](https://admission.yewon.ac.kr/data/upload/20251201173337_90057.pdf)의 일부 경쟁률이 다르고 원문 링크도 불안정하다. [창신대](https://admission.cs.ac.kr/api/attach/view?BOARD_ID=355&FILE_ID=8651&MENU_CD=569&PATH=%2F569#page=1)는 상위 80% 집단 평균을 80% 컷으로 쓰지 않았다. [한신대 수시 6~9쪽](https://ent.hs.ac.kr/_common/new_download_file.asp?menu=boardfile&file_no=812)은 합격자 평균·최저 29행의 대상 구분을 확인할 때까지 보류했다. 위덕대는 환산점수 단위, 초당대는 2024 표기, 제주국제대는 연도와 척도, 루터대는 컷 역전을 재확인한다.
+- 다음 순회는 미등록 대구예술대·영남신학대·ICT폴리텍대의 입학처부터 시작한다. 수시 공백 2곳(농협대·대전가톨릭대), 정시 공백 17곳 중 예원예술대·부산예술대·원광보건대의 당시 모집요강과 결과표를 대조한 뒤 전남대 광주·여수의 누락 전형을 확인한다.
 
 ### 세 번째 수집
 
@@ -94,7 +119,7 @@ scripts/import_admissions_2025.py는 이관용 SQL만 출력한다. DB에 직접
 
 ```bash
 set -o pipefail
-python3 scripts/import_admissions_2025.py --expected-rows 31774 --expected-schools 327 --expected-metrics 113763 | psql -X -v ON_ERROR_STOP=1
+python3 scripts/import_admissions_2025.py --expected-rows 32891 --expected-schools 328 --expected-metrics 117624 | psql -X -v ON_ERROR_STOP=1
 ```
 
 실제 이관 시에만 생성기에 --commit을 추가한다. 이미 2025학년도 자료가 있거나 매칭이 모호하면 중단한다. 배포나 애플리케이션 시작 시 운영 DB에 적재 SQL을 자동으로 실행하지 않는다.
