@@ -457,4 +457,93 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.totalCount").value(1))
                 .andExpect(jsonPath("$.items[0].metrics[0].value").value(1.84));
     }
+
+    @Test void matchesArchiveSafelyAcrossSingleCampusOrphanUnitsAndJeongsiWhileBlockingAmbiguousCampuses() throws Exception {
+        sources.deleteAll();
+        schools.deleteAll();
+        jdbc.update("""
+            insert into universities (university_id,name,university_type,is_active,created_at,updated_at)
+            values (3,'가천대학교','대학',true,now(),now()),
+                   (2,'가야대학교','대학',true,now(),now()),
+                   (14,'강원대학교','대학',true,now(),now()),
+                   (165,'서영대학교','전문대학',true,now(),now())
+            """);
+
+        // 1. 가천대: 2025 has campus='글로벌' & selection='논술 전형'; 2026 has orphan duplicate unit (0 results) + '논술'
+        var gachon = schools.findById(3L).orElseThrow();
+        var gachonSrc = sources.save(new AdmissionSource(gachon, 2026, "UNIVERSITY", "https://admission.gachon.ac.kr/"));
+        units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true)); // empty orphan duplicate
+        var foodUnit = units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true));
+        var gachonEssay = results.save(new AdmissionResult(gachonSrc, gachon, foodUnit, 2026, "SUSI", "논술", "논술"));
+        metrics.save(new AdmissionMetric(gachonEssay, "STUDENT_GRADE_50_CUT", new BigDecimal("4.16"), "등급"));
+        metrics.save(new AdmissionMetric(gachonEssay, "STUDENT_GRADE_70_CUT", new BigDecimal("4.26"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/3").param("year", "2026").param("q", "식품영양"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCount").value(1))
+                .andExpect(jsonPath("$.items[0].metrics[0].code").value("STUDENT_GRADE_50_CUT"))
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist())
+                .andExpect(jsonPath("$.items[0].metrics[1].code").value("STUDENT_GRADE_70_CUT"))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(4.88));
+
+        // 2. 가야대: 수시 일반전형 <-> 일반학생전형, 정시 (일반전형, '') <-> ('', '다군')
+        var kaya = schools.findById(2L).orElseThrow();
+        var kayaSrc = sources.save(new AdmissionSource(kaya, 2026, "UNIVERSITY", "https://ipsi.kaya.ac.kr/"));
+        var nurseUnit = units.save(new RecruitmentUnit(kaya, "간호학과", "", true));
+        var kayaSusi = results.save(new AdmissionResult(kayaSrc, kaya, nurseUnit, 2026, "SUSI", "학생부교과", "일반전형"));
+        metrics.save(new AdmissionMetric(kayaSusi, "STUDENT_GRADE_50_CUT", new BigDecimal("2.75"), "등급"));
+        metrics.save(new AdmissionMetric(kayaSusi, "STUDENT_GRADE_70_CUT", new BigDecimal("3.13"), "등급"));
+        var kayaJeongsi = results.save(new AdmissionResult(kayaSrc, kaya, nurseUnit, 2026, "JEONGSI", "수능", "일반전형"));
+        metrics.save(new AdmissionMetric(kayaJeongsi, "CSAT_KOREAN_PERCENTILE_70_CUT", new BigDecimal("46.0"), "백분위"));
+        metrics.save(new AdmissionMetric(kayaJeongsi, "CSAT_PERCENTILE_MEAN_70_CUT", new BigDecimal("49.0"), "백분위"));
+
+        mvc.perform(get("/api/v1/admissions/universities/2").param("year", "2026").param("phase", "SUSI"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(2.75))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").value(3.5));
+
+        mvc.perform(get("/api/v1/admissions/universities/2").param("year", "2026").param("phase", "JEONGSI"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].code").value("CSAT_KOREAN_PERCENTILE_70_CUT"))
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(37))
+                .andExpect(jsonPath("$.items[0].metrics[1].code").value("CSAT_PERCENTILE_MEAN_70_CUT"))
+                .andExpect(jsonPath("$.items[0].metrics[1].previousValue").doesNotExist());
+
+        // 3. 강원대(혼합 캠퍼스): 삼척 캠퍼스 전용 2025 행은 무표기 2026 행과 절대 매칭 금지
+        var kangwon = schools.findById(14L).orElseThrow();
+        var kwSrc = sources.save(new AdmissionSource(kangwon, 2026, "UNIVERSITY", "https://admission.kangwon.ac.kr/"));
+        var kwGlass = units.save(new RecruitmentUnit(kangwon, "안경광학과", "", true));
+        var kwSusi = results.save(new AdmissionResult(kwSrc, kangwon, kwGlass, 2026, "SUSI", "학생부교과", "일반전형"));
+        metrics.save(new AdmissionMetric(kwSusi, "STUDENT_GRADE_50_CUT", new BigDecimal("5.30"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/14").param("year", "2026").param("q", "안경광학과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist());
+
+        // 4. 서영대 간호학과(광주·파주 양쪽 캠퍼스 존재): 캠퍼스 미표기는 차단, 파주캠퍼스 명시 시 파주(2.0)만 매칭
+        var seoyoung = schools.findById(165L).orElseThrow();
+        var sySrc = sources.save(new AdmissionSource(seoyoung, 2026, "PROCOLLEGE", "https://www.procollege.kr/"));
+        var syNurse = units.save(new RecruitmentUnit(seoyoung, "간호학과", "", true));
+        var syRow = results.save(new AdmissionResult(sySrc, seoyoung, syNurse, 2026, "SUSI", "특별전형", "특성화고"));
+        jdbc.update("update admission_results set recruitment_group='수시1차 · 주간' where result_id=?", syRow.getId());
+        metrics.save(new AdmissionMetric(syRow, "COLLEGE_STUDENT_AVERAGE", new BigDecimal("3.80"), "등급"));
+        var syPaju = results.save(new AdmissionResult(sySrc, seoyoung, syNurse, 2026, "SUSI", "특별전형", "특성화고"));
+        jdbc.update("update admission_results set recruitment_group='수시1차 · 주간 · 파주캠퍼스' where result_id=?", syPaju.getId());
+        metrics.save(new AdmissionMetric(syPaju, "COLLEGE_STUDENT_AVERAGE", new BigDecimal("2.30"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/165").param("year", "2026").param("q", "간호학과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist())
+                .andExpect(jsonPath("$.items[1].metrics[0].previousValue").value(2));
+
+        // 5. 두 활성 모집단위 모두 2026 결과가 존재하면 중복 단위이므로 매칭 차단
+        var foodUnit2 = units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true));
+        var gachonEssay2 = results.save(new AdmissionResult(gachonSrc, gachon, foodUnit2, 2026, "SUSI", "논술", "논술"));
+        metrics.save(new AdmissionMetric(gachonEssay2, "STUDENT_GRADE_70_CUT", new BigDecimal("4.30"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/3").param("year", "2026").param("q", "식품영양"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[*].previousValue").isEmpty())
+                .andExpect(jsonPath("$.items[1].metrics[*].previousValue").isEmpty());
+    }
 }

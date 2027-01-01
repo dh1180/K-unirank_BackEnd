@@ -118,8 +118,8 @@ public class AdmissionQueryService {
                         "selectionName", "unit.name", "id")
         ));
         List<AdmissionResult> content = selected.getContent();
-        Set<Long> uniqueCurrent = new HashSet<>();
-        Map<Long, Long> prior = PreviousAdmission.pairs(results, content, uniqueCurrent);
+        PreviousAdmission.Context comparison = PreviousAdmission.pairs(results, content);
+        Map<Long, Long> prior = comparison.priorPairs();
         Map<Long, List<AdmissionMetricResponse>> byResult = Collections.emptyMap();
         if (!content.isEmpty()) {
             Set<Long> ids = content.stream().map(AdmissionResult::getId).collect(Collectors.toSet());
@@ -138,7 +138,7 @@ public class AdmissionQueryService {
                                 grouped.getOrDefault(prior.getOrDefault(r.getId(), -1L), List.of()))))
                 .map(published::correct)
                 .toList();
-        return new AdmissionPageResponse(year, archive.compare(items, uniqueCurrent), page, size, selected.getTotalElements(),
+        return new AdmissionPageResponse(year, archive.compare(items, comparison), page, size, selected.getTotalElements(),
                 selected.getTotalPages(), selected.hasNext());
     }
 }
