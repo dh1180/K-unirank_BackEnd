@@ -1,12 +1,30 @@
 # 2025학년도 입시 결과
 
-2027년 1월 1일 기준 수시 28,701행, 정시 8,350행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
+2027년 1월 2일 기준 수시 28,909행, 정시 8,354행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
 
 | 구분 | 대학 ID | 입결 | 지표 |
 | --- | ---: | ---: | ---: |
-| 4년제·교대 등 | 204 | 25,230 | 104,893 |
-| 전문대·기능대 | 129 | 11,821 | 23,502 |
-| 전체 | 333 | 37,051 | 128,395 |
+| 4년제·교대 등 | 204 | 25,438 | 105,323 |
+| 전문대·기능대 | 129 | 11,825 | 23,510 |
+| 전체 | 333 | 37,263 | 128,833 |
+
+## 2027년 1월 2일 수집 현황
+
+### 첫 번째 묶음 (`supplement-20270102-a`)
+
+직전 공개 검색 37,051건(수시 28,701 · 정시 8,350)과 학교별 363개 ID의 전체 건수를 대조했다. 변경 전 부산대 315건, 한국공학대 159건, 서울과기대 188건, 대동대 25건이다. 기존 166개 TSV 뒤에 4개 파일을 추가해 212행(수시 208 · 정시 4), 지표 438개를 수록했다.
+
+| 대학 | 수시 | 정시 | 원문과 판독 기준 |
+| --- | ---: | ---: | --- |
+| 부산대 | 165 | 3 | [수시 첨부](https://go.pusan.ac.kr/_common/new_download_file.asp?menu=boardfile&file_no=3989)와 [정시 첨부](https://go.pusan.ac.kr/_common/new_download_file.asp?menu=boardfile&file_no=3990)의 내용이 동일하다. PDF 10~13·17~27쪽에서 교과 23건, 종합 69건, 논술 48건, 실기·실적 25건을 확인했다. 4쪽의 등록인원 기준 올림 규칙을 따르며 표준편차와 공란은 제외했다. 30쪽 표 5-1은 가군 예술대학 3개 전공의 등록자 수능환산 평균(600점 만점)과 국수탐 평균백분위다. 학과별 재게재 표는 중복 수록하지 않았다. |
+| 한국공학대 | 27 | 0 | [수시 결과](https://iphak.tukorea.ac.kr/bbs/filedown.php?bbsid=result&file_seq=1911&save_file_nm=result_20250529140016_9608.pdf#page=2) 2쪽 논술우수자 27행의 모집 290명·지원 2,790명을 합계와 대조했다. 최종등록자 논술 정답평균(400점), 학생부 평균 환산점수(100점)와 등급을 나누고 학부 병합 셀은 전공과 연결했다. |
+| 서울과기대 | 13 | 0 | [통합 결과](https://admission.seoultech.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=22&SITE_NO=2&BBS_SEQ=46&FILE_SEQ=3#page=14) PDF 9~10쪽과 14쪽의 재직자 7건·ST자유전공 논술 1건·실기 5건. 재직자 요약 행의 종합 표기와 달리 두 표의 제목과 [대학의 변경 안내](https://www.seoultech.ac.kr/service/info/news/?bidx=548885&bnum=3596&cate=14&do=commonview&nowpage=23&profboardidx=&searchtext=&searchtype=1)가 모두 학생부교과로 일치한다. 실기는 1단계 합격자와 입학생 내신 평균을 구분했다. |
+| 대동대 | 3 | 1 | [최종 등록자 성적](https://ipsi.daedong.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNzc0MTEsWQ==#page=1) 1쪽 수시 1차 간호학부 농어촌·기초생활수급자·만학도 및 정시 토탈미용과 만학도 등급 평균·최저. 최종등록자 수치이므로 합격자로 표시되는 코드를 피하고 학생부 평균등급·최저등급(`COLLEGE_STUDENT_GUIDE_*`)을 사용했다. [전형계획](https://ipsi.daedong.ac.kr/ipsi/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNDIzNTcsWQ==#page=2)은 학생부 반영 여부 확인에만 썼다. |
+
+- 대동대 간호학부 정시 수능은 [전문대학포털 2026 정시](https://www.procollege.kr/web/board/26108.do?idx=87533&mode=view) 영남권 PDF 155쪽의 백분위 표기와 입학처의 등급 표기가 달라 단위 확인 전까지 보류한다. 수시 1차 간호학부 일반고·특성화고의 기존 모집인원(각 207명)과 원문 전형별 인원(199명·8명), 2차 치위생과 일반고 최저 등급(기존 7.68, 원문 7.67)도 재확인 대상으로 남겼다. 기존 자료는 수정하지 않았다.
+- [웅지세무대 수시](https://wat.ac.kr/ipsi/early/result/)·[정시](https://wat.ac.kr/ipsi/regular/result/)는 2023학년도까지만 확인했다. [대구예술대](https://ipsi.dgau.ac.kr/result)와 [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000087)에 2025 성적표가 없고 영남외국어대는 영남권 정시 PDF 126쪽 전년도 성적이 공란이다. [부산장신대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000222)의 수능 해당 없음과 [아신대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000145)의 결과 미확인을 정시 전체 미선발로 간주하지 않았다.
+- 원광보건대는 통합 전 입학처 접근 제한, [경인교대](https://ipsi.ginue.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN020&mode=view&mgr_seq=135&board_seq=43624)는 배포용 한글 첨부의 전체 표·주석 재확인이 필요하다. 강원관광대 폐교, 농협대 수시 미선발, 한국에너지공대 수시 비공개, 공주교대 특별전형 컷 병합은 별도 상태로 유지한다.
+- 다음 순회는 미수록 정화예술대·영산선학대, 정시 미수록 대신대·위덕대·전주기전대, 이후 교대 특별전형 및 경기대·홍익대의 누락 전형 순으로 진행한다.
 
 ## 2027년 1월 1일 수집 현황
 
@@ -234,7 +252,7 @@ scripts/import_admissions_2025.py는 이관용 SQL만 출력한다. DB에 직접
 
 ```bash
 set -o pipefail
-python3 scripts/import_admissions_2025.py --expected-rows 37051 --expected-schools 333 --expected-metrics 128395 | psql -X -v ON_ERROR_STOP=1
+python3 scripts/import_admissions_2025.py --expected-rows 37263 --expected-schools 333 --expected-metrics 128833 | psql -X -v ON_ERROR_STOP=1
 ```
 
 실제 이관 시에만 생성기에 --commit을 추가한다. 이미 2025학년도 자료가 있거나 매칭이 모호하면 중단한다. 배포나 애플리케이션 시작 시 운영 DB에 적재 SQL을 자동으로 실행하지 않는다.
