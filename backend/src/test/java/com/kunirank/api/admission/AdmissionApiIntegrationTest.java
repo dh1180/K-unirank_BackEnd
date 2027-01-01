@@ -469,10 +469,12 @@ class AdmissionApiIntegrationTest {
                    (165,'서영대학교','전문대학',true,now(),now())
             """);
 
-        // 1. 가천대: 2025 has campus='글로벌' & selection='논술 전형'; 2026 has orphan duplicate unit (0 results) + '논술'
+        // 1. 가천대: 2025 has campus='글로벌' & selection='논술 전형'; 2026 has orphan duplicate unit with 0-metric ADIGA row + '논술'
         var gachon = schools.findById(3L).orElseThrow();
+        var gachonAdiga = sources.save(new AdmissionSource(gachon, 2026, "ADIGA", "https://www.adiga.kr/"));
         var gachonSrc = sources.save(new AdmissionSource(gachon, 2026, "UNIVERSITY", "https://admission.gachon.ac.kr/"));
-        units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true)); // empty orphan duplicate
+        var foodOrphan = units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true));
+        results.save(new AdmissionResult(gachonAdiga, gachon, foodOrphan, 2026, "SUSI", "논술", "논술")); // zero-metric shell row
         var foodUnit = units.save(new RecruitmentUnit(gachon, "식품영양학과", "", true));
         var gachonEssay = results.save(new AdmissionResult(gachonSrc, gachon, foodUnit, 2026, "SUSI", "논술", "논술"));
         metrics.save(new AdmissionMetric(gachonEssay, "STUDENT_GRADE_50_CUT", new BigDecimal("4.16"), "등급"));

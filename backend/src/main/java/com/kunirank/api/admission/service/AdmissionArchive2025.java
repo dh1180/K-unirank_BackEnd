@@ -103,8 +103,11 @@ final class AdmissionArchive2025 {
         live.query("""
                 select ru.university_id, ru.name, coalesce(ru.college_name, ''), ru.recruitment_unit_id,
                        exists(select 1 from admission_results ar
+                              join admission_metrics m on m.result_id = ar.result_id
                               where ar.recruitment_unit_id = ru.recruitment_unit_id
-                                and ar.admission_year = 2026)
+                                and ar.admission_year = 2026
+                                and m.metric_code not in ('ADMISSION_FINAL_RANK', 'ADMISSION_RESERVE_RANK')
+                                and upper(m.metric_code) not like '%REFERENCE_MEAN%')
                 from recruitment_units ru
                 where ru.is_active and ru.university_id in (""" + marks(schools.size()) + ")", rs -> {
             long sid = rs.getLong(1);
