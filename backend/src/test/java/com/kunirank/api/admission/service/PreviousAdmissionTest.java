@@ -68,6 +68,44 @@ class PreviousAdmissionTest {
                 PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합II전형", "", false)
         );
 
+        // V3: 단국대 죽전/천안, 충남대, 한서대, 용인대, 백석대, 전북대
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부교과", "학생부교과(지역균형선발)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부교과", "학생부교과전형 - 지역균형선발", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(DKU인재-면접형)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합전형 - DKU 인재(면접형)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(교육기회배려자)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합전형 – 교육기회배려자(정원외)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합Ⅰ[서류", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합전형Ⅰ(서류전형)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합Ⅰ[일반(300)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합전형Ⅰ(일반전형)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부교과", "학생부교과전형1", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부교과", "학생부교과 1 전형", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부교과", "학생부위주(교과)[일반학생 전형(학생부 100%)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부교과", "일반학생전형", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(창의인재)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "창의인재(학생부종합전형 / 서류평가 100%)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "농어촌학생전형", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "농어촌학생(종합)", "", false)
+        );
+
         // MUST NOT conflate 교과 vs 종합 or distinct sub-tracks!
         assertNotEquals(
                 PreviousAdmission.normalize("SUSI", "학생부교과", "일반전형", "", false),
@@ -81,6 +119,12 @@ class PreviousAdmissionTest {
                 PreviousAdmission.normalize("SUSI", "학생부종합", "인하미래인재(면접형)", "", false),
                 PreviousAdmission.normalize("SUSI", "학생부종합", "인하미래인재(서류형)", "", false)
         );
+        assertNotEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "미래인재전형-서류형", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "미래인재전형", "", false)
+        );
+        // 덕성여대 수능100% / 학생부100% (no parens) must retain 100%
+        assertEquals("학생부100%", PreviousAdmission.normalize("SUSI", "학생부교과", "학생부 100%전형", "", false).name());
     }
 
     @Test
@@ -113,6 +157,38 @@ class PreviousAdmissionTest {
         assertEquals("가군", ysuRural25.group());
         assertFalse(ysuRural25.jeongsiGeneric());
 
+        // V3: 건국대, 경희대, 국립부경대, 아주대, 중원대, 협성대, 한라대, 한국전통문화대
+        var ku26 = PreviousAdmission.normalize("JEONGSI", "수능", "수능(KU일반학생)-나군", "", false);
+        assertEquals("KU일반학생", ku26.name());
+        assertEquals("나군", ku26.group());
+        assertTrue(ku26.jeongsiGeneric());
+
+        var khu26 = PreviousAdmission.normalize("JEONGSI", "수능", "수능[정시(가군-수능위주전형)", "", false);
+        assertEquals("수능위주", khu26.name());
+        assertEquals("가군", khu26.group());
+        assertTrue(khu26.jeongsiGeneric());
+
+        var pknu26 = PreviousAdmission.normalize("JEONGSI", "수능", "수능(정시 가군)", "", false);
+        assertEquals("수능", pknu26.name());
+        assertEquals("가군", pknu26.group());
+        assertTrue(pknu26.jeongsiGeneric());
+        assertTrue(pknu26.comparableTrack(false));
+
+        var ajou26 = PreviousAdmission.normalize("JEONGSI", "수능", "일반전형3", "", false);
+        assertEquals("일반3", ajou26.name());
+        assertTrue(ajou26.jeongsiGeneric());
+
+        var hsu25 = PreviousAdmission.normalize("JEONGSI", "수능", "일반(수능)", "다군", false);
+        assertEquals("일반", hsu25.name());
+        assertTrue(hsu25.jeongsiGeneric());
+
+        var nuch26 = PreviousAdmission.normalize("JEONGSI", "수능", "수능우수자", "정시", false);
+        var nuch25 = PreviousAdmission.normalize("JEONGSI", "수능", "정시모집", "군외", false);
+        assertEquals("", nuch26.group());
+        assertEquals("", nuch25.group());
+        assertTrue(nuch26.jeongsiGeneric());
+        assertTrue(nuch25.jeongsiGeneric());
+
         // Different recruitment groups must never be compatible
         assertFalse(PreviousAdmission.groupsCompatible("가군", "나군"));
         assertTrue(PreviousAdmission.groupsCompatible("", "다군"));
@@ -120,7 +196,7 @@ class PreviousAdmissionTest {
     }
 
     @Test
-    void normalizesCollegeRoundsDayNightAndCategoriesSafely() {
+    void normalizesCollegeRoundsDayNightCampusAndCategoriesSafely() {
         // 오산대 / 강동대 / 국제예술대 일반전형
         assertEquals(
                 PreviousAdmission.normalize("SUSI", "", "정원 내 일반전형", "수시1차", true),
@@ -134,6 +210,27 @@ class PreviousAdmissionTest {
                 PreviousAdmission.normalize("JEONGSI", "일반전형", "", "정시모집 · 야간", true),
                 PreviousAdmission.normalize("JEONGSI", "일반전형", "", "정시 · 야간", true)
         );
+        // 울산과학대 정시 1차 <-> 정시모집 · 주간
+        assertEquals(
+                PreviousAdmission.normalize("JEONGSI", "일반전형", "", "정시모집 · 주간", true),
+                PreviousAdmission.normalize("JEONGSI", "일반전형", "", "정시 1차", true)
+        );
+        // 대구공업대 특별전형(일반고 졸업자) <-> (특별전형, 일반고)
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "", "특별전형(일반고 졸업자)", "수시1차", true),
+                PreviousAdmission.normalize("SUSI", "특별전형", "일반고", "수시1차 · 주간", true)
+        );
+        // 서영대 정시/수시 캠퍼스 & 야간 보존, 캠퍼스 확인 중 차단
+        var syJeongsi = PreviousAdmission.normalize("JEONGSI", "일반전형", "", "정시모집 · 주간 · 파주캠퍼스", true);
+        assertEquals("정시·파주캠퍼스", syJeongsi.group());
+        assertArrayEquals(new String[]{"정시", "파주캠퍼스"}, PreviousAdmission.splitGroupCampus(syJeongsi.group()));
+        assertTrue(PreviousAdmission.campusMatches("파주캠퍼스", "파주"));
+        assertFalse(PreviousAdmission.campusMatches("파주캠퍼스", "광주"));
+
+        var syNightPaju = PreviousAdmission.normalize("SUSI", "특별전형", "일반고", "수시1차 · 야간 · 파주캠퍼스", true);
+        assertEquals("수시1차·야간·파주캠퍼스", syNightPaju.group());
+        var syPending = PreviousAdmission.normalize("SUSI", "특별전형", "일반고", "수시1차 · 주간 · 캠퍼스 확인 중", true);
+        assertTrue(syPending.group().contains("캠퍼스확인중"));
 
         // MUST NEVER mix 수시1차 vs 수시2차 or 주간 vs 야간!
         assertNotEquals(
@@ -151,19 +248,29 @@ class PreviousAdmissionTest {
     }
 
     @Test
-    void comparesExactAndEquivalentGuideMetricsWithoutMixingDefinitions() {
+    void comparesExactAndEquivalentMetricsWithoutMixingDefinitions() {
         var cur = List.of(
                 new AdmissionMetricResponse("GUIDE_AVERAGE", "등급", new BigDecimal("4.20")),
                 new AdmissionMetricResponse("GUIDE_LOW", "등급", new BigDecimal("5.80")),
                 new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("2.50")),
                 new AdmissionMetricResponse("COLLEGE_STUDENT_AVERAGE", "등급", new BigDecimal("3.40")),
-                new AdmissionMetricResponse("CSAT_CONVERTED_SCORE_70_CUT", "점", new BigDecimal("610.0"))
+                new AdmissionMetricResponse("CSAT_CONVERTED_SCORE_70_CUT", "점", new BigDecimal("610.0")),
+                new AdmissionMetricResponse("FINAL_SCHOOL", "등급", new BigDecimal("5.20")),
+                new AdmissionMetricResponse("FINAL_TOP2_GRADE", "등급", new BigDecimal("3.50")),
+                new AdmissionMetricResponse("FINAL_TOP2_PERCENTILE", "백분위", new BigDecimal("75.50")),
+                new AdmissionMetricResponse("INITIAL_SCHOOL_AVERAGE", "등급", new BigDecimal("2.28")),
+                new AdmissionMetricResponse("INITIAL_CSAT_AVERAGE", "등급", new BigDecimal("2.25"))
         );
         var prior = List.of(
                 new AdmissionMetricResponse("COLLEGE_STUDENT_GUIDE_AVERAGE", "등급", new BigDecimal("4.50")),
                 new AdmissionMetricResponse("COLLEGE_STUDENT_GUIDE_MINIMUM", "등급", new BigDecimal("6.10")),
                 new AdmissionMetricResponse("STUDENT_GRADE_AVG", "등급", new BigDecimal("2.30")),
-                new AdmissionMetricResponse("CSAT_CONVERTED_SCORE_70_CUT", "점", new BigDecimal("605.0"))
+                new AdmissionMetricResponse("CSAT_CONVERTED_SCORE_70_CUT", "점", new BigDecimal("605.0")),
+                new AdmissionMetricResponse("COLLEGE_FINAL_SCHOOL_GRADE", "등급", new BigDecimal("4.00")),
+                new AdmissionMetricResponse("COLLEGE_FINAL_TOP2_GRADE", "등급", new BigDecimal("4.00")),
+                new AdmissionMetricResponse("COLLEGE_FINAL_TOP2_PERCENTILE", "백분위", new BigDecimal("68.00")),
+                new AdmissionMetricResponse("INITIAL_GRADE_AVG", "등급", new BigDecimal("1.60")),
+                new AdmissionMetricResponse("INITIAL_CSAT_GRADE_AVG", "등급", new BigDecimal("2.00"))
         );
 
         var out = PreviousAdmission.compare(cur, prior);
@@ -172,13 +279,26 @@ class PreviousAdmissionTest {
         assertNull(out.get(2).previousValue()); // STUDENT_GRADE_70_CUT MUST NOT match STUDENT_GRADE_AVG
         assertNull(out.get(3).previousValue()); // COLLEGE_STUDENT_AVERAGE MUST NOT match COLLEGE_STUDENT_GUIDE_AVERAGE
         assertNull(out.get(4).previousValue()); // CONVERTED_SCORE MUST NOT compare
+        assertEquals(new BigDecimal("4.00"), out.get(5).previousValue()); // FINAL_SCHOOL <-> COLLEGE_FINAL_SCHOOL_GRADE
+        assertEquals(new BigDecimal("4.00"), out.get(6).previousValue()); // FINAL_TOP2_GRADE <-> COLLEGE_FINAL_TOP2_GRADE
+        assertEquals(new BigDecimal("68.00"), out.get(7).previousValue()); // FINAL_TOP2_PERCENTILE <-> COLLEGE_FINAL_TOP2_PERCENTILE
+        assertEquals(new BigDecimal("1.60"), out.get(8).previousValue()); // INITIAL_SCHOOL_AVERAGE <-> INITIAL_GRADE_AVG
+        assertEquals(new BigDecimal("2.00"), out.get(9).previousValue()); // INITIAL_CSAT_AVERAGE <-> INITIAL_CSAT_GRADE_AVG
     }
 
     @Test
-    void normalizesMiddleDotsAndLooseDepartmentNames() {
+    void normalizesMiddleDotsLooseStemSubmajorAndGuardsYearAndDayNight() {
         assertEquals(
                 PreviousAdmission.normDept("전기ㆍ전자ㆍ통신공학부"),
                 PreviousAdmission.normDept("전기·전자·통신공학부")
+        );
+        assertEquals(
+                PreviousAdmission.normDept("그리스・불가리아학과"),
+                PreviousAdmission.normDept("그리스․불가리아학과")
+        );
+        assertEquals(
+                PreviousAdmission.normDept("말레이‧인도네시아어과"),
+                PreviousAdmission.normDept("말레이·인도네시아어과")
         );
         assertEquals(
                 PreviousAdmission.looseDept("컴퓨터학부 인공지능컴퓨팅전공"),
@@ -188,5 +308,38 @@ class PreviousAdmissionTest {
                 PreviousAdmission.looseDept("우주항공시스템공학부(우주항공공학전공)"),
                 PreviousAdmission.looseDept("우주항공시스템공학부-우주항공공학전공")
         );
+        assertEquals(
+                PreviousAdmission.looseDept("컴퓨터소프트웨어공학과(3)"),
+                PreviousAdmission.looseDept("컴퓨터소프트웨어공학과")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("약학과(6년제)"),
+                PreviousAdmission.looseDept("약학과")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("경영학과(야)"),
+                PreviousAdmission.looseDept("경영학과(야간)")
+        );
+        assertEquals(
+                PreviousAdmission.stemDept("기계공학부"),
+                PreviousAdmission.stemDept("기계공학과")
+        );
+        assertNotEquals(
+                PreviousAdmission.stemDept("경영학과"),
+                PreviousAdmission.stemDept("경영회계계열")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("SW융합학부 컴퓨터과학전공"),
+                PreviousAdmission.submajorStem("컴퓨터과학전공")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("보건학부(물리치료학과)"),
+                PreviousAdmission.submajorStem("물리치료학과")
+        );
+        assertFalse(PreviousAdmission.yearTagsCompatible("건축학과(4년제)", "건축학과(5년제)"));
+        assertTrue(PreviousAdmission.yearTagsCompatible("건축학과(4)", "건축학과(4 년제)"));
+        assertTrue(PreviousAdmission.yearTagsCompatible("건축학과", "건축학과(5 년제)"));
+        assertFalse(PreviousAdmission.dayNightDeptCompatible("수시1차·야간", "경영학과", "경영학과(주)"));
+        assertTrue(PreviousAdmission.dayNightDeptCompatible("수시1차·야간", "기계자동차공학부", "기계·자동차공학부"));
     }
 }

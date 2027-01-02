@@ -27,6 +27,8 @@ final class AdmissionArchive2025 {
     private final Set<Long> mixedCampusSchools = new HashSet<>();
     private final Set<Dept> multiCampusDepts = new HashSet<>();
     private final Map<Dept, String> uniqueLooseDepts = new HashMap<>();
+    private final Map<Dept, String> uniqueStemDepts = new HashMap<>();
+    private final Map<Dept, String> uniqueSubmajorDepts = new HashMap<>();
     private final ObjectMapper json = new ObjectMapper();
 
     AdmissionArchive2025(JdbcTemplate live) throws IOException {
@@ -50,7 +52,7 @@ final class AdmissionArchive2025 {
 
         Map<Long, Set<String>> schoolCampuses = new HashMap<>();
         Map<Dept, Set<String>> deptCampuses = new HashMap<>();
-        Map<Dept, Set<String>> looseToNorm = new HashMap<>();
+        List<ArchiveDeptMeta> distinctDepts = new ArrayList<>();
         archive.query("select distinct school_id, school, dept, campus from results", rs -> {
             long sid = rs.getLong(1);
             String sch = rs.getString(2);
@@ -60,8 +62,7 @@ final class AdmissionArchive2025 {
             schoolCampuses.computeIfAbsent(sid, k -> new HashSet<>()).add(camp);
             String normD = PreviousAdmission.normDept(dept);
             deptCampuses.computeIfAbsent(new Dept(sid, normD), k -> new HashSet<>()).add(camp);
-            String looseD = PreviousAdmission.looseDept(dept);
-            looseToNorm.computeIfAbsent(new Dept(sid, looseD), k -> new HashSet<>()).add(normD);
+            distinctDepts.add(new ArchiveDeptMeta(sid, dept, normD, camp));
         });
         schoolCampuses.forEach((sid, cs) -> {
             if (cs.contains("") && cs.size() > 1) mixedCampusSchools.add(sid);
@@ -69,10 +70,31 @@ final class AdmissionArchive2025 {
         deptCampuses.forEach((d, cs) -> {
             if (cs.size() > 1) multiCampusDepts.add(d);
         });
+
+        Map<Dept, Set<String>> looseToNorm = new HashMap<>();
+        Map<Dept, Set<String>> stemToNorm = new HashMap<>();
+        Map<Dept, Set<String>> subToNorm = new HashMap<>();
+        for (ArchiveDeptMeta m : distinctDepts) {
+            if (mixedCampusSchools.contains(m.schoolId()) && !m.campus().isEmpty()) continue;
+            looseToNorm.computeIfAbsent(new Dept(m.schoolId(), PreviousAdmission.looseDept(m.rawDept())),
+                    k -> new HashSet<>()).add(m.normDept());
+            stemToNorm.computeIfAbsent(new Dept(m.schoolId(), PreviousAdmission.stemDept(m.rawDept())),
+                    k -> new HashSet<>()).add(m.normDept());
+            subToNorm.computeIfAbsent(new Dept(m.schoolId(), PreviousAdmission.submajorStem(m.rawDept())),
+                    k -> new HashSet<>()).add(m.normDept());
+        }
         looseToNorm.forEach((d, ns) -> {
             if (ns.size() == 1) uniqueLooseDepts.put(d, ns.iterator().next());
         });
+        stemToNorm.forEach((d, ns) -> {
+            if (ns.size() == 1) uniqueStemDepts.put(d, ns.iterator().next());
+        });
+        subToNorm.forEach((d, ns) -> {
+            if (ns.size() == 1) uniqueSubmajorDepts.put(d, ns.iterator().next());
+        });
     }
+
+    private record ArchiveDeptMeta(long schoolId, String rawDept, String normDept, String campus) {}
 
     @PreDestroy void close() throws IOException {
         pool.close();
@@ -92,14 +114,21 @@ final class AdmissionArchive2025 {
 
     private record UnitEntry(long unitId, String collegeName, boolean has2026) {}
 
-    private record UnitInventory(Map<Dept, Long> exact, Map<Dept, Long> loose) {}
+    private record UnitInventory(
+            Map<Dept, Long> exact,
+            Map<Dept, Long> loose,
+            Map<Dept, Long> stem,
+            Map<Dept, Long> submajor
+    ) {}
 
     // Resolve ambiguous units as historical-only. Allow duplicate active names only when all share
-    // the exact same college_name and exactly one unit_id actually has 2026 results (empty orphan dup).
+    // the exact same college_name and exactly one unit_id actually has 2026 public-metric results.
     private UnitInventory inventoryForCompare(Set<Long> schools) {
-        if (schools.isEmpty()) return new UnitInventory(Map.of(), Map.of());
+        if (schools.isEmpty()) return new UnitInventory(Map.of(), Map.of(), Map.of(), Map.of());
         Map<Dept, List<UnitEntry>> byExact = new HashMap<>();
         Map<Dept, List<UnitEntry>> byLoose = new HashMap<>();
+        Map<Dept, List<UnitEntry>> byStem = new HashMap<>();
+        Map<Dept, List<UnitEntry>> bySub = new HashMap<>();
         live.query("""
                 select ru.university_id, ru.name, coalesce(ru.college_name, ''), ru.recruitment_unit_id,
                        exists(select 1 from admission_results ar
@@ -118,17 +147,23 @@ final class AdmissionArchive2025 {
             UnitEntry entry = new UnitEntry(uid, colName, has26);
             byExact.computeIfAbsent(new Dept(sid, PreviousAdmission.normDept(rawName)), k -> new ArrayList<>()).add(entry);
             byLoose.computeIfAbsent(new Dept(sid, PreviousAdmission.looseDept(rawName)), k -> new ArrayList<>()).add(entry);
+            byStem.computeIfAbsent(new Dept(sid, PreviousAdmission.stemDept(rawName)), k -> new ArrayList<>()).add(entry);
+            bySub.computeIfAbsent(new Dept(sid, PreviousAdmission.submajorStem(rawName)), k -> new ArrayList<>()).add(entry);
         }, schools.toArray());
 
         Map<Dept, Long> exact = new HashMap<>();
         byExact.forEach((k, list) -> exact.put(k, resolveUniqueUnit(list)));
 
-        Map<Dept, Long> loose = new HashMap<>();
-        byLoose.forEach((k, list) -> {
+        return new UnitInventory(exact, uniquePositive(byLoose), uniquePositive(byStem), uniquePositive(bySub));
+    }
+
+    private static Map<Dept, Long> uniquePositive(Map<Dept, List<UnitEntry>> grouped) {
+        Map<Dept, Long> out = new HashMap<>();
+        grouped.forEach((k, list) -> {
             long resolved = resolveUniqueUnit(list);
-            if (resolved > 0) loose.put(k, resolved);
+            if (resolved > 0) out.put(k, resolved);
         });
-        return new UnitInventory(exact, loose);
+        return out;
     }
 
     private static long resolveUniqueUnit(List<UnitEntry> list) {
@@ -169,17 +204,16 @@ final class AdmissionArchive2025 {
     }
 
     private record ArchiveCandidate(
-            long schoolId, String school, String rawDept, String normDept, String looseDept,
+            long schoolId, String school, String rawDept, String normDept,
             String campus, String phase, boolean college, PreviousAdmission.Normalized norm,
-            List<AdmissionMetricResponse> metrics
+            String softAlias, List<AdmissionMetricResponse> metrics
     ) {}
 
-    private ArchiveCandidate readCandidate(ResultSet rs, int index) throws SQLException {
+    private List<ArchiveCandidate> readCandidates(ResultSet rs) throws SQLException {
         long sid = rs.getLong("school_id");
         String sch = rs.getString("school");
         String rawDept = rs.getString("dept");
         String normD = PreviousAdmission.normDept(rawDept);
-        String looseD = PreviousAdmission.looseDept(rawDept);
         String campus = rs.getString("campus");
         String phase = rs.getString("phase");
         String cat = rs.getString("category");
@@ -189,8 +223,18 @@ final class AdmissionArchive2025 {
         String effectiveGrp = (multiCampusDepts.contains(new Dept(sid, normD)) && !campus.isBlank())
                 ? (grp + "·" + campus + "캠퍼스")
                 : grp;
-        PreviousAdmission.Normalized norm = PreviousAdmission.normalize(phase, cat, sel, effectiveGrp, col);
-        return new ArchiveCandidate(sid, sch, rawDept, normD, looseD, campus, phase, col, norm, scores(rs));
+        List<AdmissionMetricResponse> metricList = scores(rs);
+
+        String[] parts = (sel != null && sel.contains(" / ") && !sel.contains("%"))
+                ? sel.split("\\s+/\\s+")
+                : new String[]{sel};
+        List<ArchiveCandidate> out = new ArrayList<>(parts.length);
+        for (String part : parts) {
+            PreviousAdmission.Normalized norm = PreviousAdmission.normalize(phase, cat, part, effectiveGrp, col);
+            String sa = PreviousAdmission.softTrackAlias(norm.category(), norm.name(), phase, col);
+            out.add(new ArchiveCandidate(sid, sch, rawDept, normD, campus, phase, col, norm, sa, metricList));
+        }
+        return out;
     }
 
     AdmissionPageResponse append(AdmissionPageResponse base, Long school, Long unit, RecruitmentUnit current,
@@ -272,9 +316,19 @@ final class AdmissionArchive2025 {
     private record ColSpecialKey(long school, String university, String dept, String phase,
                                  String name, String group) {}
 
+    private record ColJeongsiIlbanKey(long school, String university, String dept, String group) {}
+
     private record JeongsiNoGroupKey(long school, String university, String dept, String category, String nameAlias) {}
 
     private record JeongsiGenericKey(long school, String university, String dept) {}
+
+    private static List<ArchiveCandidate> filterCampus(
+            List<ArchiveCandidate> cands, boolean isMultiCampusDept, String camp26Tag) {
+        if (isMultiCampusDept || camp26Tag.isEmpty()) return cands;
+        return cands.stream()
+                .filter(c -> PreviousAdmission.campusMatches(camp26Tag, c.campus()))
+                .toList();
+    }
 
     List<AdmissionResultResponse> compare(List<AdmissionResultResponse> page, PreviousAdmission.Context ctx) {
         if (page.isEmpty() || !available()) return page;
@@ -286,14 +340,17 @@ final class AdmissionArchive2025 {
         if (schoolIds.isEmpty()) return page;
 
         UnitInventory inv = inventoryForCompare(schoolIds);
-        List<ArchiveCandidate> candidates = archive.query(
+        List<ArchiveCandidate> candidates = new ArrayList<>();
+        archive.query(
                 "select * from results where school_id in (" + marks(schoolIds.size()) + ")",
-                this::readCandidate, schoolIds.toArray()
+                rs -> { candidates.addAll(readCandidates(rs)); },
+                schoolIds.toArray()
         );
 
         Map<ExactKey, List<ArchiveCandidate>> byExact = new HashMap<>();
         Map<ColSpecialKey, List<ArchiveCandidate>> byColSpecial = new HashMap<>();
-        Map<ExactKey, List<ArchiveCandidate>> byIlban = new HashMap<>();
+        Map<ExactKey, List<ArchiveCandidate>> bySoftAlias = new HashMap<>();
+        Map<ColJeongsiIlbanKey, List<ArchiveCandidate>> byColJeongsiIlban = new HashMap<>();
         Map<JeongsiNoGroupKey, List<ArchiveCandidate>> byJeongsiNoGrp = new HashMap<>();
         Map<JeongsiGenericKey, List<ArchiveCandidate>> byJeongsiGen = new HashMap<>();
         Set<Dept> archiveDepts = new HashSet<>();
@@ -309,11 +366,15 @@ final class AdmissionArchive2025 {
                 byColSpecial.computeIfAbsent(new ColSpecialKey(c.schoolId(), c.school(), c.normDept(), c.phase(),
                         n.name(), n.group()), k -> new ArrayList<>()).add(c);
             }
-            byIlban.computeIfAbsent(new ExactKey(c.schoolId(), c.school(), c.normDept(), c.phase(),
-                    n.category(), PreviousAdmission.ilbanAlias(n.name()), n.group()), k -> new ArrayList<>()).add(c);
+            bySoftAlias.computeIfAbsent(new ExactKey(c.schoolId(), c.school(), c.normDept(), c.phase(),
+                    n.category(), c.softAlias(), n.group()), k -> new ArrayList<>()).add(c);
+            if ("JEONGSI".equals(c.phase()) && c.college() && "일반전형".equals(n.category()) && n.name().isEmpty()) {
+                byColJeongsiIlban.computeIfAbsent(new ColJeongsiIlbanKey(c.schoolId(), c.school(), c.normDept(), n.group()),
+                        k -> new ArrayList<>()).add(c);
+            }
             if ("JEONGSI".equals(c.phase()) && !c.college()) {
                 byJeongsiNoGrp.computeIfAbsent(new JeongsiNoGroupKey(c.schoolId(), c.school(), c.normDept(),
-                        n.category(), PreviousAdmission.ilbanAlias(n.name())), k -> new ArrayList<>()).add(c);
+                        n.category(), c.softAlias()), k -> new ArrayList<>()).add(c);
                 if (n.jeongsiGeneric()) {
                     byJeongsiGen.computeIfAbsent(new JeongsiGenericKey(c.schoolId(), c.school(), c.normDept()),
                             k -> new ArrayList<>()).add(c);
@@ -331,30 +392,48 @@ final class AdmissionArchive2025 {
             Long resolvedUnit = inv.exact().get(new Dept(sid, normD));
             if (!r.recruitmentUnitId().equals(resolvedUnit)) return r;
 
-            // Punctuation-only dept fallback when exact dept has no 2025 rows and loose dept is 1:1 unique on both sides.
+            // Tiered 1:1 department fallback when exact normalized dept has no 2025 rows.
             String targetDept = normD;
             if (!archiveDepts.contains(new Dept(sid, normD))) {
                 String looseD = PreviousAdmission.looseDept(r.recruitmentUnitName());
-                String mapped = uniqueLooseDepts.get(new Dept(sid, looseD));
-                if (mapped != null && r.recruitmentUnitId().equals(inv.loose().get(new Dept(sid, looseD)))) {
-                    targetDept = mapped;
+                String stemD = PreviousAdmission.stemDept(r.recruitmentUnitName());
+                String subD = PreviousAdmission.submajorStem(r.recruitmentUnitName());
+                String mappedLoose = uniqueLooseDepts.get(new Dept(sid, looseD));
+                String mappedStem = uniqueStemDepts.get(new Dept(sid, stemD));
+                String mappedSub = uniqueSubmajorDepts.get(new Dept(sid, subD));
+                if (mappedLoose != null && r.recruitmentUnitId().equals(inv.loose().get(new Dept(sid, looseD)))) {
+                    targetDept = mappedLoose;
+                } else if (mappedStem != null && r.recruitmentUnitId().equals(inv.stem().get(new Dept(sid, stemD)))) {
+                    targetDept = mappedStem;
+                } else if (mappedSub != null && r.recruitmentUnitId().equals(inv.submajor().get(new Dept(sid, subD)))) {
+                    targetDept = mappedSub;
                 } else {
                     return r;
                 }
             }
 
             boolean college = ctx.collegeResultIds().contains(r.id())
-                    || r.metrics().stream().anyMatch(m -> m.code().startsWith("COLLEGE_") || m.code().startsWith("GUIDE_"));
+                    || r.metrics().stream().anyMatch(m -> m.code().startsWith("COLLEGE_")
+                            || m.code().startsWith("GUIDE_")
+                            || m.code().startsWith("FINAL_"));
             PreviousAdmission.Normalized n = PreviousAdmission.normalize(
                     r.phase(), r.selectionCategory(), r.selectionName(), r.recruitmentGroup(), college);
             if (!n.comparableTrack(college)) return r;
 
+            boolean isMulti = multiCampusDepts.contains(new Dept(sid, targetDept));
+            String[] grpParts = PreviousAdmission.splitGroupCampus(n.group());
+            String baseGrp = grpParts[0];
+            String camp26Tag = grpParts[1];
+            String lookupGrp = (isMulti || camp26Tag.isEmpty()) ? n.group() : baseGrp;
+            String sa = PreviousAdmission.softTrackAlias(n.category(), n.name(), r.phase(), college);
+
             ArchiveCandidate matched = null;
 
             // Tier 1: Exact normalized match
-            ExactKey ek = new ExactKey(sid, sch, targetDept, r.phase(), n.category(), n.name(), n.group());
             if (ctx.uniqueExact().contains(r.id())) {
-                var prior = byExact.getOrDefault(ek, List.of());
+                var prior = filterCampus(
+                        byExact.getOrDefault(new ExactKey(sid, sch, targetDept, r.phase(), n.category(), n.name(), lookupGrp), List.of()),
+                        isMulti, camp26Tag);
                 if (prior.size() == 1 && prior.getFirst().college() == college) {
                     matched = prior.getFirst();
                 }
@@ -364,19 +443,32 @@ final class AdmissionArchive2025 {
             if (matched == null && college && !n.name().isEmpty()
                     && (n.category().isEmpty() || "특별전형".equals(n.category()))
                     && ctx.uniqueCollegeSpecial().contains(r.id())) {
-                var prior = byColSpecial.getOrDefault(
-                        new ColSpecialKey(sid, sch, targetDept, r.phase(), n.name(), n.group()), List.of());
+                var prior = filterCampus(
+                        byColSpecial.getOrDefault(new ColSpecialKey(sid, sch, targetDept, r.phase(), n.name(), lookupGrp), List.of()),
+                        isMulti, camp26Tag);
                 if (prior.size() == 1 && prior.getFirst().college()) {
                     matched = prior.getFirst();
                 }
             }
 
-            // Tier 2: 일반 <-> 일반학생 (1:1 unique on both sides)
-            if (matched == null && ("일반".equals(n.name()) || "일반학생".equals(n.name()))
-                    && ctx.uniqueIlban().contains(r.id())) {
-                var prior = byIlban.getOrDefault(
-                        new ExactKey(sid, sch, targetDept, r.phase(), n.category(), "일반", n.group()), List.of());
+            // Tier 2: Soft track alias (일반<->일반학생, self-named 학생부교과/학생부->일반, 지역인재(...권), 일반(안성,평택))
+            if (matched == null && ctx.uniqueSoftAlias().contains(r.id())) {
+                var prior = filterCampus(
+                        bySoftAlias.getOrDefault(new ExactKey(sid, sch, targetDept, r.phase(), n.category(), sa, lookupGrp), List.of()),
+                        isMulti, camp26Tag);
                 if (prior.size() == 1 && prior.getFirst().college() == college) {
+                    matched = prior.getFirst();
+                }
+            }
+
+            // Tier 2B: College JEONGSI (수능, 일반, 정시) <-> (일반전형, '', 정시) (e.g. 동양미래대)
+            if (matched == null && college && "JEONGSI".equals(r.phase())
+                    && "수능".equals(n.category()) && ("일반".equals(n.name()) || "일반학생".equals(n.name()))
+                    && ctx.uniqueCollegeJeongsiIlban().contains(r.id())) {
+                var prior = filterCampus(
+                        byColJeongsiIlban.getOrDefault(new ColJeongsiIlbanKey(sid, sch, targetDept, lookupGrp), List.of()),
+                        isMulti, camp26Tag);
+                if (prior.size() == 1 && prior.getFirst().college()) {
                     matched = prior.getFirst();
                 }
             }
@@ -385,10 +477,11 @@ final class AdmissionArchive2025 {
             if (matched == null && "JEONGSI".equals(r.phase()) && !college) {
                 if (ctx.uniqueJeongsiNoGroup().contains(r.id())) {
                     var prior = byJeongsiNoGrp.getOrDefault(
-                            new JeongsiNoGroupKey(sid, sch, targetDept, n.category(), PreviousAdmission.ilbanAlias(n.name())),
-                            List.of());
-                    if (prior.size() == 1 && !prior.getFirst().college()
-                            && PreviousAdmission.groupsCompatible(n.group(), prior.getFirst().norm().group())) {
+                            new JeongsiNoGroupKey(sid, sch, targetDept, n.category(), sa),
+                            List.of()).stream()
+                            .filter(c -> !c.college() && PreviousAdmission.groupsCompatible(n.group(), c.norm().group()))
+                            .toList();
+                    if (prior.size() == 1) {
                         matched = prior.getFirst();
                     }
                 }
@@ -409,6 +502,10 @@ final class AdmissionArchive2025 {
             }
 
             if (matched == null) return r;
+            if (!PreviousAdmission.yearTagsCompatible(r.recruitmentUnitName(), matched.rawDept())
+                    || !PreviousAdmission.dayNightDeptCompatible(n.group(), r.recruitmentUnitName(), matched.rawDept())) {
+                return r;
+            }
             return r.withMetrics(PreviousAdmission.compare(r.metrics(), matched.metrics()));
         }).toList();
     }

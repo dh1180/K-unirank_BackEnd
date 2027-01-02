@@ -548,4 +548,68 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.items[0].metrics[*].previousValue").isEmpty())
                 .andExpect(jsonPath("$.items[1].metrics[*].previousValue").isEmpty());
     }
+
+    @Test void matchesV3DepartmentTrackCampusAndMetricAliasesEndToEnd() throws Exception {
+        sources.deleteAll();
+        schools.deleteAll();
+        jdbc.update("""
+            insert into universities (university_id,name,university_type,is_active,created_at,updated_at)
+            values (41,'경희대학교','대학',true,now(),now()),
+                   (121,'동양미래대학교','전문대학',true,now(),now()),
+                   (165,'서영대학교','전문대학',true,now(),now()),
+                   (304,'충남대학교','대학',true,now(),now())
+            """);
+
+        // 1. 경희대: 기계공학부(stem <-> 기계공학과) + 정시 '수능[정시(나군-수능위주전형)'
+        var khu = schools.findById(41L).orElseThrow();
+        var khuSrc = sources.save(new AdmissionSource(khu, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var mech = units.save(new RecruitmentUnit(khu, "기계공학부", "", true));
+        var khuJ = results.save(new AdmissionResult(khuSrc, khu, mech, 2026, "JEONGSI", "수능", "수능[정시(나군-수능위주전형)"));
+        metrics.save(new AdmissionMetric(khuJ, "CSAT_KOREAN_PERCENTILE_70_CUT", new BigDecimal("88.0"), "백분위"));
+
+        mvc.perform(get("/api/v1/admissions/universities/41").param("year", "2026").param("phase", "JEONGSI"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(85));
+
+        // 2. 동양미래대: 컴퓨터소프트웨어공학과(3) + 정시 FINAL_SCHOOL / FINAL_TOP2_PERCENTILE
+        var dmu = schools.findById(121L).orElseThrow();
+        var dmuSrc = sources.save(new AdmissionSource(dmu, 2026, "UNIVERSITY", "https://www.dongyang.ac.kr/"));
+        var dmuCs = units.save(new RecruitmentUnit(dmu, "컴퓨터소프트웨어공학과(3)", "", true));
+        var dmuJ = results.save(new AdmissionResult(dmuSrc, dmu, dmuCs, 2026, "JEONGSI", "수능", "일반전형"));
+        jdbc.update("update admission_results set recruitment_group='정시 주간' where result_id=?", dmuJ.getId());
+        metrics.save(new AdmissionMetric(dmuJ, "FINAL_SCHOOL", new BigDecimal("4.20"), "등급"));
+        metrics.save(new AdmissionMetric(dmuJ, "FINAL_TOP2_PERCENTILE", new BigDecimal("76.0"), "백분위"));
+
+        mvc.perform(get("/api/v1/admissions/universities/121").param("year", "2026").param("phase", "JEONGSI"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[?(@.code=='FINAL_SCHOOL')].previousValue").value(org.hamcrest.Matchers.contains(3.6)))
+                .andExpect(jsonPath("$.items[0].metrics[?(@.code=='FINAL_TOP2_PERCENTILE')].previousValue").value(org.hamcrest.Matchers.contains(65.5)));
+
+        // 3. 충남대: 학생부종합Ⅰ[서류 <-> 학생부종합전형Ⅰ(서류전형)
+        var cnu = schools.findById(304L).orElseThrow();
+        var cnuSrc = sources.save(new AdmissionSource(cnu, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var cnuCs = units.save(new RecruitmentUnit(cnu, "컴퓨터융합학부", "", true));
+        var cnuS = results.save(new AdmissionResult(cnuSrc, cnu, cnuCs, 2026, "SUSI", "학생부종합", "학생부종합Ⅰ[서류"));
+        metrics.save(new AdmissionMetric(cnuS, "STUDENT_GRADE_70_CUT", new BigDecimal("2.90"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/304").param("year", "2026").param("q", "컴퓨터융합"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber());
+
+        // 4. 서영대: 단일 캠퍼스(광주) 물리치료과 — 광주캠퍼스는 매칭, 파주캠퍼스는 차단
+        var sy = schools.findById(165L).orElseThrow();
+        var sySrc = sources.save(new AdmissionSource(sy, 2026, "PROCOLLEGE", "https://www.procollege.kr/"));
+        var syPt = units.save(new RecruitmentUnit(sy, "물리치료과", "", true));
+        var syOk = results.save(new AdmissionResult(sySrc, sy, syPt, 2026, "SUSI", "특별전형", "일반고"));
+        jdbc.update("update admission_results set recruitment_group='수시1차 · 주간 · 광주캠퍼스' where result_id=?", syOk.getId());
+        metrics.save(new AdmissionMetric(syOk, "COLLEGE_STUDENT_AVERAGE", new BigDecimal("4.10"), "등급"));
+        var syWrong = results.save(new AdmissionResult(sySrc, sy, syPt, 2026, "SUSI", "특별전형", "일반고"));
+        jdbc.update("update admission_results set recruitment_group='수시1차 · 주간 · 파주캠퍼스' where result_id=?", syWrong.getId());
+        metrics.save(new AdmissionMetric(syWrong, "COLLEGE_STUDENT_AVERAGE", new BigDecimal("4.10"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/165").param("year", "2026").param("q", "물리치료"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber())
+                .andExpect(jsonPath("$.items[1].metrics[0].previousValue").doesNotExist());
+    }
 }
