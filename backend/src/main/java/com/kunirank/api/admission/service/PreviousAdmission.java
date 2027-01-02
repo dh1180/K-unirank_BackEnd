@@ -14,21 +14,29 @@ final class PreviousAdmission {
     private PreviousAdmission() {}
 
     private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
-    private static final Pattern LOOSE_PUNCT = Pattern.compile("[·\\-()\\[\\]&,/]");
+    private static final Pattern LOOSE_PUNCT = Pattern.compile("[·\\-()\\[\\]&,/\\.]");
     private static final Pattern DEPT_2026_PREFIX = Pattern.compile("^\\(2026:[^)]+\\)");
     private static final Pattern DEPT_DAY_SUFFIX = Pattern.compile("\\((주|주간)\\)$");
     private static final Pattern DEPT_NIGHT_FULL = Pattern.compile("\\(야간\\)$");
     private static final Pattern DEPT_YEAR_TAG = Pattern.compile("\\([23456]년제?\\)");
-    private static final Pattern DEPT_SHORT_YEAR_TAG = Pattern.compile("\\([234]\\)$");
+    private static final Pattern DEPT_SHORT_YEAR_TAG = Pattern.compile("\\([2345]\\)$");
+    private static final Pattern DEPT_TRACK_GROUP_TAG = Pattern.compile("\\((인문|자연|공학|예체능|사회|경영)계열\\)");
+    private static final Pattern DEPT_TRACK_PAREN_SUFFIX = Pattern.compile("트랙\\)");
     private static final Pattern DEPT_YEAR_EXTRACT = Pattern.compile("\\(([23456])(?:년제?)?\\)");
-    private static final Pattern DEPT_UNIT_SUFFIX = Pattern.compile("(학과|학부|전공|과)$");
+    private static final Pattern DEPT_UNIT_SUFFIX = Pattern.compile("(전공학부|전공학과|학과|학부|전공|트랙|과)$");
+    private static final Pattern DEPT_BROAD_UNIT_SUFFIX = Pattern.compile("(학전공|전공학부|전공학과|학과|학부|전공|트랙|과)$");
+    private static final Pattern SUBMAJOR_TRAIL_YEAR = Pattern.compile("\\s*\\([23456]\\s*년제?\\)\\s*$");
+    private static final Pattern SUBMAJOR_TRAIL_SHORT_YEAR = Pattern.compile("\\s*\\([2345]\\)\\s*$");
+    private static final Pattern SUBMAJOR_TRAIL_DAY = Pattern.compile("\\s*\\((?:주|주간)\\)\\s*$");
     private static final Pattern SUBMAJOR_SPACE = Pattern.compile(
-            "^.+?(?:학부|계열|대학)\\s+([가-힣A-Za-z0-9·ㆍ・•∙‧⋅․&/\\-]+(?:학과|전공|과))$");
+            "^.+?(?:학부|계열|대학|학과|과)(?:\\s+|(?=[A-Za-z]))([가-힣A-Za-z0-9·ㆍ・•∙‧⋅․&/\\-,]+(?:\\s[가-힣A-Za-z0-9·ㆍ・•∙‧⋅․&/\\-,]+)?(?:학전공|학과|학부|전공|계열|트랙|과))$");
     private static final Pattern SUBMAJOR_PAREN = Pattern.compile(
-            "^.+?(?:학부|계열|대학)\\(([가-힣A-Za-z0-9·ㆍ・•∙‧⋅․&/\\-\\s]+(?:학과|전공|과))\\)$");
+            "^.+?(?:학부|계열|대학|학과|과)\\(([가-힣A-Za-z0-9·ㆍ・•∙‧⋅․&/\\-,\\s]+(?:학전공|학과|학부|전공|계열|트랙|과))\\)$");
+    private static final Pattern MULTI_SUBMAJOR_PAREN = Pattern.compile("^(.+?)\\(([^()]+,[^()]+)\\)$");
 
     private static final Pattern GUN_PATTERN = Pattern.compile("(가군|나군|다군)");
     private static final Pattern GUN_PREFIX_TRACK = Pattern.compile("^(가군|나군|다군)(.+)$");
+    private static final Pattern INNER_JEONGSI_GUN = Pattern.compile("^([^(]+?)(?:전형)?(가군|나군|다군)(?=[\\-(])");
     private static final Pattern CAMPUS_GROUP_PATTERN = Pattern.compile("([가-힣]+캠퍼스)");
     private static final Pattern CAMPUS_GROUP_SUFFIX = Pattern.compile("·([가-힣]+캠퍼스)$");
     private static final Pattern CAMPUS_STRIP_RE = Pattern.compile("·?[가-힣]+캠퍼스");
@@ -40,11 +48,68 @@ final class PreviousAdmission {
     private static final Pattern CHUNGNAM_STAGE1_MULT = Pattern.compile("^(I{1,3}\\(일반)\\((?:200|300)\\)\\)$");
     private static final Pattern REGIONAL_SUFFIX = Pattern.compile("^(지역인재.+?)\\([가-힣·]+권\\)$");
     private static final Pattern SOOKMYUNG_GENERIC = Pattern.compile("일반학생\\(정시[가나다]군[^)]*\\)");
+    private static final Pattern OPPORTUNITY_WRAP = Pattern.compile("^(?:기회균형|고른기회)\\((.+)\\)$");
+    private static final Pattern ROMAN_I_BEFORE_PAREN = Pattern.compile("^(.+?)I\\((.+)\\)$");
+    private static final Pattern TRACK_LOOSE_PUNCT = Pattern.compile("[·,/&+]");
+
+    private static final Set<String> OPPORTUNITY_UNWRAP_BLOCKED = Set.of(
+            "일반", "정원내", "정원외", "I", "II", "1", "2"
+    );
+
+    private static final List<String[]> STATUTORY_TRACK_SYNONYMS = List.of(
+            new String[]{"특성화고등학교졸업자", "특성화고"},
+            new String[]{"특성화고교졸업자", "특성화고"},
+            new String[]{"특성화고졸업자", "특성화고"},
+            new String[]{"특성화고교출신자", "특성화고"},
+            new String[]{"특성화고출신자", "특성화고"},
+            new String[]{"특성화고등학교", "특성화고"},
+            new String[]{"특성화고교", "특성화고"},
+            new String[]{"기초생활수급권자", "기초생활수급자"},
+            new String[]{"기초수급자", "기초생활수급자"},
+            new String[]{"한부모가족지원대상자", "한부모"},
+            new String[]{"한부모가족대상자", "한부모"},
+            new String[]{"한부모가족", "한부모"},
+            new String[]{"한부모가정", "한부모"},
+            new String[]{"차상위계층", "차상위"},
+            new String[]{"기초생활수급자차상위", "기초차상위"},
+            new String[]{"수급자차상위", "기초차상위"},
+            new String[]{"사회적배려대상자", "사회배려자"},
+            new String[]{"사회배려대상자", "사회배려자"},
+            new String[]{"농어촌출신자", "농어촌"},
+            new String[]{"농어촌학생", "농어촌"},
+            new String[]{"국가보훈대상자", "국가보훈"},
+            new String[]{"특수교육대상자", "특수교육"},
+            new String[]{"기회균등제", "기회균등"}
+    );
+
+    private record SchoolTrackKey(String school, String phase, String category, String name) {}
+
+    // Officially verified 1:1 2025 -> 2026 track renames (no split tracks, no category changes).
+    private static final Map<SchoolTrackKey, String> SCHOOL_TRACK_RENAMES_2025_2026 = Map.ofEntries(
+            Map.entry(new SchoolTrackKey("강원대학교", "SUSI", "학생부교과", "일반교과"), "일반"),
+            Map.entry(new SchoolTrackKey("강원대학교", "SUSI", "학생부교과", "지역교과"), "지역인재"),
+            Map.entry(new SchoolTrackKey("강원대학교", "SUSI", "학생부종합", "미래인재서류"), "미래인재I"),
+            Map.entry(new SchoolTrackKey("강원대학교", "SUSI", "학생부종합", "미래인재면접"), "미래인재II"),
+            Map.entry(new SchoolTrackKey("국립경국대학교", "SUSI", "학생부종합", "바른인재"), "NUG인재"),
+            Map.entry(new SchoolTrackKey("국립한국교통대학교", "SUSI", "학생부종합", "학생부종합I"), "나비인재I"),
+            Map.entry(new SchoolTrackKey("국립한국교통대학교", "SUSI", "학생부종합", "학생부종합II"), "나비인재II"),
+            Map.entry(new SchoolTrackKey("청주대학교", "SUSI", "학생부교과", "교과인재"), "교과우수"),
+            Map.entry(new SchoolTrackKey("선문대학교", "SUSI", "학생부교과", "지역인재"), "지역학생"),
+            Map.entry(new SchoolTrackKey("청운대학교", "SUSI", "학생부교과", "청운인재(면접)"), "청운인재"),
+            Map.entry(new SchoolTrackKey("협성대학교", "SUSI", "학생부종합", "협성창의인재II면접"), "협성창의인재"),
+            Map.entry(new SchoolTrackKey("성균관대학교", "SUSI", "학생부종합", "면접형(과학인재)"), "과학인재"),
+            Map.entry(new SchoolTrackKey("평택대학교", "SUSI", "학생부교과", "PTU기회균형"), "PTU고른기회I"),
+            Map.entry(new SchoolTrackKey("송원대학교", "SUSI", "학생부교과", "학생부우수자(일반)"), "일반"),
+            Map.entry(new SchoolTrackKey("송원대학교", "SUSI", "학생부교과", "인성우수자(일반)"), "일반"),
+            Map.entry(new SchoolTrackKey("홍익대학교 세종캠퍼스", "SUSI", "학생부교과", "교과우수자"), "학생부교과"),
+            Map.entry(new SchoolTrackKey("을지대학교", "SUSI", "학생부교과", "지역균형(학교장추천)"), "지역균형")
+    );
 
     private static final Set<String> JEONGSI_GENERIC_NAMES = Set.of(
             "", "일반", "일반학생", "수능", "수능일반", "수능위주", "일반[일반계열]",
             "KU일반학생", "일반I", "일반1", "일반2", "일반3", "수능우수자",
-            "일반학생(수능중심)", "일반학생(수능위주)"
+            "일반학생(수능중심)", "일반학생(수능위주)",
+            "일반학생(계열모집)", "일반(사범계열)"
     );
 
     private static final Set<String> COLLEGE_JEONGSI_BASES = Set.of(
@@ -68,9 +133,11 @@ final class PreviousAdmission {
             "정시모집-", "정시모집", "정시-", "정시", "가군-", "나군-", "다군-", "가군", "나군", "다군"
     );
     private static final List<String> JEONGSI_GUN_SUFFIXES = List.of("-가군", "-나군", "-다군", "가군", "나군", "다군");
-    private static final List<String> QUOTA_PREFIXES = List.of("정원외_", "정원외-", "정원내_", "정원내-", "정원내", "정원외");
+    private static final List<String> QUOTA_PREFIXES = List.of(
+            "(정원외)", "(정원내)", "정원외_", "정원외-", "정원내_", "정원내-", "정원내", "정원외"
+    );
     private static final List<String> DESCRIPTIVE_SUFFIXES = List.of(
-            "(정원외)", "(정원내)", "-수능최저학력기준적용", "-수능최저학력기준미적용"
+            "(정원외)", "(정원내)", "(계약학과)", "-계약학과", "-수능최저학력기준적용", "-수능최저학력기준미적용"
     );
 
     static String compact(String value) {
@@ -101,6 +168,8 @@ final class PreviousAdmission {
         s = DEPT_NIGHT_FULL.matcher(s).replaceFirst("(야)");
         s = DEPT_YEAR_TAG.matcher(s).replaceAll("");
         s = DEPT_SHORT_YEAR_TAG.matcher(s).replaceFirst("");
+        s = DEPT_TRACK_GROUP_TAG.matcher(s).replaceAll("($1)");
+        s = DEPT_TRACK_PAREN_SUFFIX.matcher(s).replaceAll(")");
         s = s.toLowerCase(Locale.ROOT)
                 .replace("Ⅰ", "i")
                 .replace("Ⅱ", "ii")
@@ -115,17 +184,51 @@ final class PreviousAdmission {
         return stem.length() >= 2 ? stem : loose;
     }
 
-    static String submajorStem(String raw) {
+    private static String extractSubmajorOrSelf(String raw) {
         String s = raw == null ? "" : raw.strip();
-        Matcher m1 = SUBMAJOR_SPACE.matcher(s);
+        String sClean = SUBMAJOR_TRAIL_YEAR.matcher(s).replaceFirst("");
+        sClean = SUBMAJOR_TRAIL_SHORT_YEAR.matcher(sClean).replaceFirst("");
+        sClean = SUBMAJOR_TRAIL_DAY.matcher(sClean).replaceFirst("");
+        Matcher m1 = SUBMAJOR_SPACE.matcher(sClean);
         if (m1.matches() && compact(m1.group(1)).length() >= 3) {
-            return stemDept(m1.group(1));
+            return m1.group(1);
         }
-        Matcher m2 = SUBMAJOR_PAREN.matcher(s);
-        if (m2.matches() && compact(m2.group(1)).length() >= 3) {
-            return stemDept(m2.group(1));
+        Matcher m2 = SUBMAJOR_PAREN.matcher(sClean);
+        if (m2.matches() && !m2.group(1).contains(",") && compact(m2.group(1)).length() >= 3) {
+            return m2.group(1);
         }
-        return stemDept(s);
+        return s;
+    }
+
+    static String submajorStem(String raw) {
+        return stemDept(extractSubmajorOrSelf(raw));
+    }
+
+    /** Strips enumerative multi-submajor parentheticals like 학부(A전공, B전공) while preserving single submajors. */
+    static String multiSubmajorParent(String raw) {
+        String s = raw == null ? "" : raw.strip();
+        Matcher m = MULTI_SUBMAJOR_PAREN.matcher(s);
+        if (!m.matches()) return looseDept(s);
+        String[] parts = m.group(2).split(",");
+        int count = 0;
+        for (String part : parts) {
+            String trimmed = part.strip();
+            if (trimmed.isEmpty()) continue;
+            if (!(trimmed.endsWith("전공") || trimmed.endsWith("트랙"))) return looseDept(s);
+            count++;
+        }
+        return count >= 2 ? looseDept(m.group(1)) : looseDept(s);
+    }
+
+    /** Broadest fallback stem (D6, after D3 & D4): handles 학전공<->학과/학부 and 계열 (strictly stem >= 3 chars). */
+    static String broadStem(String raw) {
+        String loose = looseDept(extractSubmajorOrSelf(raw));
+        if (loose.endsWith("계열")) {
+            String without = loose.substring(0, loose.length() - 2);
+            return without.length() >= 3 ? without : "";
+        }
+        String stem = DEPT_BROAD_UNIT_SUFFIX.matcher(loose).replaceFirst("");
+        return stem.length() >= 2 ? stem : "";
     }
 
     /** Block comparing explicitly different degree durations (e.g. 건축학과(4년제) vs 건축학과(5년제)). */
@@ -175,6 +278,41 @@ final class PreviousAdmission {
         if (reg.matches()) return reg.group(1);
         if ("일반(안성,평택)".equals(name)) return "일반";
         return name;
+    }
+
+    /** Tier 2B general Korean admissions statutory track spelling normalization (strictly 1:1 on both sides). */
+    static String canonTrackLoose(String category, String name, String phase, boolean college) {
+        String s = softTrackAlias(category, name, phase, college);
+        if (s.isEmpty()) return s;
+        Matcher wrap = OPPORTUNITY_WRAP.matcher(s);
+        if (wrap.matches()) {
+            String inner = wrap.group(1);
+            if (inner.length() >= 2 && !OPPORTUNITY_UNWRAP_BLOCKED.contains(inner)) {
+                s = inner;
+            }
+        }
+        s = ROMAN_I_BEFORE_PAREN.matcher(s).replaceFirst("$1($2)");
+        s = TRACK_LOOSE_PUNCT.matcher(s).replaceAll("").replace("및", "");
+        if (s.contains("특별")) {
+            String stripped = s.replace("특별", "");
+            if (stripped.length() >= 2) s = stripped;
+        }
+        if ("학생부교과".equals(category) && "특성화고교과".equals(s)) {
+            s = "특성화고";
+        }
+        for (String[] pair : STATUTORY_TRACK_SYNONYMS) {
+            s = s.replace(pair[0], pair[1]);
+        }
+        if ("SUSI".equals(phase) && !college) {
+            if ("학생부교과".equals(category) && "교과".equals(s)) s = "일반";
+            else if ("학생부종합".equals(category) && "종합".equals(s)) s = "일반";
+        }
+        return s;
+    }
+
+    static String schoolRenamedPriorName(String school, String phase, String category, String normName) {
+        if (school == null || normName == null) return null;
+        return SCHOOL_TRACK_RENAMES_2025_2026.get(new SchoolTrackKey(school, phase, category, normName));
     }
 
     static String extractGun(String text) {
@@ -468,6 +606,8 @@ final class PreviousAdmission {
                         }
                     }
                 }
+                // Strip inner gun tag ONLY outside parens before '-' or '(' (e.g. 일반전형나군-사범계열 -> 일반-사범계열)
+                n = INNER_JEONGSI_GUN.matcher(n).replaceFirst("$1");
                 for (String sfx : JEONGSI_GUN_SUFFIXES) {
                     if (n.endsWith(sfx) && n.length() > sfx.length()) {
                         n = n.substring(0, n.length() - sfx.length());
@@ -488,9 +628,22 @@ final class PreviousAdmission {
                 break;
             }
         }
-        for (String sfx : DESCRIPTIVE_SUFFIXES) {
-            if (n.endsWith(sfx) && n.length() > sfx.length()) {
-                n = n.substring(0, n.length() - sfx.length());
+        boolean sfxChanged = true;
+        while (sfxChanged) {
+            sfxChanged = false;
+            for (String sfx : DESCRIPTIVE_SUFFIXES) {
+                if (n.endsWith(sfx) && n.length() > sfx.length()) {
+                    n = n.substring(0, n.length() - sfx.length());
+                    sfxChanged = true;
+                }
+            }
+            if ("JEONGSI".equals(phase) && !college) {
+                for (String sfx : JEONGSI_GUN_SUFFIXES) {
+                    if (n.endsWith(sfx) && n.length() > sfx.length()) {
+                        n = n.substring(0, n.length() - sfx.length());
+                        sfxChanged = true;
+                    }
+                }
             }
         }
 
@@ -513,16 +666,18 @@ final class PreviousAdmission {
         n = stripTrailingJeonhyeong(n);
         n = stripOuterBalancedParens(n);
 
-        String redundantTag = switch (cat) {
-            case "학생부교과" -> "(교과)";
-            case "학생부종합" -> "(종합)";
-            case "수능" -> "(수능)";
-            case "논술" -> "(논술)";
-            case "실기/실적" -> "(실기)";
-            default -> "";
+        List<String> redundantTags = switch (cat) {
+            case "학생부교과" -> List.of("(교과)", "[교과]");
+            case "학생부종합" -> List.of("(종합)", "[종합]");
+            case "수능" -> List.of("(수능)", "[수능]");
+            case "논술" -> List.of("(논술)", "[논술]");
+            case "실기/실적" -> List.of("(실기)", "[실기]");
+            default -> List.of();
         };
-        if (!redundantTag.isEmpty() && n.endsWith(redundantTag) && n.length() > redundantTag.length()) {
-            n = n.substring(0, n.length() - redundantTag.length());
+        for (String tag : redundantTags) {
+            if (n.endsWith(tag) && n.length() > tag.length()) {
+                n = n.substring(0, n.length() - tag.length());
+            }
         }
 
         if (college && (cat.isEmpty() || "일반전형".equals(cat)) && "일반".equals(n)) {
@@ -559,18 +714,25 @@ final class PreviousAdmission {
             Set<Long> uniqueExact,
             Set<Long> uniqueCollegeSpecial,
             Set<Long> uniqueSoftAlias,
+            Set<Long> uniqueLooseTrack,
+            Set<Long> uniqueSchoolRenamed,
             Set<Long> uniqueCollegeJeongsiIlban,
             Set<Long> uniqueJeongsiNoGroup,
+            Set<Long> uniqueJeongsiNoGroupLoose,
             Set<Long> uniqueJeongsiGeneric,
             Set<Long> uniqueJeongsiGenericWithGroup,
             Set<Long> collegeResultIds
     ) {
         static Context empty() {
-            return new Context(Map.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of());
+            return new Context(Map.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(),
+                    Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of());
         }
     }
 
-    private record RowMeta(AdmissionResult row, boolean college, Normalized norm, String softAlias) {}
+    private record RowMeta(
+            AdmissionResult row, boolean college, Normalized norm,
+            String softAlias, String looseTrack, String renamedPrior
+    ) {}
 
     static Context pairs(AdmissionResultRepository repository, List<AdmissionResult> page) {
         Set<Long> units = new HashSet<>();
@@ -593,15 +755,23 @@ final class PreviousAdmission {
                     boolean col = isCollegeResult(r);
                     Normalized norm = normalize(r.getPhase(), r.getSelectionCategory(),
                             r.getSelectionName(), r.getRecruitmentGroup(), col);
-                    return new RowMeta(r, col, norm, softTrackAlias(norm.category(), norm.name(), r.getPhase(), col));
+                    String sa = softTrackAlias(norm.category(), norm.name(), r.getPhase(), col);
+                    String lt = canonTrackLoose(norm.category(), norm.name(), r.getPhase(), col);
+                    String ren = r.getAdmissionYear() == 2026
+                            ? schoolRenamedPriorName(r.getUniversity().getName(), r.getPhase(), norm.category(), norm.name())
+                            : null;
+                    return new RowMeta(r, col, norm, sa, lt, ren);
                 })
                 .toList();
 
         Map<ExactKey, List<RowMeta>> byExact = new HashMap<>();
         Map<CollegeSpecialKey, List<RowMeta>> byColSpecial = new HashMap<>();
         Map<ExactKey, List<RowMeta>> bySoftAlias = new HashMap<>();
+        Map<ExactKey, List<RowMeta>> byLooseTrack = new HashMap<>();
+        Map<ExactKey, List<RowMeta>> bySchoolRenamed = new HashMap<>();
         Map<CollegeJeongsiIlbanKey, List<RowMeta>> byColJeongsiIlban = new HashMap<>();
         Map<JeongsiNoGroupKey, List<RowMeta>> byJeongsiNoGrp = new HashMap<>();
+        Map<JeongsiNoGroupKey, List<RowMeta>> byJeongsiNoGrpLoose = new HashMap<>();
         Map<JeongsiGenericKey, List<RowMeta>> byJeongsiGen = new HashMap<>();
         Map<JeongsiGenericGroupKey, List<RowMeta>> byJeongsiGenGrp = new HashMap<>();
 
@@ -619,6 +789,14 @@ final class PreviousAdmission {
             }
             bySoftAlias.computeIfAbsent(new ExactKey(y, uId, unitId, ph, n.category(), m.softAlias, n.group()),
                     k -> new ArrayList<>()).add(m);
+            if (!m.looseTrack.isEmpty()) {
+                byLooseTrack.computeIfAbsent(new ExactKey(y, uId, unitId, ph, n.category(), m.looseTrack, n.group()),
+                        k -> new ArrayList<>()).add(m);
+            }
+            if (m.renamedPrior != null) {
+                bySchoolRenamed.computeIfAbsent(new ExactKey(y, uId, unitId, ph, n.category(), m.renamedPrior, n.group()),
+                        k -> new ArrayList<>()).add(m);
+            }
             if ("JEONGSI".equals(ph) && m.college
                     && (("수능".equals(n.category()) && ("일반".equals(n.name()) || "일반학생".equals(n.name())))
                     || ("일반전형".equals(n.category()) && n.name().isEmpty()))) {
@@ -629,6 +807,10 @@ final class PreviousAdmission {
             if ("JEONGSI".equals(ph) && !m.college) {
                 byJeongsiNoGrp.computeIfAbsent(new JeongsiNoGroupKey(y, uId, unitId, n.category(), m.softAlias),
                         k -> new ArrayList<>()).add(m);
+                if (!m.looseTrack.isEmpty()) {
+                    byJeongsiNoGrpLoose.computeIfAbsent(new JeongsiNoGroupKey(y, uId, unitId, n.category(), m.looseTrack),
+                            k -> new ArrayList<>()).add(m);
+                }
                 if (n.jeongsiGeneric()) {
                     byJeongsiGen.computeIfAbsent(new JeongsiGenericKey(y, uId, unitId),
                             k -> new ArrayList<>()).add(m);
@@ -644,8 +826,11 @@ final class PreviousAdmission {
         Set<Long> uniqueExact = new HashSet<>();
         Set<Long> uniqueColSpecial = new HashSet<>();
         Set<Long> uniqueSoftAlias = new HashSet<>();
+        Set<Long> uniqueLooseTrack = new HashSet<>();
+        Set<Long> uniqueSchoolRenamed = new HashSet<>();
         Set<Long> uniqueColJeongsiIlban = new HashSet<>();
         Set<Long> uniqueJeongsiNoGrp = new HashSet<>();
+        Set<Long> uniqueJeongsiNoGrpLoose = new HashSet<>();
         Set<Long> uniqueJeongsiGen = new HashSet<>();
         Set<Long> uniqueJeongsiGenGrp = new HashSet<>();
         Set<Long> collegeIds = new HashSet<>();
@@ -663,6 +848,10 @@ final class PreviousAdmission {
             Long unitId = row.getUnit().getId();
             String ph = row.getPhase();
             String sa = softTrackAlias(n.category(), n.name(), ph, col);
+            String lt = canonTrackLoose(n.category(), n.name(), ph, col);
+            String ren = year == 2026
+                    ? schoolRenamedPriorName(row.getUniversity().getName(), ph, n.category(), n.name())
+                    : null;
 
             ExactKey ek = new ExactKey(year, uId, unitId, ph, n.category(), n.name(), n.group());
             boolean isUniqExact = isSingle(byExact.get(ek), row.getId());
@@ -679,6 +868,22 @@ final class PreviousAdmission {
             boolean isUniqSoft = isSingle(bySoftAlias.get(sk), row.getId());
             if (isUniqSoft) uniqueSoftAlias.add(row.getId());
 
+            boolean isUniqLoose = false;
+            if (!lt.isEmpty()) {
+                ExactKey lk = new ExactKey(year, uId, unitId, ph, n.category(), lt, n.group());
+                isUniqLoose = isSingle(byLooseTrack.get(lk), row.getId());
+                if (isUniqLoose) uniqueLooseTrack.add(row.getId());
+            }
+
+            boolean isUniqRenamed = false;
+            if (ren != null) {
+                ExactKey rk = new ExactKey(year, uId, unitId, ph, n.category(), ren, n.group());
+                // Also ensure 2026 does not already contain a row using the old 2025 track name in the same unit.
+                isUniqRenamed = isSingle(bySchoolRenamed.get(rk), row.getId())
+                        && byExact.getOrDefault(rk, List.of()).isEmpty();
+                if (isUniqRenamed) uniqueSchoolRenamed.add(row.getId());
+            }
+
             boolean isUniqColJeongsiIlban = false;
             if ("JEONGSI".equals(ph) && col && "수능".equals(n.category())
                     && ("일반".equals(n.name()) || "일반학생".equals(n.name()))) {
@@ -690,12 +895,18 @@ final class PreviousAdmission {
             }
 
             boolean isUniqJNoGrp = false;
+            boolean isUniqJNoGrpLoose = false;
             boolean isUniqJGen = false;
             boolean isUniqJGenGrp = false;
             if ("JEONGSI".equals(ph) && !col) {
                 JeongsiNoGroupKey jk = new JeongsiNoGroupKey(year, uId, unitId, n.category(), sa);
                 isUniqJNoGrp = isSingle(byJeongsiNoGrp.get(jk), row.getId());
                 if (isUniqJNoGrp) uniqueJeongsiNoGrp.add(row.getId());
+                if (!lt.isEmpty()) {
+                    JeongsiNoGroupKey jkl = new JeongsiNoGroupKey(year, uId, unitId, n.category(), lt);
+                    isUniqJNoGrpLoose = isSingle(byJeongsiNoGrpLoose.get(jkl), row.getId());
+                    if (isUniqJNoGrpLoose) uniqueJeongsiNoGrpLoose.add(row.getId());
+                }
                 if (n.jeongsiGeneric()) {
                     isUniqJGen = isSingle(byJeongsiGen.get(new JeongsiGenericKey(year, uId, unitId)), row.getId());
                     if (isUniqJGen) uniqueJeongsiGen.add(row.getId());
@@ -720,6 +931,14 @@ final class PreviousAdmission {
                 var p = bySoftAlias.getOrDefault(new ExactKey(year - 1, uId, unitId, ph, n.category(), sa, n.group()), List.of());
                 if (p.size() == 1 && p.getFirst().college == col) matched = p.getFirst();
             }
+            if (matched == null && isUniqLoose) {
+                var p = byLooseTrack.getOrDefault(new ExactKey(year - 1, uId, unitId, ph, n.category(), lt, n.group()), List.of());
+                if (p.size() == 1 && p.getFirst().college == col) matched = p.getFirst();
+            }
+            if (matched == null && isUniqRenamed) {
+                var p = byExact.getOrDefault(new ExactKey(year - 1, uId, unitId, ph, n.category(), ren, n.group()), List.of());
+                if (p.size() == 1 && p.getFirst().college == col) matched = p.getFirst();
+            }
             if (matched == null && isUniqColJeongsiIlban) {
                 String baseGrp = splitGroupCampus(n.group())[0];
                 var p = byColJeongsiIlban.getOrDefault(new CollegeJeongsiIlbanKey(year - 1, uId, unitId, baseGrp), List.of());
@@ -730,6 +949,12 @@ final class PreviousAdmission {
             if (matched == null && "JEONGSI".equals(ph) && !col) {
                 if (isUniqJNoGrp) {
                     var p = byJeongsiNoGrp.getOrDefault(new JeongsiNoGroupKey(year - 1, uId, unitId, n.category(), sa), List.of());
+                    if (p.size() == 1 && !p.getFirst().college && groupsCompatible(n.group(), p.getFirst().norm.group())) {
+                        matched = p.getFirst();
+                    }
+                }
+                if (matched == null && isUniqJNoGrpLoose) {
+                    var p = byJeongsiNoGrpLoose.getOrDefault(new JeongsiNoGroupKey(year - 1, uId, unitId, n.category(), lt), List.of());
                     if (p.size() == 1 && !p.getFirst().college && groupsCompatible(n.group(), p.getFirst().norm.group())) {
                         matched = p.getFirst();
                     }
@@ -753,7 +978,8 @@ final class PreviousAdmission {
             }
         }
         return new Context(priorPairs, uniqueExact, uniqueColSpecial, uniqueSoftAlias,
-                uniqueColJeongsiIlban, uniqueJeongsiNoGrp, uniqueJeongsiGen, uniqueJeongsiGenGrp, collegeIds);
+                uniqueLooseTrack, uniqueSchoolRenamed, uniqueColJeongsiIlban,
+                uniqueJeongsiNoGrp, uniqueJeongsiNoGrpLoose, uniqueJeongsiGen, uniqueJeongsiGenGrp, collegeIds);
     }
 
     private static boolean isSingle(List<RowMeta> list, Long id) {

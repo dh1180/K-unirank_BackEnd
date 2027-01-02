@@ -612,4 +612,72 @@ class AdmissionApiIntegrationTest {
                 .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber())
                 .andExpect(jsonPath("$.items[1].metrics[0].previousValue").doesNotExist());
     }
+
+    @Test void matchesV4LooseTrackSchoolRenameAndMultiSubmajorEndToEnd() throws Exception {
+        sources.deleteAll();
+        schools.deleteAll();
+        jdbc.update("""
+            insert into universities (university_id,name,university_type,is_active,created_at,updated_at)
+            values (14,'강원대학교','대학',true,now(),now()),
+                   (31,'경북대학교','대학',true,now(),now()),
+                   (47,'고려대학교','대학',true,now(),now()),
+                   (64,'국립경국대학교','대학',true,now(),now()),
+                   (207,'순천향대학교','대학',true,now(),now())
+            """);
+
+        // 1. 강원대: 일반교과전형 <-> 일반전형 (verified rename), 도시건축학과(5년제)는 차단
+        var kw = schools.findById(14L).orElseThrow();
+        var kwSrc = sources.save(new AdmissionSource(kw, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var kwKor = units.save(new RecruitmentUnit(kw, "국어교육과", "", true));
+        var kwRow = results.save(new AdmissionResult(kwSrc, kw, kwKor, 2026, "SUSI", "학생부교과", "일반교과전형"));
+        metrics.save(new AdmissionMetric(kwRow, "STUDENT_GRADE_70_CUT", new BigDecimal("2.80"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/14").param("year", "2026").param("q", "국어교육과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber());
+
+        // 2. 국립경국대: 바른인재 <-> NUG 인재전형
+        var gknu = schools.findById(64L).orElseThrow();
+        var gknuSrc = sources.save(new AdmissionSource(gknu, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var gknuNurse = units.save(new RecruitmentUnit(gknu, "간호학과", "", true));
+        var gknuRow = results.save(new AdmissionResult(gknuSrc, gknu, gknuNurse, 2026, "SUSI", "학생부종합", "학생부종합[바른인재전형"));
+        metrics.save(new AdmissionMetric(gknuRow, "STUDENT_GRADE_70_CUT", new BigDecimal("3.30"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/64").param("year", "2026").param("q", "간호학과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber());
+
+        // 3. 고려대: 반도체공학과 정시 계약학과 <-> 일반(가군)
+        var ku = schools.findById(47L).orElseThrow();
+        var kuSrc = sources.save(new AdmissionSource(ku, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var kuSemi = units.save(new RecruitmentUnit(ku, "반도체공학과", "", true));
+        var kuRow = results.save(new AdmissionResult(kuSrc, ku, kuSemi, 2026, "JEONGSI", "수능", "수능:일반전형(계약학과)"));
+        metrics.save(new AdmissionMetric(kuRow, "CSAT_PERCENTILE_MEAN_70_CUT", new BigDecimal("97.0"), "백분위"));
+
+        mvc.perform(get("/api/v1/admissions/universities/47").param("year", "2026").param("phase", "JEONGSI"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").value(93.33));
+
+        // 4. 경북대: 사회복지학부(사회복지미시전공, 사회복지거시전공) <-> 사회복지학부 (multi-submajor parent)
+        var knu = schools.findById(31L).orElseThrow();
+        var knuSrc = sources.save(new AdmissionSource(knu, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var knuSw = units.save(new RecruitmentUnit(knu, "사회복지학부(사회복지미시전공, 사회복지거시전공)", "", true));
+        var knuRow = results.save(new AdmissionResult(knuSrc, knu, knuSw, 2026, "SUSI", "학생부교과", "교과우수자전형"));
+        metrics.save(new AdmissionMetric(knuRow, "STUDENT_GRADE_70_CUT", new BigDecimal("3.10"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/31").param("year", "2026").param("q", "사회복지학부"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").isNumber());
+
+        // 5. 순천향대: 충청형지역인재전형(2025 지역인재 분할 전형) 반드시 차단
+        var sch = schools.findById(207L).orElseThrow();
+        var schSrc = sources.save(new AdmissionSource(sch, 2026, "ADIGA", "https://www.adiga.kr/"));
+        var schNurse = units.save(new RecruitmentUnit(sch, "간호학과", "", true));
+        var schRow = results.save(new AdmissionResult(schSrc, sch, schNurse, 2026, "SUSI", "학생부교과", "충청형지역인재전형"));
+        metrics.save(new AdmissionMetric(schRow, "STUDENT_GRADE_70_CUT", new BigDecimal("2.50"), "등급"));
+
+        mvc.perform(get("/api/v1/admissions/universities/207").param("year", "2026").param("q", "간호학과"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].metrics[0].previousValue").doesNotExist());
+    }
 }

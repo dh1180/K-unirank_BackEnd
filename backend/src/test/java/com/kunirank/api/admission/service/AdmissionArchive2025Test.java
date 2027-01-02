@@ -159,7 +159,10 @@ class AdmissionArchive2025Test {
                 Set.of(1008L),
                 Set.of(1002L),
                 Set.of(),
+                Set.of(),
+                Set.of(),
                 Set.of(1003L, 1009L),
+                Set.of(),
                 Set.of(1003L, 1009L),
                 Set.of(),
                 Set.of(1005L, 1006L, 1007L, 1008L)
@@ -295,8 +298,11 @@ class AdmissionArchive2025Test {
                 Set.of(2001L, 2002L, 2003L, 2004L, 2005L, 2006L, 2007L, 2008L, 2009L, 2010L, 2011L, 2012L, 2013L, 2014L),
                 Set.of(),
                 Set.of(2001L, 2002L, 2003L, 2004L, 2005L, 2006L, 2007L, 2008L, 2010L, 2011L, 2012L, 2013L, 2014L),
+                Set.of(),
+                Set.of(),
                 Set.of(2009L),
                 Set.of(2004L, 2006L, 2007L, 2014L),
+                Set.of(),
                 Set.of(2004L, 2006L, 2007L, 2014L),
                 Set.of(2004L, 2006L, 2007L),
                 Set.of(2009L, 2010L, 2011L)
@@ -320,5 +326,166 @@ class AdmissionArchive2025Test {
         assertEquals(0, new BigDecimal("5.07").compareTo(out.get(11).metrics().get(0).previousValue())); // 한국외대 그리스・불가리아학과
         assertNull(out.get(12).metrics().get(0).previousValue());    // 이화여대 미래인재전형-서류형 != 미래인재전형
         assertEquals(0, new BigDecimal("2").compareTo(out.get(13).metrics().get(0).previousValue())); // 한국전통문화대 정시 INITIAL_CSAT_AVERAGE
+    }
+
+    @Test
+    void matchesV4RulesAgainstRealArchiveWithStrictGuards() {
+        live.update("insert into universities values (14,'강원대학교','대학',true)");
+        live.update("insert into universities values (31,'경북대학교','대학',true)");
+        live.update("insert into universities values (41,'경희대학교','대학',true)");
+        live.update("insert into universities values (47,'고려대학교','대학',true)");
+        live.update("insert into universities values (64,'국립경국대학교','대학',true)");
+        live.update("insert into universities values (162,'서강대학교','대학',true)");
+        live.update("insert into universities values (184,'성결대학교','대학',true)");
+        live.update("insert into universities values (186,'성균관대학교','대학',true)");
+        live.update("insert into universities values (203,'숙명여자대학교','대학',true)");
+        live.update("insert into universities values (207,'순천향대학교','대학',true)");
+        live.update("insert into universities values (228,'영남대학교','대학',true)");
+        live.update("insert into universities values (320,'국립한국교통대학교','대학',true)");
+        live.update("insert into universities values (386,'협성대학교','대학',true)");
+
+        live.update("insert into recruitment_units values (301, 14, '국어교육과', '', true)");
+        live.update("insert into recruitment_units values (302, 14, '건축학과(5)', '', true)");
+        live.update("insert into recruitment_units values (303, 14, '도시건축학과(5년제)', '', true)");
+        live.update("insert into recruitment_units values (304, 64, '간호학과', '', true)");
+        live.update("insert into recruitment_units values (305, 320, '컴퓨터공학과', '', true)");
+        live.update("insert into recruitment_units values (306, 386, '세무회계학과', '', true)");
+        live.update("insert into recruitment_units values (307, 47, '반도체공학과', '', true)");
+        live.update("insert into recruitment_units values (308, 186, '소프트웨어학과', '', true)");
+        live.update("insert into recruitment_units values (309, 186, '한문교육과', '', true)");
+        live.update("insert into recruitment_units values (310, 186, '교육학과', '', true)");
+        live.update("insert into recruitment_units values (311, 31, '사회복지학부(사회복지미시전공, 사회복지거시전공)', '', true)");
+        live.update("insert into recruitment_units values (312, 31, '컴퓨터학부(심화컴퓨팅전공)', '', true)");
+        live.update("insert into recruitment_units values (313, 162, '경영학부(경영학전공)', '', true)");
+        live.update("insert into recruitment_units values (314, 41, '지리학과(인문계열)', '', true)");
+        live.update("insert into recruitment_units values (315, 228, '경영학과', '', true)");
+        live.update("insert into recruitment_units values (316, 184, '컴퓨터공학과', '', true)");
+        live.update("insert into recruitment_units values (317, 203, '경영학부', '', true)");
+        live.update("insert into recruitment_units values (318, 207, '간호학과', '', true)");
+
+        var page = List.of(
+                // 0: 강원대 일반교과전형 <-> 일반전형 (T2C verified rename)
+                row2026(3001, 14, "강원대학교", 301, "국어교육과", "SUSI", "학생부교과", "일반교과전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("2.80"))
+                )),
+                // 1: 강원대 건축학과(5) <-> 건축학과(5 년제) (D2)
+                row2026(3002, 14, "강원대학교", 302, "건축학과(5)", "SUSI", "학생부교과", "일반교과전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("3.40"))
+                )),
+                // 2: Negative guard — 강원대 도시건축학과(5년제) MUST NOT match 건축학과(5 년제)
+                row2026(3003, 14, "강원대학교", 303, "도시건축학과(5년제)", "SUSI", "학생부교과", "일반교과전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.10"))
+                )),
+                // 3: 국립경국대 바른인재 <-> NUG 인재전형
+                row2026(3004, 64, "국립경국대학교", 304, "간호학과", "SUSI", "학생부종합", "학생부종합[바른인재전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("3.30"))
+                )),
+                // 4: 국립한국교통대 학생부종합전형Ⅱ <-> 나비인재전형Ⅱ
+                row2026(3005, 320, "국립한국교통대학교", 305, "컴퓨터공학과", "SUSI", "학생부종합", "학생부종합전형Ⅱ", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.20"))
+                )),
+                // 5: 국립한국교통대 기회균등제전형 <-> 기회균등전형 (T2B loose track)
+                row2026(3006, 320, "국립한국교통대학교", 305, "컴퓨터공학과", "SUSI", "학생부교과", "기회균등제전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.60"))
+                )),
+                // 6: 협성대 협성창의인재 Ⅱ 면접 <-> 협성창의인재전형
+                row2026(3007, 386, "협성대학교", 306, "세무회계학과", "SUSI", "학생부종합", "학생부종합(협성창의인재 Ⅱ 면접))", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.40"))
+                )),
+                // 7: 고려대 학업우수전형(계약학과) <-> 학업우수
+                row2026(3008, 47, "고려대학교", 307, "반도체공학과", "SUSI", "학생부종합", "학생부종합:학업우수전형(계약학과)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("1.73"))
+                )),
+                // 8: 고려대 수능:일반전형(계약학과) <-> 일반(가군)
+                row2026(3009, 47, "고려대학교", 307, "반도체공학과", "JEONGSI", "수능", "수능:일반전형(계약학과)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("CSAT_PERCENTILE_MEAN_70_CUT", "백분위", new BigDecimal("97.0"))
+                )),
+                // 9: 성균관대 학생부종합(면접형-과학인재) <-> 학생부종합(과학인재)
+                row2026(3010, 186, "성균관대학교", 308, "소프트웨어학과", "SUSI", "학생부종합", "학생부종합(면접형-과학인재)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("2.60"))
+                )),
+                // 10: 성균관대 일반전형 나군-사범계열 한문교육과 (25 나군 == 26 나군 -> 매칭!)
+                row2026(3011, 186, "성균관대학교", 309, "한문교육과", "JEONGSI", "수능", "일반전형 나군-사범계열", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("CSAT_KOREAN_PERCENTILE_70_CUT", "백분위", new BigDecimal("94.0"))
+                )),
+                // 11: Negative guard — 성균관대 일반전형 나군-사범계열 교육학과 (25 가군 != 26 나군 -> 차단!)
+                row2026(3012, 186, "성균관대학교", 310, "교육학과", "JEONGSI", "수능", "일반전형 나군-사범계열", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("CSAT_KOREAN_PERCENTILE_70_CUT", "백분위", new BigDecimal("94.0"))
+                )),
+                // 12: 경북대 사회복지학부(사회복지미시전공, 사회복지거시전공) <-> 사회복지학부 (D5 multi-submajor parent)
+                row2026(3013, 31, "경북대학교", 311, "사회복지학부(사회복지미시전공, 사회복지거시전공)", "SUSI", "학생부교과", "교과우수자전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("3.10"))
+                )),
+                // 13: Negative guard — 경북대 컴퓨터학부(심화컴퓨팅전공) 단일 세부전공은 컴퓨터학부와 절대 매칭 금지!
+                row2026(3014, 31, "경북대학교", 312, "컴퓨터학부(심화컴퓨팅전공)", "SUSI", "학생부교과", "교과우수자전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("2.30"))
+                )),
+                // 14: 서강대 경영학부(경영학전공) <-> 경영학부 (D6 broad stem)
+                row2026(3015, 162, "서강대학교", 313, "경영학부(경영학전공)", "SUSI", "학생부교과", "학생부교과(지역균형)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("1.50"))
+                )),
+                // 15: 경희대 지리학과(인문계열) <-> 지리학과(인문) (D2)
+                row2026(3016, 41, "경희대학교", 314, "지리학과(인문계열)", "SUSI", "학생부교과", "지역균형전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("1.90"))
+                )),
+                // 16: 영남대 기회균형전형(일반) <-> 기회균형전형Ⅰ(일반) (T2B)
+                row2026(3017, 228, "영남대학교", 315, "경영학과", "SUSI", "학생부교과", "학생부교과]기회균형전형(일반)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.30"))
+                )),
+                // 17: 성결대 기회균형선발전형 <-> (정원외)기회균형선발전형 (T1)
+                row2026(3018, 184, "성결대학교", 316, "컴퓨터공학과", "SUSI", "학생부교과", "기회균형선발전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("4.80"))
+                )),
+                // 18: Regression guard — 숙명여대 수능(일반학생(정시가군-인문계, 자연계)전형) <-> 가군
+                row2026(3019, 203, "숙명여자대학교", 317, "경영학부", "JEONGSI", "수능", "수능(일반학생(정시가군-인문계, 자연계)전형)", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("CSAT_KOREAN_PERCENTILE_70_CUT", "백분위", new BigDecimal("88.0"))
+                )),
+                // 19: Negative guard — 순천향대 충청형지역인재전형 (2025 지역인재 분할 전형 -> 반드시 차단!)
+                row2026(3020, 207, "순천향대학교", 318, "간호학과", "SUSI", "학생부교과", "충청형지역인재전형", "", "ADIGA", List.of(
+                        new AdmissionMetricResponse("STUDENT_GRADE_70_CUT", "등급", new BigDecimal("2.50"))
+                ))
+        );
+
+        Set<Long> allIds = Set.of(
+                3001L, 3002L, 3003L, 3004L, 3005L, 3006L, 3007L, 3008L, 3009L, 3010L,
+                3011L, 3012L, 3013L, 3014L, 3015L, 3016L, 3017L, 3018L, 3019L, 3020L
+        );
+        var ctx = new PreviousAdmission.Context(
+                Map.of(),
+                allIds,
+                Set.of(),
+                allIds,
+                allIds,
+                Set.of(3001L, 3002L, 3003L, 3004L, 3005L, 3007L, 3010L),
+                Set.of(),
+                Set.of(3009L, 3011L, 3012L, 3019L),
+                Set.of(3009L, 3011L, 3012L, 3019L),
+                Set.of(3009L, 3011L, 3012L, 3019L),
+                Set.of(3011L, 3012L, 3019L),
+                Set.of()
+        );
+
+        var out = archive.compare(page, ctx);
+
+        assertNotNull(out.get(0).metrics().get(0).previousValue());  // 강원대 일반교과 -> 일반
+        assertNotNull(out.get(1).metrics().get(0).previousValue());  // 강원대 건축학과(5) -> 건축학과(5 년제)
+        assertNull(out.get(2).metrics().get(0).previousValue());     // 강원대 도시건축학과(5년제) 차단!
+        assertNotNull(out.get(3).metrics().get(0).previousValue());  // 국립경국대 바른인재 -> NUG인재
+        assertNotNull(out.get(4).metrics().get(0).previousValue());  // 국립한국교통대 학생부종합II -> 나비인재II
+        assertNotNull(out.get(5).metrics().get(0).previousValue());  // 국립한국교통대 기회균등제 -> 기회균등
+        assertNotNull(out.get(6).metrics().get(0).previousValue());  // 협성대 협성창의인재II면접 -> 협성창의인재
+        assertNotNull(out.get(7).metrics().get(0).previousValue());  // 고려대 반도체공학과 학업우수(계약학과)
+        assertEquals(0, new BigDecimal("93.33").compareTo(out.get(8).metrics().get(0).previousValue())); // 고려대 반도체공학과 정시 계약학과
+        assertNotNull(out.get(9).metrics().get(0).previousValue());  // 성균관대 면접형-과학인재 -> 과학인재
+        assertNotNull(out.get(10).metrics().get(0).previousValue()); // 성균관대 한문교육과 나군==나군
+        assertNull(out.get(11).metrics().get(0).previousValue());    // 성균관대 교육학과 나군!=가군 차단!
+        assertNotNull(out.get(12).metrics().get(0).previousValue()); // 경북대 사회복지학부(미시,거시) -> 사회복지학부
+        assertNull(out.get(13).metrics().get(0).previousValue());    // 경북대 컴퓨터학부(심화컴퓨팅전공) 단일 세부전공 차단!
+        assertNotNull(out.get(14).metrics().get(0).previousValue()); // 서강대 경영학부(경영학전공) -> 경영학부
+        assertNotNull(out.get(15).metrics().get(0).previousValue()); // 경희대 지리학과(인문계열) -> 지리학과(인문)
+        assertNotNull(out.get(16).metrics().get(0).previousValue()); // 영남대 기회균형(일반) -> 기회균형I(일반)
+        assertNotNull(out.get(17).metrics().get(0).previousValue()); // 성결대 기회균형선발전형 -> (정원외)기회균형선발전형
+        assertNotNull(out.get(18).metrics().get(0).previousValue()); // 숙명여대 정시가군 회귀 방지
+        assertNull(out.get(19).metrics().get(0).previousValue());    // 순천향대 충청형지역인재 분할 전형 차단!
     }
 }

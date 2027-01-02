@@ -125,6 +125,28 @@ class PreviousAdmissionTest {
         );
         // 덕성여대 수능100% / 학생부100% (no parens) must retain 100%
         assertEquals("학생부100%", PreviousAdmission.normalize("SUSI", "학생부교과", "학생부 100%전형", "", false).name());
+
+        // V4: (정원외) prefix, [교과] bracket suffix, (계약학과)/-계약학과 suffix
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부교과", "기회균형선발전형", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부교과", "(정원외)기회균형선발전형", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부교과", "농어촌학생전형[교과]", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부교과", "농어촌학생전형", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합:학업우수전형(계약학과)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학업우수", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(탐구형-계약학과)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(탐구형)", "", false)
+        );
+        assertEquals(
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(면접형-과학인재-계약학과)", "", false),
+                PreviousAdmission.normalize("SUSI", "학생부종합", "학생부종합(면접형-과학인재)", "", false)
+        );
     }
 
     @Test
@@ -188,6 +210,28 @@ class PreviousAdmissionTest {
         assertEquals("", nuch25.group());
         assertTrue(nuch26.jeongsiGeneric());
         assertTrue(nuch25.jeongsiGeneric());
+
+        // V4: 고려대 계약학과, 성균관대 계약학과/사범계열, 한신대 계열모집, 숙명여대 회귀 방지
+        var kuContract = PreviousAdmission.normalize("JEONGSI", "수능", "수능:일반전형(계약학과)", "", false);
+        assertEquals("일반", kuContract.name());
+        assertTrue(kuContract.jeongsiGeneric());
+
+        var skkuContract = PreviousAdmission.normalize("JEONGSI", "수능", "일반전형 가군-계약학과", "", false);
+        assertEquals("일반", skkuContract.name());
+        assertEquals("가군", skkuContract.group());
+        assertTrue(skkuContract.jeongsiGeneric());
+
+        var skkuEdu = PreviousAdmission.normalize("JEONGSI", "수능", "일반전형 나군-사범계열", "", false);
+        assertEquals("일반(사범계열)", skkuEdu.name());
+        assertEquals("나군", skkuEdu.group());
+        assertTrue(skkuEdu.jeongsiGeneric());
+
+        var hanshin25 = PreviousAdmission.normalize("JEONGSI", "수능", "일반학생(계열모집)", "가군", false);
+        assertTrue(hanshin25.jeongsiGeneric());
+
+        var sookmyung = PreviousAdmission.normalize("JEONGSI", "수능", "수능(일반학생(정시가군-인문계, 자연계)전형)", "", false);
+        assertEquals("가군", sookmyung.group());
+        assertTrue(sookmyung.jeongsiGeneric());
 
         // Different recruitment groups must never be compatible
         assertFalse(PreviousAdmission.groupsCompatible("가군", "나군"));
@@ -341,5 +385,150 @@ class PreviousAdmissionTest {
         assertTrue(PreviousAdmission.yearTagsCompatible("건축학과", "건축학과(5 년제)"));
         assertFalse(PreviousAdmission.dayNightDeptCompatible("수시1차·야간", "경영학과", "경영학과(주)"));
         assertTrue(PreviousAdmission.dayNightDeptCompatible("수시1차·야간", "기계자동차공학부", "기계·자동차공학부"));
+
+        // V4 department normalization & broad stem guards
+        assertEquals(
+                PreviousAdmission.looseDept("프랑스·아프리카학과"),
+                PreviousAdmission.looseDept("프랑스.아프리카학과")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("자유전공학부(인문사회・자연)"),
+                PreviousAdmission.looseDept("자유전공학부(인문사회.자연)")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("건축학과(5)"),
+                PreviousAdmission.looseDept("건축학과(5 년제)")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("지리학과(인문계열)"),
+                PreviousAdmission.looseDept("지리학과(인문)")
+        );
+        assertEquals(
+                PreviousAdmission.looseDept("신소재・반도체융합학부(신소재공학트랙)"),
+                PreviousAdmission.looseDept("신소재·반도체융합학부(신소재공학)")
+        );
+        assertEquals(
+                PreviousAdmission.stemDept("자유전공학부"),
+                PreviousAdmission.stemDept("자유전공")
+        );
+        assertEquals(
+                PreviousAdmission.stemDept("아시아문화학부(일본어문학전공)"),
+                PreviousAdmission.stemDept("아시아문화학부(일본어문학)")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("건축학부 건축학전공(5년제)"),
+                PreviousAdmission.submajorStem("건축학전공")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("건강웰니스학과 스포츠재활전공"),
+                PreviousAdmission.submajorStem("스포츠재활전공")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("로봇학부AI로봇전공"),
+                PreviousAdmission.submajorStem("AI로봇전공")
+        );
+        assertEquals(
+                PreviousAdmission.submajorStem("외식조리학부 외식,조리경영전공"),
+                PreviousAdmission.submajorStem("외식,조리경영전공")
+        );
+        assertNotEquals(
+                PreviousAdmission.submajorStem("도시건축학과(5년제)"),
+                PreviousAdmission.submajorStem("건축학과(5년제)")
+        );
+        assertEquals(
+                PreviousAdmission.multiSubmajorParent("사회복지학부(사회복지미시전공, 사회복지거시전공)"),
+                PreviousAdmission.multiSubmajorParent("사회복지학부")
+        );
+        assertNotEquals(
+                PreviousAdmission.multiSubmajorParent("컴퓨터학부(심화컴퓨팅전공)"),
+                PreviousAdmission.multiSubmajorParent("컴퓨터학부")
+        );
+        assertEquals(
+                PreviousAdmission.broadStem("경영학전공"),
+                PreviousAdmission.broadStem("경영학부")
+        );
+        assertEquals(
+                PreviousAdmission.broadStem("경영학부(경영학전공)"),
+                PreviousAdmission.broadStem("경영학부")
+        );
+        assertEquals(
+                PreviousAdmission.broadStem("일어일문학과"),
+                PreviousAdmission.broadStem("일어일문학전공")
+        );
+        assertEquals(
+                PreviousAdmission.broadStem("사회복지과"),
+                PreviousAdmission.broadStem("사회복지계열")
+        );
+        assertEquals("", PreviousAdmission.broadStem("경영계열"));
+    }
+
+    @Test
+    void canonicalizesStatutoryTrackSynonymsAndVerifiedSchoolRenamesSafely() {
+        // General Tier 2B loose track rules
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "기초생활수급자,차상위계층,한부모가족", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "기초생활수급자·차상위계층·한부모가족", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부종합", "농어촌학생", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부종합", "농·어촌학생", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고교과", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고교", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고교졸업자", "SUSI", false)
+        );
+        assertNotEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고동일계", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "특성화고", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균등제", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균등", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "특수교육대상자", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "특수교육", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균형특별", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균형", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부종합", "기회균형(기회균등)", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부종합", "기회균등", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균형(일반)", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균형I(일반)", "SUSI", false)
+        );
+        assertNotEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "일반I", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "일반II", "SUSI", false)
+        );
+        assertNotEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "기회균형(일반)", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "일반", "SUSI", false)
+        );
+        assertEquals(
+                PreviousAdmission.canonTrackLoose("학생부교과", "교과", "SUSI", false),
+                PreviousAdmission.canonTrackLoose("학생부교과", "일반", "SUSI", false)
+        );
+
+        // Verified 2025 -> 2026 school renames & negative guards
+        assertEquals("일반", PreviousAdmission.schoolRenamedPriorName("강원대학교", "SUSI", "학생부교과", "일반교과"));
+        assertEquals("지역인재", PreviousAdmission.schoolRenamedPriorName("강원대학교", "SUSI", "학생부교과", "지역교과"));
+        assertEquals("미래인재I", PreviousAdmission.schoolRenamedPriorName("강원대학교", "SUSI", "학생부종합", "미래인재서류"));
+        assertEquals("미래인재II", PreviousAdmission.schoolRenamedPriorName("강원대학교", "SUSI", "학생부종합", "미래인재면접"));
+        assertEquals("NUG인재", PreviousAdmission.schoolRenamedPriorName("국립경국대학교", "SUSI", "학생부종합", "바른인재"));
+        assertEquals("나비인재II", PreviousAdmission.schoolRenamedPriorName("국립한국교통대학교", "SUSI", "학생부종합", "학생부종합II"));
+        assertEquals("과학인재", PreviousAdmission.schoolRenamedPriorName("성균관대학교", "SUSI", "학생부종합", "면접형(과학인재)"));
+        assertNull(PreviousAdmission.schoolRenamedPriorName("성균관대학교", "SUSI", "학생부종합", "면접형(성균인재)"));
+        assertEquals("협성창의인재", PreviousAdmission.schoolRenamedPriorName("협성대학교", "SUSI", "학생부종합", "협성창의인재II면접"));
+        assertNull(PreviousAdmission.schoolRenamedPriorName("협성대학교", "SUSI", "학생부종합", "협성창의인재I서류"));
+        assertNull(PreviousAdmission.schoolRenamedPriorName("순천향대학교", "SUSI", "학생부교과", "충청형지역인재"));
     }
 }
