@@ -1,14 +1,30 @@
 # 2025학년도 입시 결과
 
-2027년 1월 2일 기준 수시 28,909행, 정시 8,354행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
+2027년 1월 2일 기준 수시 29,011행, 정시 8,365행을 보관한다. 학교 수는 캠퍼스가 별도 대학 ID를 쓰는 경우 각각 세었다.
 
 | 구분 | 대학 ID | 입결 | 지표 |
 | --- | ---: | ---: | ---: |
-| 4년제·교대 등 | 204 | 25,438 | 105,323 |
+| 4년제·교대 등 | 204 | 25,551 | 105,680 |
 | 전문대·기능대 | 129 | 11,825 | 23,510 |
-| 전체 | 333 | 37,263 | 128,833 |
+| 전체 | 333 | 37,376 | 129,190 |
 
 ## 2027년 1월 2일 수집 현황
+
+### 두 번째 묶음 (`supplement-20270102-b`)
+
+공개 검색 37,263건(수시 28,909 · 정시 8,354)과 변경 전 학교별 화면을 확인했다. 기존 170개 TSV 다음에 5개 파일로 수시 102행·정시 11행과 지표 357개를 추가했다. 첫 37,263행의 H2 필드 21개가 기존과 일치하며 새 결과 ID는 2025137264~2025137376이다.
+
+| 대학(변경 전 건수) | 수시 | 정시 | 원문과 판독 기준 |
+| --- | ---: | ---: | --- |
+| 경기대 수원(139)·서울(19) | 39·10 | 2·4 | [2025 전형결과](https://enter.kyonggi.ac.kr/ajaxfile/FR_SVC/FileDown.do?GBN=X01&BOARD_SEQ=19&SITE_NO=2&BBS_SEQ=182&FILE_SEQ=4) PDF 2~4쪽 기준. 18~20·33~34·38·40·42쪽 기초생활 20, 사회배려 16, 자유전공 논술 4, 예체능 8, 특성화고 디자인비즈 1행. 최종등록자의 공통·일반 교과 등급과 실기 환산점수를 구분했다. 55쪽 표 16-1~16-2는 가군 1·나군 2·다군 3행으로 수능과 실기가 각각 100점 환산이다. 실용음악은 수시 선율작곡, 정시 작곡으로 원문 구분을 유지했다. |
+| 중앙대 서울(134) | 43 | 0 | 2026 논술가이드북 II의 2025학년도 결과 [인문 22쪽](https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=2026%EC%A4%91%EC%95%99%EB%8C%80_%EB%85%BC%EC%88%A0%EC%9D%B8%EB%AC%B8_%EC%B5%9C%EC%A2%85%EB%8B%A8%EB%A9%B4.pdf&sfn=20250714022018013_ddae39d4a9714789bd1e7f1f92c1f16d.pdf#page=22)과 [자연 18쪽](https://admission.cau.ac.kr/file/pdfDown.pdf?ofn=2026%EC%A4%91%EC%95%99%EB%8C%80_%EB%85%BC%EC%88%A0%EC%9E%90%EC%97%B0_%EC%B5%9C%EC%A2%85%EB%8B%A8%EB%A9%B4.pdf&sfn=20250714022110864_c3daa0f323bc4c5f84ee692dbd5eea9d.pdf#page=18)이 일치한다. 최초경쟁률과 **합격자** 논술 평균만 반영했다. 다빈치(32건)의 7개 단위에 걸쳐 병합된 40.1점은 캠퍼스 평균이므로 제외했다. |
+| 한국항공대(46) | 10 | 0 | [2025학년도 입시결과](https://ibhak.kau.ac.kr/common/downLoadProc.asp?strFileName=2025%C7%D0%B3%E2%B5%B5%20%BC%F6%BD%C3%B8%F0%C1%FD%20%C0%D4%BD%C3%B0%E1%B0%FA(%C8%A8%C6%E4%C0%CC%C1%F6%20%B0%F8%C1%F6%BF%EB)&strRealFileName=20250325162108001&strPath1=BBS0007&strPath2=&strExt=pdf#page=2) 표지 기준 2025.3.1. 최종등록자, 2쪽 논술우수자 195명 모집. 일반 경쟁률과 논술 평균·최저(`ESSAY_SCORE_MIN`, 100점 만점)를 반영하고 실질경쟁률은 제외했다. |
+| 덕성여대(47) | 0 | 5 | [최근 3개년 입시결과](https://enter.duksung.ac.kr/_common/new_download_file.php?menu=boardfile&file_no=861#page=18) PDF 15·17·18쪽 2025학년도 가군 체육 1·나군 미술 4행. 한국사 가산점을 뺀 최종등록자 수능 환산 평균과 70% 컷이다. 14쪽 수시 내신은 실제 선발에 쓰지 않은 참고값이라 보류했다. |
+
+- 미수록 [정화예술대](https://ipsi.jb.ac.kr/)는 수시 결과 메뉴가 2026학년도이고 [영산선학대](https://youngsan.ac.kr/bbs/board.php?bo_table=2_4_1)는 [어디가](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000155) 2025 결과란이 공란이다. [대신대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000093)도 수능 결과란에 표가 없고 [전주기전대](https://www.kijeon.ac.kr/kor/CMS/Contents/Contents.do?mCode=MN375)는 홈페이지 접근 제한으로 재확인한다. 미선발로 분류하지 않았다.
+- [위덕대](https://www.adiga.kr/ucp/uvt/uni/univDetailSelection.do?menuId=PCUVTINF2000&searchSyr=2026&unvCd=0000160) 나군 9행·다군 10행 중 17행은 환산 70% 컷 칸에 5.50 등이 있고 총점·평균 백분위가 비어 있다. 등급이나 백분위로 추정하지 않았다. [청주교대 정시](https://www.cje.ac.kr/attach/cms/board/2025/04/2A9F72B90AE64F0989162C774E7F40BD.hwp) 표 2는 최종등록자 5명 이하를 비공개로 명시한다. 장애인학생전형 등록 1명, 농어촌 4명으로 지원자 등급을 쓰지 않았다.
+- 경기대 36쪽 특수교육대상자 최종등록자 1명은 비공개다. 42쪽 특성화고SW우수자 12-2와 12-4의 최종등록자 평균이 4.293·3.759로 달라 제외했다. [홍익대](https://www.hongik.ac.kr/kr/admission/entrance-point.do?articleNo=137765&mode=view)는 PDF의 상업적 이용 관련 안내 때문에 재사용 조건 확인 전 보류한다.
+- 다음 순회는 영남신학대·예원예술대 전북희망캠퍼스의 등록 관계, 루터대·한일장신대 정시, 전주교대·진주교대 특별전형과 한양대·한국외대 논술 순이다. 기존 폐교·미선발·비공개·대동대 재확인 구분은 유지한다.
 
 ### 첫 번째 묶음 (`supplement-20270102-a`)
 
@@ -252,7 +268,7 @@ scripts/import_admissions_2025.py는 이관용 SQL만 출력한다. DB에 직접
 
 ```bash
 set -o pipefail
-python3 scripts/import_admissions_2025.py --expected-rows 37263 --expected-schools 333 --expected-metrics 128833 | psql -X -v ON_ERROR_STOP=1
+python3 scripts/import_admissions_2025.py --expected-rows 37376 --expected-schools 333 --expected-metrics 129190 | psql -X -v ON_ERROR_STOP=1
 ```
 
 실제 이관 시에만 생성기에 --commit을 추가한다. 이미 2025학년도 자료가 있거나 매칭이 모호하면 중단한다. 배포나 애플리케이션 시작 시 운영 DB에 적재 SQL을 자동으로 실행하지 않는다.
